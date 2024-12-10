@@ -1,0 +1,130 @@
+@extends('layouts.userNavigation')
+
+@section('content')
+
+    <section class="tstbite-components" style="margin-top: -20px;">
+        <h5 class="py-3 mb-3 mb-lg-5 h4 border-bottom border-gray-200">About Us</h5>
+        <!-- Our Story Section -->
+        <section class="our-story">
+            <div class="container">
+                <div class="story-wrapper">
+                    <!-- Left Side - Story Text -->
+                    <div class="story-text">
+                        <h2 class="text-primary">Story About What We Do</h2>
+                        <p>
+                            Welcome to our recipe world! We are passionate about bringing families and friends together
+                            through the joy of cooking. Our mission is to inspire everyone to create delicious meals,
+                            explore new cuisines, and share moments filled with love and flavor.
+                        </p>
+                        <p>
+                            Whether you're a seasoned chef or just starting your culinary journey, we’re here to guide
+                            you with step-by-step recipes, helpful tips, and inspiration for every occasion. Let's make
+                            every meal a masterpiece!
+                        </p>
+                    </div>
+
+                    <!-- Right Side - Cards -->
+                    <div class="story-cards">
+                        <div class="card-about">
+                            <div class="icon-container">
+                                <span class="emoji">👨‍👩‍👧‍👦</span>
+                            </div>
+                            <h3 class="text-primary">Bring Families Together</h3>
+                            <p>Explore recipes that connect generations and create lasting memories around the dinner
+                                table.</p>
+                        </div>
+                        <div class="card-about">
+                            <div class="icon-container">
+                                <span class="emoji">🥗</span>
+                            </div>
+                            <h3 class="text-primary">Healthy Recipes</h3>
+                            <p>Discover nutritious and delicious meals that nourish your body and soul.</p>
+                        </div>
+                        <div class="card-about">
+                            <div class="icon-container">
+                                <span class="emoji">🌎</span>
+                            </div>
+                            <h3 class="text-primary">Global Flavors</h3>
+                            <p>Travel the world from your kitchen with recipes inspired by diverse cultures and
+                                traditions.</p>
+                        </div>
+                        <div class="card-about">
+                            <div class="icon-container">
+                                <span class="emoji">⏱️</span>
+                            </div>
+                            <h3 class="text-primary">Quick & Easy</h3>
+                            <p>Short on time? Whip up something tasty in no time with our quick and easy recipes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Counters Section -->
+        <section class="counters">
+            <div class="container">
+                <div class="counters-row">
+                    <div class="counter">
+                        <span class="emoji">🌟</span>
+                        <h3 class="counter-number" data-target="500">0</h3>
+                        <p>Amazing Recipes</p>
+                    </div>
+                    <div class="counter">
+                        <span class="emoji">😊</span>
+                        <h3 class="counter-number" data-target="1000000">0</h3>
+                        <p>Happy Users</p>
+                    </div>
+                    <div class="counter">
+                        <span class="emoji">👨‍🍳</span>
+                        <h3 class="counter-number" data-target="10000">0</h3>
+                        <p>Professional Chefs</p>
+                    </div>
+                    <div class="counter">
+                        <span class="emoji">💬</span>
+                        <h3 class="counter-number" data-target="25000">0</h3>
+                        <p>Positive Reviews</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Trusted By Section -->
+        <section class="trusted-by">
+            <h4 class="text-primary">Trusted By </h4>
+            <div class="brands">
+                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 1">
+                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 2">
+                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 3">
+                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 4">
+            </div>
+        </section>
+
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll(".counter-number");
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute("data-target");
+                    const current = +counter.innerText;
+
+                    // Increment value
+                    const increment = target / 200; // Adjust speed by changing 200
+
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current + increment);
+                        setTimeout(updateCount, 10); // Adjust delay for smoother/faster animation
+                    } else {
+                        counter.innerText = target.toLocaleString(); // Add commas for large numbers
+                    }
+                };
+
+                updateCount();
+            });
+        });
+
+    </script>
+@endsection
