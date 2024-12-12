@@ -81,23 +81,28 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // User Routes
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 
+// User Category
 Route::get('/categories', [UserController::class, 'categories'])->name('user.categories');
 Route::get('/categories/{id}', [UserController::class, 'category'])->name('user.category');
 
+// User Recipes
 Route::get('/recipes', [UserController::class, 'recipes'])->name('user.recipes');
 Route::get('/recipe/{id}', [UserController::class, 'recipe'])->name('user.singleRecipes');
 Route::post('/recipe/{id}/comment', [UserController::class, 'saveComment'])->name('recipe.comment');
 
+// User What to cook
 Route::get('/whatToCook', [UserController::class, 'whatToCook'])->name('user.whatToCook');
 
+// User Favourite
 Route::get('/favourite', [UserController::class, 'favourite'])->name('user.favourite');
 Route::post('/favourite/add/{id}', [UserController::class, 'addToWishlist'])->name('wishlist.add');
 Route::delete('/favourite/destroy/{id}', [UserController::class, 'destroyWishlist'])->name('wishlist.destroy');
 
+// User Kitchen Tips
 Route::get('/kitchenTip/{id}', [UserController::class, 'kitchenTip'])->name('user.kitchenTip');
 Route::get('/kitchenTips', [UserController::class, 'kitchenTips'])->name('user.kitchenTips');
 
-
+// User Other Pages
 Route::post('/contact', [UserController::class, 'contact'])->name('user.contact');
 Route::get('/about', [UserController::class, 'about'])->name('user.about');
 Route::get('/fqa', [UserController::class, 'fqa'])->name('user.fqa');
@@ -105,6 +110,7 @@ Route::get('/privacyPolicy', [UserController::class, 'privacy'])->name('user.pri
 Route::get('/termsOfService', [UserController::class, 'terms'])->name('user.termsOfService');
 Route::post('/subscribe', [UserController::class, 'subscribe'])->name('user.subscribe');
 
+// User Cart & Checkout
 Route::post('/cart', [UserController::class, 'cart'])->name('user.cart');
 Route::post('/checkout', [UserController::class, 'checkout'])->name('user.checkout');
 
