@@ -13,10 +13,9 @@ class Messages extends Model
         'sender_id',
         'receiver_id',
         'content',
-        'status',
-        'updated_at',
+        'is_read',
+        'reply_content',
     ];
-
     // Relationship with Sender (User)
     public function sender()
     {

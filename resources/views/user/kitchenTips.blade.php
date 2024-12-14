@@ -22,11 +22,6 @@
             @foreach($kitchenTips as $kitchenTip)
             <div class="col-lg-3 col-md-4 col-6">
                 <figure class="my-3 my-md-4 tstbite-card rounded-6 overflow-hidden">
-                    <!-- Heart Icon -->
-                    <a href="#" class="heart-icon" title="Add to Favorites">
-                        <img src="{{ URL::asset('images/icons/badge-heart.svg') }}" alt="Favorite Icon">
-                    </a>
-
                     <a href="{{ route('user.kitchenTip', $kitchenTip->id) }}"
                        class="tstbite-animation stretched-link rounded-6">
                         <img src="{{ URL::asset('images/' . $kitchenTip->image) }}" class="w-100 recipe-img"
@@ -45,4 +40,29 @@
             @endforeach
         </div>
     </section>
+
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                title: 'Success!',
+                text: '{{ session('success') }}',
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ff672f',
+            });
+        </script>
+    @endif
+
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                title: 'Error!',
+                text: '{{ session('error') }}',
+                icon: 'error',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ff672f',
+            });
+        </script>
+    @endif
+
 @endsection

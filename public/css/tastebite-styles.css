@@ -13995,3 +13995,7 @@ html {
     scroll-behavior: smooth;
 }
 
+.uerName-text:hover {
+    color: black !important;
+}
+

@@ -30,11 +30,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Check the type of user and redirect accordingly
-        if (Auth::guard('admin')->check()) {
-            return redirect()->route('admin.dashboard'); // Redirect admins
-        }
-
         if (Auth::guard('web')->check()) {
             return redirect()->route('user.index'); // Redirect users
         }

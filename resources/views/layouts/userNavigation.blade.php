@@ -36,7 +36,7 @@
                 </a>
 
                 <div class="tstbite-header-links d-flex align-items-center ml-auto order-0 order-lg-2">
-                    <a href="javascript:void(0);" class="search-link">
+                    <a href="{{route ('user.recipes')}}" class="search-link">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                              viewBox="0 0 26.667 26.667">
                             <path
@@ -44,13 +44,20 @@
                         </svg>
                     </a>
 
-                    <div class="dropdown">
+                    @if(Auth::check())
+                        <a href="{{ route('user.favourite') }}" class="ml-4 ml-md-4 mr-2 mr-md-0">
+                            <img src="{{ URL::asset('images/icons/badge-heart.svg')}}" alt="Icon" class="mr-2"
+                            style="max-width: 30px;">
+                        </a>
+                    @endif
+
+                    <div class="dropdown" style="margin-left: -10px">
                         <a href="{{ route('login') }}" class="ml-4 ml-md-4 mr-2 mr-md-0 circle dropdown-toggle"
                            id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                             @if(Auth::check())
                                 <!-- Show user's profile icon -->
                                 <img
-                                    src="{{ Auth::user()->profile_image ? URL::asset('storage/' .Auth::user()->profile_image) : URL::asset('images/user.png') }}"
+                                    src="{{ Auth::user()->profile_image ? URL::asset('/images/' .Auth::user()->profile_image) : URL::asset('images/user.png') }}"
                                     alt="User Profile"
                                     class="rounded-circle"
                                     style="width: 40px;">
@@ -133,84 +140,6 @@
             </nav>
         </header>
 
-        <!-- Tstbite Search -->
-        <div class="tstbite-search">
-            <div class="container">
-                <div class="input-group search-box">
-                    <input type="text" name="Search" placeholder="Search" class="form-control" id="Search">
-                    <button type="button">
-                        <img src="{{ URL::asset('images/icons/close.svg')}}" alt="img"></button>
-                </div>
-                <div class="search-results" id="SearchList">
-                    <div class="tstbite-search-list">
-                        <a href="#0">
-                            <figure>
-                                <img src="{{ URL::asset('images/menus/menu111.png')}}" class="rounded-circle"
-                                     alt="Menu">
-                            </figure>
-                            <div class="tstbite-search-name">
-                                <strong class="small">Cake</strong>
-                                <span class="tiny">Category</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="tstbite-search-list">
-                        <a href="#0">
-                            <figure>
-                                <img src="{{ URL::asset('images/menus/menu112.jpg"')}}" class="rounded-2" alt="Menu">
-                            </figure>
-                            <div class="tstbite-search-name">
-                                <strong class="small">Black Forest Birthday Cake</strong>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="tstbite-search-list">
-                        <a href="#0">
-                            <figure>
-                                <img src="{{ URL::asset('images/menus/menu113.png')}}" class="rounded-2" alt="Menu">
-                            </figure>
-                            <div class="tstbite-search-name">
-                                <strong class="small">Double Thick Layered Sponge Cake</strong>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="tstbite-search-list">
-                        <a href="#0">
-                            <figure>
-                                <img src="{{ URL::asset('images/menus/menu114.png')}}" class="rounded-2" alt="Menu">
-                            </figure>
-                            <div class="tstbite-search-name">
-                                <strong class="small">Cranberry Macaroon Ice cream Cake</strong>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="tstbite-search-list">
-                        <a href="#0">
-                            <figure>
-                                <img src="{{ URL::asset('images/menus/menu115.png')}}" class="rounded-2" alt="Menu">
-                            </figure>
-                            <div class="tstbite-search-name">
-                                <strong class="small">Almond Cinnamon Sponge Cake</strong>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="tstbite-search-list">
-                        <a href="#0">
-                            <figure>
-                                <img src="{{ URL::asset('images/menus/menu116.png')}}" class="rounded-2" alt="Menu">
-                            </figure>
-                            <div class="tstbite-search-name">
-                                <strong class="small">Four Mini Birthday Cupcakes</strong>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="text-center py-4">
-                        <a href="#0" class="btn btn-sm btn-outline-dark px-4 py-2">See all 343 results</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         @yield('content')
 
     </div>
@@ -244,7 +173,7 @@
                     <ul>
                         <li><a href="{{ route('user.about') }}">About us</a></li>
                         <li><a href="{{ route('user.contact') }}">Contact us</a></li>
-                        <li><a href="#0">FAQ</a></li>
+                        <li><a href="{{route ('user.fqa')}}">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="col-md-2">

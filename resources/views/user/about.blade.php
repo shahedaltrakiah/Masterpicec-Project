@@ -10,7 +10,7 @@
                 <div class="story-wrapper">
                     <!-- Left Side - Story Text -->
                     <div class="story-text">
-                        <h2 class="text-primary">Story About What We Do</h2>
+                        <h3 class="text-primary">Story About What We Do</h3>
                         <p>
                             Welcome to our recipe world! We are passionate about bringing families and friends together
                             through the joy of cooking. Our mission is to inspire everyone to create delicious meals,
@@ -71,17 +71,17 @@
                     </div>
                     <div class="counter">
                         <span class="emoji">😊</span>
-                        <h3 class="counter-number" data-target="1000000">0</h3>
+                        <h3 class="counter-number" data-target="500">0</h3>
                         <p>Happy Users</p>
                     </div>
                     <div class="counter">
                         <span class="emoji">👨‍🍳</span>
-                        <h3 class="counter-number" data-target="10000">0</h3>
+                        <h3 class="counter-number" data-target="100">0</h3>
                         <p>Professional Chefs</p>
                     </div>
                     <div class="counter">
                         <span class="emoji">💬</span>
-                        <h3 class="counter-number" data-target="25000">0</h3>
+                        <h3 class="counter-number" data-target="300">0</h3>
                         <p>Positive Reviews</p>
                     </div>
                 </div>
@@ -91,7 +91,7 @@
 
         <!-- Trusted By Section -->
         <section class="trusted-by">
-            <h4 class="text-primary">Trusted By </h4>
+            <h5 class="text-primary mb-4">Trusted By </h5>
             <div class="brands">
                 <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 1">
                 <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 2">

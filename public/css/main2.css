@@ -91,6 +91,9 @@ body {
   margin: 0;
 }
 
+.uk-background-cover {
+    background-color: #fd7c43 !important;
+}
 /* Links
  ========================================================================== */
 /*
@@ -106,7 +109,7 @@ a:hover {
  */
 a,
 .uk-link {
-  color: #eb4a36;
+  color: #fd7c43;
   text-decoration: none;
   cursor: pointer;
 }
@@ -153,7 +156,7 @@ strong {
   /* 2 */
   font-size: 0.875rem;
   /* 3 */
-  color: #ED4B35;
+  color: #fd7c43;
   white-space: nowrap;
   padding: 2px 6px;
   background: #f9f5f4;
@@ -163,7 +166,7 @@ strong {
  * Emphasize
  */
 em {
-  color: #ED4B35;
+  color: #fd7c43;
 }
 
 /*
@@ -605,7 +608,7 @@ a.uk-link-heading:hover,
 .uk-link-heading a:hover,
 .uk-link-toggle:hover .uk-link-heading,
 .uk-link-toggle:focus .uk-link-heading {
-  color: #eb4a36;
+  color: #fd7c43;
   text-decoration: none;
 }
 
@@ -1434,7 +1437,7 @@ button.uk-icon:not(:disabled) {
   outline: none;
   background-color: #fff;
   color: #4a4a4a;
-  border-color: #eb4a36;
+  border-color: #fd7c43;
 }
 
 /* Disabled */
@@ -1508,8 +1511,8 @@ button.uk-icon:not(:disabled) {
  */
 .uk-form-danger,
 .uk-form-danger:focus {
-  color: #ED4B35;
-  border-color: #ED4B35;
+  color: #fd7c43;
+  border-color: #fd7c43;
 }
 
 /*
@@ -1660,7 +1663,7 @@ select.uk-form-width-xsmall {
 .uk-radio:focus,
 .uk-checkbox:focus {
   outline: none;
-  border-color: #eb4a36;
+  border-color: #fd7c43;
 }
 
 /*
@@ -1669,7 +1672,7 @@ select.uk-form-width-xsmall {
 .uk-radio:checked,
 .uk-checkbox:checked,
 .uk-checkbox:indeterminate {
-  background-color: #eb4a36;
+  background-color: #fd7c43;
   border-color: transparent;
 }
 
@@ -1677,7 +1680,7 @@ select.uk-form-width-xsmall {
 .uk-radio:checked:focus,
 .uk-checkbox:checked:focus,
 .uk-checkbox:indeterminate:focus {
-  background-color: #d82b16;
+  background-color: #fd7c43;
 }
 
 /*
@@ -2019,7 +2022,7 @@ select.uk-form-width-xsmall {
  * Primary
  */
 .uk-button-primary {
-  background-color: #eb4a36;
+  background-color: #fd7c43;
   color: #fff;
   border: 1px solid transparent;
 }
@@ -2027,14 +2030,14 @@ select.uk-form-width-xsmall {
 /* Hover + Focus */
 .uk-button-primary:hover,
 .uk-button-primary:focus {
-  background-color: #e9351f;
+  background-color: #fd7c43;
   color: #fff;
 }
 
 /* OnClick + Active */
 .uk-button-primary:active,
 .uk-button-primary.uk-active {
-  background-color: #d82b16;
+  background-color: #fd7c43;
   color: #fff;
 }
 
@@ -2065,7 +2068,7 @@ select.uk-form-width-xsmall {
  * Danger
  */
 .uk-button-danger {
-  background-color: #ED4B35;
+  background-color: #fd7c43;
   color: #fff;
   border: 1px solid transparent;
 }
@@ -2073,14 +2076,14 @@ select.uk-form-width-xsmall {
 /* Hover + Focus */
 .uk-button-danger:hover,
 .uk-button-danger:focus {
-  background-color: #eb361e;
+  background-color: #fd7c43;
   color: #fff;
 }
 
 /* OnClick + Active */
 .uk-button-danger:active,
 .uk-button-danger.uk-active {
-  background-color: #db2b14;
+  background-color: #fd7c43;
   color: #fff;
 }
 
@@ -2109,6 +2112,10 @@ select.uk-form-width-xsmall {
   padding: 0 40px;
   line-height: 46px;
   font-size: 0.875rem;
+}
+
+.btn-form:hover {
+    background-color: rgba(253, 124, 67, 0.76)!important;
 }
 
 /* Text modifiers
@@ -5914,7 +5921,7 @@ ul.uk-nav-sub {
 }
 
 :root {
-  --uk-leader-fill-content: .;
+  --uk-leader-fill-content:".";
 }
 
 /* ========================================================================
@@ -6154,7 +6161,6 @@ ul.uk-nav-sub {
  */
 .uk-animation-stroke {
   animation-name: uk-stroke;
-  stroke-dasharray: var(--uk-animation-stroke);
   animation-duration: 2s;
 }
 
@@ -6458,7 +6464,6 @@ ul.uk-nav-sub {
  */
 @keyframes uk-stroke {
   0% {
-    stroke-dashoffset: var(--uk-animation-stroke);
   }
   100% {
     stroke-dashoffset: 0;
@@ -10179,7 +10184,7 @@ iframe.uk-cover {
 .uk-overlay-primary .uk-button-primary:focus,
 .uk-offcanvas-bar .uk-button-primary:focus {
   background-color: #f2f2f2;
-  color: #4a4a4a;
+  color: #c68668;
 }
 
 .uk-light .uk-button-primary:active, .uk-section-primary:not(.uk-preserve-color) .uk-button-primary:active, .uk-section-secondary:not(.uk-preserve-color) .uk-button-primary:active, .uk-card-primary.uk-card-body .uk-button-primary:active, .uk-card-primary > :not([class*='uk-card-media']) .uk-button-primary:active, .uk-card-secondary.uk-card-body .uk-button-primary:active, .uk-card-secondary > :not([class*='uk-card-media']) .uk-button-primary:active, .uk-overlay-primary .uk-button-primary:active, .uk-offcanvas-bar .uk-button-primary:active,

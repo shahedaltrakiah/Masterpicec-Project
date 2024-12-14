@@ -159,13 +159,14 @@
                 <hr>
 
                 <div class=" row align-items-center tstbite-svg">
-                    <div class="col-10">
+                    <div class="col-11">
                         Created by:
-                        <a href="#" class="hover-black">
-                            <b class="text-primary"> {{$recipe->user->full_name}} </b>
+                        <a href="#" class="hover-black ">
+                            <b class="text-primary uerName-text"> {{$recipe->user->full_name}} </b>
                         </a>
+                        ( <span class="text-primary">{{ $recipe->user->recipes->count() }}</span> Recipes )
                     </div>
-                    <div class="col-2">
+                    <div class="col-1">
                         <a href="#0" class="icon-link" onclick="printPage()">
                             <svg data-name="feather-icon/printer" xmlns="http://www.w3.org/2000/svg" width="20"
                                  height="22.041" viewBox="0 0 20 22.041">
@@ -181,15 +182,6 @@
                                 window.print();
                             }
                         </script>
-
-                        <a href="#0" class="icon-link">
-                            <svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1"
-                                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                <path
-                                    d="M8.99999998,19 C10.1045695,19 11,19.8954305 11,21 C11,22.1045695 10.1045695,23 8.99999998,23 C7.89543048,23 6.99999998,22.1045695 6.99999998,21 C6.99999998,19.8954305 7.89543048,19 8.99999998,19 Z M20,19 C21.1045695,19 22,19.8954305 22,21 C22,22.1045695 21.1045695,23 20,23 C18.8954305,23 18,22.1045695 18,21 C18,19.8954305 18.8954305,19 20,19 Z M4.99999995,-4.99998674e-08 C5.476627,-4.99998674e-08 5.8870111,0.336385165 5.98055248,0.803742993 L5.98055248,0.803742993 L6.8204303,4.99999995 L23,4.99999995 C23.6273967,4.99999995 24.0998261,5.57103708 23.9822976,6.18732728 L23.9822976,6.18732728 L22.3808398,14.5848164 C22.0977343,16.0101638 20.8337639,17.02766 19.4,17 L19.4,17 L9.69916027,16.9998164 C8.24623617,17.02766 6.98226571,16.0101638 6.69944748,14.586257 L6.69944748,14.586257 L4.18031613,1.99999995 L0.99999995,1.99999995 C0.447715202,1.99999995 -4.99999899e-08,1.55228471 -4.99999899e-08,0.99999995 C-4.99999899e-08,0.447715202 0.447715202,-4.99998674e-08 0.99999995,-4.99998674e-08 L0.99999995,-4.99998674e-08 Z M21.7912754,6.99999998 L7.22072887,6.99999998 L8.66083971,14.1951836 C8.75520819,14.6702994 9.17653168,15.0094648 9.67999999,15 L9.67999999,15 L19.4191603,15.0001836 C19.9034683,15.0094648 20.3247918,14.6702994 20.4177025,14.2026727 L20.4177025,14.2026727 L21.7912754,6.99999998 Z"
-                                    fill="#000000"/>
-                            </svg>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -201,148 +193,106 @@
                     <div class="mt-5">
                         <h6 class="text-primary">Instructions</h6>
                         <ul class="instruction-list list-unstyled">
-                            <li>
-                                <span>1</span>
-                                To prepare crust add graham crackers to a food processor and process until you reach
-                                fine crumbs. Add melted butter and pulse 3-4 times to coat crumbs with butter.
-                            </li>
-                            <li>
-                                <span>2</span>
-                                Pour mixture into a 20cm (8”) tart tin. Use the back of a spoon to firmly press the
-                                mixture out across the bottom and sides of the tart tin. Chill for 30 min.
-                            </li>
-                            <li>
-                                <span>3</span>
-                                Begin by adding the marshmallows and melted butter into a microwave safe bowl. Microwave
-                                for 30 seconds and mix to combine. Set aside.
-                            </li>
-                            <li>
-                                <span>4</span>
-                                Next, add the gelatine and water to a small mixing bowl and mix to combine. Microwave
-                                for 30 seconds.
-                            </li>
-                            <li>
-                                <span>5</span>
-                                Add the cream cheese to the marshmallow mixture and use a hand mixer or stand mixer
-                                fitted with a paddle attachment to mix until smooth.
-                            </li>
-                            <li>
-                                <span>6</span>
-                                Add the warm cream and melted gelatin mixture and mix until well combined.
-                            </li>
-                            <li>
-                                <span>7</span>
-                                Add 1/3 of the mixture to a mixing bowl, add purple food gel and mix until well
-                                combined. Colour 1/3 of the mixture blue. Split the remaining mixture into two mixing
-                                bowls, colour one pink and leave the other white.
-                            </li>
-                            <li>
-                                <span>8</span>
-                                Pour half the purple cheesecake mixture into the chill tart crust. Add half the blue and
-                                then add the remaining purple and blue in the tart tin. Use a spoon to drizzle some pink
-                                cheesecake on top. Use a skewer or the end of a spoon to swirl the pink. Add some small
-                                dots of the plain cheesecake mixture to create stars and then sprinkle some more starts
-                                on top before chilling for 2 hours.
-                            </li>
-                            <li>
-                                <span>9</span>
-                                Slice with a knife to serve.
-                            </li>
+                            @foreach($recipe->instructions as $instruction)
+                                <li>
+                                    <span>{{ $instruction->step_number }}</span>
+                                    {{ $instruction->description }}
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
 
                 <div class="col-md-5">
                     <div class="mt-4 mt-md-5">
-                        <h6 class="text-primary">Ingredients</h6>
-                        <div class="checklist pb-2">
-                            <strong>For the crust</strong>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="crackers" name="crackers" class="form-check-input">
-                                <label class="form-check-label" for="crackers">400g graham crackers</label>
+                        <div class=" row align-items-center mb-2">
+                            <div class="col-11">
+                                <h6 class="text-primary">Ingredients</h6>
+
                             </div>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="unsalted" name="unsalted" class="form-check-input">
-                                <label class="form-check-label" for="unsalted">150g unsalted butters, melted</label>
+                            <div class="col-1" >
+                                <a href="#0" class="icon-link" id="cart-icon"  >
+                                    <svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1"
+                                         xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                        <path
+                                            d="M8.99999998,19 C10.1045695,19 11,19.8954305 11,21 C11,22.1045695 10.1045695,23 8.99999998,23 C7.89543048,23 6.99999998,22.1045695 6.99999998,21 C6.99999998,19.8954305 7.89543048,19 8.99999998,19 Z M20,19 C21.1045695,19 22,19.8954305 22,21 C22,22.1045695 21.1045695,23 20,23 C18.8954305,23 18,22.1045695 18,21 C18,19.8954305 18.8954305,19 20,19 Z M4.99999995,-4.99998674e-08 C5.476627,-4.99998674e-08 5.8870111,0.336385165 5.98055248,0.803742993 L5.98055248,0.803742993 L6.8204303,4.99999995 L23,4.99999995 C23.6273967,4.99999995 24.0998261,5.57103708 23.9822976,6.18732728 L23.9822976,6.18732728 L22.3808398,14.5848164 C22.0977343,16.0101638 20.8337639,17.02766 19.4,17 L19.4,17 L9.69916027,16.9998164 C8.24623617,17.02766 6.98226571,16.0101638 6.69944748,14.586257 L6.69944748,14.586257 L4.18031613,1.99999995 L0.99999995,1.99999995 C0.447715202,1.99999995 -4.99999899e-08,1.55228471 -4.99999899e-08,0.99999995 C-4.99999899e-08,0.447715202 0.447715202,-4.99998674e-08 0.99999995,-4.99998674e-08 L0.99999995,-4.99998674e-08 Z M21.7912754,6.99999998 L7.22072887,6.99999998 L8.66083971,14.1951836 C8.75520819,14.6702994 9.17653168,15.0094648 9.67999999,15 L9.67999999,15 L19.4191603,15.0001836 C19.9034683,15.0094648 20.3247918,14.6702994 20.4177025,14.2026727 L20.4177025,14.2026727 L21.7912754,6.99999998 Z"
+                                            fill="#000000"/>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                        <div class="checklist pb-4">
-                            <strong>For the cheescake</strong>
+
+                        <!-- Note for User -->
+                        <small class="mt-4">
+                            <strong>Note:</strong>
+                            You can add missing ingredients to your cart by clicking the cart icon.
+                        </small>
+
+                        <!-- Ingredients Checkbox List -->
+                        @foreach($recipe->ingredients as $ingredient)
                             <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="marshmallows" name="marshmallows" class="form-check-input">
-                                <label class="form-check-label" for="marshmallows">300g marshmallows</label>
+                                <input type="checkbox" id="{{ $ingredient->name }}" name="{{ $ingredient->name }}"
+                                       class="form-check-input ingredient-checkbox" value="{{ $ingredient->name }}">
+                                <label class="form-check-label"
+                                       for="{{ $ingredient->name }}">{{ $ingredient->quantity }} {{ $ingredient->unit }} {{ $ingredient->name }}</label>
                             </div>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="melted" name="melted" class="form-check-input">
-                                <label class="form-check-label" for="melted">175g unsalted butter, melted</label>
-                            </div>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="Philadelphia" name="Philadelphia" class="form-check-input">
-                                <label class="form-check-label" for="Philadelphia">500g Philadelphia cream cheese,
-                                    softened</label>
-                            </div>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="thickened" name="thickened" class="form-check-input">
-                                <label class="form-check-label" for="thickened">250ml thickened/whipping cream,
-                                    warm</label>
-                            </div>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="tbsppowdered" name="tbsppowdered" class="form-check-input">
-                                <label class="form-check-label" for="tbsppowdered">3 tbsp powdered gelatin + 3 tbsp
-                                    water</label>
-                            </div>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="dropspurple" name="dropspurple" class="form-check-input">
-                                <label class="form-check-label" for="dropspurple">5 drops purple food gel</label>
-                            </div>
-                            <div class="form-check form-check-rounded recipe-checkbox">
-                                <input type="checkbox" id="dropsblue" name="dropsblue" class="form-check-input">
-                                <label class="form-check-label" for="dropsblue">3 drops blue food gel</label>
-                            </div>
+                        @endforeach
+
+
+                        <!-- Cart Message (Initially Hidden) -->
+                        <div id="cart-message" class="mt-3" style="display: none;">
+                            <p><strong>Note:</strong> The following ingredients have been added to your cart:</p>
+                            <ul id="cart-list"></ul>
                         </div>
                     </div>
+
+                    <script>
+                        // Get the cart icon element and cart message
+                        let cartIcon = document.getElementById('cart-icon');
+                        let cartMessage = document.getElementById('cart-message');
+                        let cartList = document.getElementById('cart-list');
+
+                        // Add event listener for clicking the cart icon
+                        cartIcon.addEventListener('click', function() {
+                            let selectedIngredients = [];
+
+                            // Collect the selected ingredients
+                            document.querySelectorAll('.ingredient-checkbox:checked').forEach(function (checkbox) {
+                                selectedIngredients.push(checkbox.value);
+                            });
+
+                            // Clear the cart list before adding new items
+                            cartList.innerHTML = '';
+
+                            if (selectedIngredients.length > 0) {
+                                // Populate the cart list with the selected ingredients
+                                selectedIngredients.forEach(function (ingredient) {
+                                    let li = document.createElement('li');
+                                    li.textContent = ingredient;
+                                    cartList.appendChild(li);
+                                });
+
+                                // Show the cart message
+                                cartMessage.style.display = 'block';
+                            } else {
+                                // If no ingredients are selected, hide the cart message
+                                cartMessage.style.display = 'none';
+                            }
+                        });
+                    </script>
+
 
                     <div class="row mt-4 g-0">
                         <div class="col-lg-12">
                             <div class="rounded-12 bg-lightest-gray p-4">
                                 <h6>Nutrition Facts</h6>
                                 <ul class="Nutrition-list list-unstyled">
-                                    <li>
-                                        <span>Calories</span>
-                                        <span>219.9</span>
-                                    </li>
-                                    <li>
-                                        <span>Total Fat</span>
-                                        <span>10.7 g</span>
-                                    </li>
-                                    <li>
-                                        <span>Saturated Fat</span>
-                                        <span>2.2 g</span>
-                                    </li>
-                                    <li>
-                                        <span>Cholesterol</span>
-                                        <span>37.4 mg</span>
-                                    </li>
-                                    <li>
-                                        <span>Sodium</span>
-                                        <span>120.3 mg</span>
-                                    </li>
-                                    <li>
-                                        <span>Potassium</span>
-                                        <span>32.8 mg</span>
-                                    </li>
-                                    <li>
-                                        <span>Total Carbohydrate</span>
-                                        <span>22.3 g</span>
-                                    </li>
-                                    <li>
-                                        <span>Sugars</span>
-                                        <span>8.4 g</span>
-                                    </li>
-                                    <li>
-                                        <span>Protein</span>
-                                        <span>7.9 g</span>
-                                    </li>
+                                    @foreach($recipe->nutritionFacts as $nutrition)
+                                        <li>
+                                            <span>{{ $nutrition->nutrient_name }}</span>
+                                            <span>{{ $nutrition->amount }} {{ $nutrition->unit }}</span>
+                                        </li>
+                                    @endforeach
                                 </ul>
                             </div>
                         </div>
@@ -401,7 +351,9 @@
                     <li class="comment-item">
                         <div class="media">
                             <a href="#" class="tstbite-avatar align-self-start mr-3">
-                                <img src="{{ asset('storage/' . $comment->user->profile_image) }}" alt="Avatar">
+                                <img
+                                    src="{{ Auth::user()->profile_image ? URL::asset('/images/' .Auth::user()->profile_image) : URL::asset('images/user.png') }}"
+                                    alt="Avatar">
                             </a>
                             <div class="media-body">
                                 <div class="pt-1 pb-3">

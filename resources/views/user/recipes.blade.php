@@ -13,11 +13,11 @@
                             Dish Type <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#">Appetizers</a></li>
-                            <li><a href="#">Main Courses</a></li>
-                            <li><a href="#">Desserts</a></li>
-                            <li><a href="#">Snacks</a></li>
-                            <li><a href="#">Beverages</a></li>
+                            <li><a href="#" data-filter="Appetizers">Appetizers</a></li>
+                            <li><a href="#" data-filter="Main Courses">Main Courses</a></li>
+                            <li><a href="#" data-filter="Desserts">Desserts</a></li>
+                            <li><a href="#" data-filter="Snacks">Snacks</a></li>
+                            <li><a href="#" data-filter="Beverages">Beverages</a></li>
                         </ul>
 
                         <!-- Meal Type Filter -->
@@ -25,11 +25,11 @@
                             Meal Type <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#">Breakfast</a></li>
-                            <li><a href="#">Lunch</a></li>
-                            <li><a href="#">Dinners</a></li>
-                            <li><a href="#">Brunch</a></li>
-                            <li><a href="#">Late-Night Snacks</a></li>
+                            <li><a href="#" data-filter="Breakfast">Breakfast</a></li>
+                            <li><a href="#" data-filter="Lunch">Lunch</a></li>
+                            <li><a href="#" data-filter="Dinners">Dinners</a></li>
+                            <li><a href="#" data-filter="Brunch">Brunch</a></li>
+                            <li><a href="#" data-filter="Late-Night Snacks">Late-Night Snacks</a></li>
                         </ul>
 
                         <!-- Diet and Health Filter -->
@@ -37,10 +37,10 @@
                             Diet and Health <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#">Vegetarian</a></li>
-                            <li><a href="#">Gluten Free</a></li>
-                            <li><a href="#">Low-Carb</a></li>
-                            <li><a href="#">Keto</a></li>
+                            <li><a href="#" data-filter="Vegetarian">Vegetarian</a></li>
+                            <li><a href="#" data-filter="Gluten Free">Gluten Free</a></li>
+                            <li><a href="#" data-filter="Low-Carb">Low-Carb</a></li>
+                            <li><a href="#" data-filter="Keto">Keto</a></li>
                         </ul>
 
                         <!-- World Cuisine Filter -->
@@ -48,24 +48,22 @@
                             World Cuisine <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#">Arab Food</a></li>
-                            <li><a href="#">Chinese</a></li>
-                            <li><a href="#">Indian</a></li>
-                            <li><a href="#">Italian</a></li>
-                            <li><a href="#">Mexican</a></li>
-                            <li><a href="#">Korean</a></li>
+                            <li><a href="#" data-filter="Arab Food">Arab Food</a></li>
+                            <li><a href="#" data-filter="Chinese">Chinese</a></li>
+                            <li><a href="#" data-filter="Indian">Indian</a></li>
+                            <li><a href="#" data-filter="Italian">Italian</a></li>
+                            <li><a href="#" data-filter="Mexican">Mexican</a></li>
+                            <li><a href="#" data-filter="Korean">Korean</a></li>
                         </ul>
 
                         <!-- Seasonal Filter -->
                         <h6 class="filter-title" onclick="toggleList(this)">
-                            Seasonal <span class="icon">+</span>
+                            Quick <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#">Spring</a></li>
-                            <li><a href="#">Summer</a></li>
-                            <li><a href="#">Autumn</a></li>
-                            <li><a href="#">Winter</a></li>
+                            <li><a href="#" data-filter="Less than 30 min">Less than 30 min</a></li>
                         </ul>
+
                     </div>
                 </div>
             </div>
@@ -74,12 +72,23 @@
                 <div class=" d-flex search-box" style="margin-top: -20px;">
                     <input type="text" name="Search" placeholder=" Search"
                            class="form-control search-input" id="Search2">
+                    <button type="button">
+                        <img src="{{ URL::asset('images/icons/close.svg')}}" alt="img">
+                    </button>
                 </div>
 
                 <div class="row" id="recipes-container">
                     @foreach($recipes as $recipe)
                         <div class="col-lg-4 col-md-4 col-6">
                             <figure class="my-3 my-md-4 tstbite-card border rounded-6 overflow-hidden">
+                                <!-- Heart Icon -->
+                                <form action="{{ route('wishlist.add', $recipe->id) }}" method="POST" enctype="multipart/form-data">
+                                    @csrf
+                                    <button type="submit" class="heart-icon" title="Add to Favorites">
+                                        <img src="{{ URL::asset('images/icons/badge-heart.svg') }}" alt="Favorite Icon">
+                                    </button>
+                                </form>
+
                                 <a href="{{ route('user.singleRecipes', $recipe->id) }}"
                                    class="tstbite-animation stretched-link rounded-6">
                                     <img src="{{ asset('images/' . $recipe->image) }}" class="w-100 recipe-img"
@@ -87,48 +96,79 @@
                                 </a>
                                 <figcaption class="tstbite-delicious border-0">
                                     <div class="text-black pt-3 mb-2 px-3">
-                                        <div class="w-100 float-left">
-                                            <div class="float-left">
-                                                <div class="fabrx-ratings has-rating rating">
-                                                    @for ($i = 1; $i <= 5; $i++)
-                                                        <input type="radio"
-                                                               id="radio{{ $recipe->id }}{{ $i }}"
-                                                               name="rate{{ $recipe->id }}"
-                                                               value="{{ $i }}"
-                                                            {{ $recipe->comments->count() > 0 && $i <= round($recipe->comments->avg('rating')) ? 'checked' : '' }}>
-                                                        <label for="radio{{ $recipe->id }}{{ $i }}"
-                                                               class="custom-starboxes"></label>
-                                                    @endfor
-                                                </div>
+                                        <div class="d-flex flex-wrap w-100 align-items-center justify-content-between">
+                                            <!-- Star Ratings -->
+                                            <div class="fabrx-ratings has-rating rating">
+                                                @for ($i = 1; $i <= 5; $i++)
+                                                    <input type="radio"
+                                                           id="radio{{ $recipe->id }}{{ $i }}"
+                                                           name="rate{{ $recipe->id }}"
+                                                           value="{{ $i }}"
+                                                        {{ $recipe->comments->count() > 0 && $i <= round($recipe->comments->avg('rating')) ? 'checked' : '' }}>
+                                                    <label for="radio{{ $recipe->id }}{{ $i }}" class="custom-starboxes"></label>
+                                                @endfor
+                                            </div>
+
+                                            <!-- Time -->
+                                            <div class="text-gray-300 d-flex align-items-center">
+                                                <img src="{{ asset('images/icons/time.svg') }}" alt="Time Icon" style="max-width: 18px;">
+                                                <small class="text-primary">{{$recipe->time}} min</small>
                                             </div>
                                         </div>
+
+                                        <!-- Recipe Title -->
                                         <a href="{{ route('user.singleRecipes', $recipe->id) }}"
-                                           class="text-black d-block mt-1 font-weight-semibold big">
+                                           class="text-black d-block mt-1 mb-3 font-weight-semibold big">
                                             {{ $recipe->title }}
                                         </a>
                                     </div>
                                 </figcaption>
-                                <div class="d-flex flex-wrap justify-content-end">
-                                    <div class="text-gray-300 mb-2 px-3">
-                                        <img src="{{ asset('images/icons/calendar.svg') }}" alt="Icon">
-                                        <small>{{$recipe->time}}min</small>
-                                    </div>
-                                </div>
                             </figure>
                         </div>
                     @endforeach
                 </div>
 
                 <div class="text-center py-5">
-                    <a href="#0" class="btn btn-outline-dark px-4 px-md-5 py-1
-                    py-md-2 big font-weight-medium">
+                    <button id="load-more"
+                            class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
                         Load More
-                    </a>
+                    </button>
                 </div>
+
             </div>
         </div>
 
     </section>
+
+    <!-- Add jQuery for AJAX -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        let page = 1; // Current page number
+        $(document).ready(function () {
+            // Load more button functionality
+            $('#load-more').click(function () {
+                page++;
+                $.ajax({
+                    url: '{{ route("user.recipes") }}',
+                    method: 'GET',
+                    data: {
+                        page: page,
+                    },
+                    success: function (data) {
+                        if (data.html.trim() === '') {
+                            $('#load-more').hide();
+                        } else {
+                            // Append new recipes
+                            $('#recipes-container').append($(data.html).find('#recipes-container').html());
+                        }
+                    },
+                    error: function () {
+                        alert('Failed to load more recipes. Please try again later.');
+                    }
+                });
+            });
+        });
+    </script>
 
     <script>
         function toggleList(titleElement) {
@@ -145,10 +185,50 @@
             }
         }
 
-        // Hide all lists initially
-        document.querySelectorAll('.filter-list').forEach(list => {
-            list.style.display = "none";
+        // Add AJAX call to filter items when a filter is selected
+        document.querySelectorAll('.filter-list a').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Get the filter value from the data-filter attribute
+                const filter = this.getAttribute('data-filter');
+
+                // Make AJAX request to get filtered recipes
+                fetch(`/recipes?filter=${encodeURIComponent(filter)}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.querySelector('#recipe-container').innerHTML = data.html;
+                    })
+                    .catch(err => {
+                        console.log('Error:', err);
+                    });
+            });
         });
+
     </script>
+
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                title: 'Success!',
+                text: '{{ session('success') }}',
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ff672f',
+            });
+        </script>
+    @endif
+
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                title: 'Error!',
+                text: '{{ session('error') }}',
+                icon: 'error',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ff672f',
+            });
+        </script>
+    @endif
 
 @endsection

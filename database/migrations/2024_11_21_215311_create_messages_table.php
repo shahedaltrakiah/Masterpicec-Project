@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('sender_id')->constrained('users');
+            $table->foreignId('sender_id')->constrained('users')->nullable();
             $table->foreignId('receiver_id')->constrained('admins');
             $table->text('content');
             $table->boolean('is_read')->default(false);

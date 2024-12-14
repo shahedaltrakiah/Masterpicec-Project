@@ -19,12 +19,23 @@
                                             Explore Recipes
                                         </button>
                                     </a>
-                                    <a href="{{ route('login') }}">
-                                        <button class="btn btn-outline-primary "
-                                                type="button">
-                                            Share Your Recipe
-                                        </button>
-                                    </a>
+
+                                    @if(auth()->check())
+                                        <!-- User is logged in, go to the Share Recipes page -->
+                                        <a href="{{ route('user.recipes') }}">
+                                            <button class="btn btn-outline-primary" type="button">
+                                                Share Your Recipe
+                                            </button>
+                                        </a>
+                                    @else
+                                        <!-- User is not logged in, go to the Login page -->
+                                        <a href="{{ route('login') }}">
+                                            <button class="btn btn-outline-primary" type="button">
+                                                Share Your Recipe
+                                            </button>
+                                        </a>
+                                    @endif
+
                                 </div>
                             </div>
                         </div>
@@ -136,14 +147,14 @@
             @foreach ($categories as $category)
                 <div class="col-lg-2 col-md-4 col-6">
                     <figure class="my-3 text-center tstbite-card">
-                        <a href="{{ route('user.categories') }}"
+                        <a href="{{ route('user.category' , $category->id) }}"
                            class="tstbite-animation stretched-link rounded-circle">
                             <img src="{{ URL::asset('images/' . $category->image) }}" class="rounded-circle popular-category"
                                  alt="{{ $category->name }}">
                         </a>
                         <figcaption class="mt-2">
                             <a href="{{ route('user.categories') }}"
-                               class="tstbite-category-title">{{ $category->type }}</a>
+                               class="tstbite-category-title">{{ $category->name }}</a>
                         </figcaption>
                     </figure>
                 </div>
@@ -156,20 +167,16 @@
     <!-- Subscribe -->
     <section id="subscribe" class="tstbite-components bg-primary-light my-5 py-5">
         <div class="container">
-            <div class="row">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <h6 class="mt-0 mt-md-3 mb-3 text-center text-lg-left">Daily Cooking tips and <br>recipes to
-                            your inbox!</h6>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="input-group custom-input-group pl-0 pl-lg-5">
-                            <input type="email" class="form-control" placeholder="Email Address" id="emailInput" required>
-                            <div class="input-group-append">
-                                <button id="joinbtn" class="btn btn-primary" type="button">JOIN</button>
-                            </div>
-                        </div>
-                    </div>
+            <div class="row align-items-center">
+                <!-- Text Section -->
+                <div class="col-lg-8 text-center text-lg-left">
+                    <h3 class="mb-3" style="color: #FD7C43; font-weight: bold;">Join Our Community!</h3>
+                    <p class="mb-4">Get exclusive cooking tips and delicious recipes. Sign in to unlock a world of flavor and inspiration!</p>
+                    <a href="{{ route('login') }}" class="btn btn-primary" >Join Now</a>
+                </div>
+                <!-- Chef Image Section -->
+                <div class="col-lg-4 text-center">
+                    <img src="{{URL::asset('images/chef.png')}}" alt="Chef Illustration" style="max-width: 170px;">
                 </div>
             </div>
         </div>
@@ -229,39 +236,6 @@
             });
         </script>
     @endif
-
-    <script>
-        document.getElementById('joinbtn').addEventListener('click', function () {
-            const emailInput = document.querySelector('.form-control'); // Select the email input field
-            const email = emailInput.value.trim(); // Get and trim the input value
-
-            console.log('Trimmed email:', email); // Debug: Print the trimmed email
-
-            // Email validation regex
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!emailRegex.test(email)) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Invalid Email',
-                    text: 'Please enter a valid email address!',
-                    confirmButtonColor: '#FF672F',
-                });
-                return;
-            }
-
-            // If valid, show success message
-            Swal.fire({
-                icon: 'success',
-                title: 'Subscribed!',
-                text: 'Thank you for subscribing!',
-                confirmButtonColor: '#FF672F',
-            });
-
-            // Clear the input field
-            emailInput.value = '';
-        });
-    </script>
 
 
 @endsection

@@ -72,7 +72,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/manageMessages/{id}/status', [AdminController::class, 'messagesStatus'])->name('manageMessages.messagesStatus');
         Route::post('/manageMessages/reply', [AdminController::class, 'replyMessage'])->name('manageMessages.replyMessage');
 
-
         Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
     });
 });
@@ -103,7 +102,7 @@ Route::get('/kitchenTip/{id}', [UserController::class, 'kitchenTip'])->name('use
 Route::get('/kitchenTips', [UserController::class, 'kitchenTips'])->name('user.kitchenTips');
 
 // User Other Pages
-Route::post('/contact', [UserController::class, 'contact'])->name('user.contact');
+Route::match(['get', 'post'], '/contact', [UserController::class, 'contact'])->name('user.contact');
 Route::get('/about', [UserController::class, 'about'])->name('user.about');
 Route::get('/fqa', [UserController::class, 'fqa'])->name('user.fqa');
 Route::get('/privacyPolicy', [UserController::class, 'privacy'])->name('user.privacyPolicy');

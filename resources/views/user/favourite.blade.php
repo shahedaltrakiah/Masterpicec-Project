@@ -9,14 +9,14 @@
                     Favorites
                 </h5>
                 <div class="mr-2 mr-md-3">
-                    <small class="font-size-16">({{$favorites->count()}} Recipes)</small>
+                    <small class="font-size-16">({{ $totalFavorites }} Recipes)</small>
                 </div>
 
             </div>
 
         </div>
         <hr>
-        <div class="row">
+        <div id="favourite-container" class="row">
             @foreach ($favorites as $favorite)
                 <div class="col-lg-3 col-md-4 col-6 mb-4">
                     <figure class="tstbite-card position-relative">
@@ -65,10 +65,43 @@
         </div>
 
         <div class="text-center py-5">
-            <a href="#0" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">Load More</a>
+            <button id="load-more"
+                    class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+                Load More
+            </button>
         </div>
 
     </section>
+
+    <!-- Add jQuery for AJAX -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        let page = 1; // Current page number
+        $(document).ready(function () {
+            // Load more button functionality
+            $('#load-more').click(function () {
+                page++;
+                $.ajax({
+                    url: '{{ route("user.favourite") }}',
+                    method: 'GET',
+                    data: {
+                        page: page,
+                    },
+                    success: function (data) {
+                        if (data.html.trim() === '') {
+                            $('#load-more').hide();
+                        } else {
+                            // Append new recipes
+                            $('#favourite-container').append($(data.html).find('#favourite-container').html());
+                        }
+                    },
+                    error: function () {
+                        alert('Failed to load more recipes. Please try again later.');
+                    }
+                });
+            });
+        });
+    </script>
 
     @if (session('success'))
         <script>

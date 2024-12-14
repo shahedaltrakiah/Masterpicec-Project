@@ -21,7 +21,7 @@
     <div class="uk-width-1-2@m uk-padding-large uk-flex uk-flex-middle uk-flex-center" data-uk-height-viewport>
         <div class="uk-width-3-4@s">
             <div class="uk-text-center uk-margin-bottom">
-                <a class="uk-logo uk-text-primary uk-text-bold" href="#">
+                <a class="uk-logo uk-text-primary uk-text-bold" href="/">
                     <img src="{{ URL::asset('images/logo.png')}}" style="max-width: 150px;" alt="Taste & Chef">
                 </a>
             </div>
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="uk-width-1-1 uk-text-center">
-                    <button class="uk-button uk-button-primary uk-button-large">Sign In</button>
+                    <button class="uk-button uk-button-primary uk-button-large btn-form">Sign In</button>
                 </div>
             </form>
         </div>

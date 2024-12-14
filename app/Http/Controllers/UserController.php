@@ -11,7 +11,7 @@ use App\Models\Order;
 use App\Models\Comment;
 use App\Models\Wishlist;
 use App\Models\KitchenTips;
-
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -24,39 +24,16 @@ class UserController extends Controller
             })
             ->take(12);
 
-        $categories = Category::whereIn('id', function ($query) {
-            $query->select(DB::raw('MIN(id)'))
-                ->from('categories')
-                ->where('is_active', 1)
-                ->groupBy('type');
-        })->get();
+        $categories = Category::withCount('recipes')
+            ->orderByDesc('recipes_count')  // Sort by the number of recipes
+            ->take(5)  // Get the top 5 popular categories
+            ->get();
 
         $latestRecipes = Recipe::latest()->paginate(16);
 
 
         return view('user.index', compact('topRecipes', 'categories', 'latestRecipes'));
     }
-
-
-//    public function index()
-//    {
-//        // Fetch top-rated recipes
-//        $topRecipes = Recipe::with('comments')
-//            ->get()
-//            ->sortByDesc(function ($recipe) {
-//                return $recipe->comments->avg('rating') ?? 0; // Handle recipes without ratings
-//            })
-//            ->take(5);
-//
-//        // Fetch popular categories (categories with the most recipes)
-//        $popularCategories = Category::withCount('recipes')
-//            ->orderByDesc('recipes_count')  // Sort by the number of recipes
-//            ->take(5)  // Get the top 5 popular categories
-//            ->get();
-//
-//        // Pass data to the view
-//        return view('user.index', compact('topRecipes', 'popularCategories'));
-//    }
 
     // Display the categories page
     public function categories()
@@ -70,7 +47,7 @@ class UserController extends Controller
     public function category($id, Request $request)
     {
         $category = Category::with('recipes')->findOrFail($id);
-        $sortBy = $request->input('sort_by', 'latest'); // Default to 'latest' if no sort option is provided
+        $sortBy = $request->input('sort_by', 'latest');
 
         if ($sortBy == 'latest') {
             $recipes = $category->recipes()->orderBy('created_at', 'desc')->paginate(8);
@@ -89,12 +66,97 @@ class UserController extends Controller
         return view('user.category', compact('category', 'recipes'));
     }
 
-    // Display all recipes
-    public function recipes()
+    // Display all recipes with pagination
+    public function recipes(Request $request)
     {
-        $recipes = Recipe::take(12)->get();
+        $filter = $request->input('filter');
+
+        $recipesQuery = Recipe::query();
+
+        // Apply filter based on the selected category
+        switch ($filter) {
+            case 'Appetizers':
+                $recipesQuery->where('category_id', 3);
+                break;
+            case 'Main Courses':
+                $recipesQuery->where('category_id', 4);
+                break;
+            case 'Desserts':
+                $recipesQuery->where('category_id', 5);
+                break;
+            case 'Snacks':
+                $recipesQuery->where('category_id', 6);
+                break;
+            case 'Beverages':
+                $recipesQuery->where('category_id', 7);
+                break;
+            case 'Breakfast':
+                $recipesQuery->where('category_id', 8);
+                break;
+            case 'Lunch':
+                $recipesQuery->where('category_id', 9);
+                break;
+            case 'Dinners':
+                $recipesQuery->where('category_id', 10);
+                break;
+            case 'Brunch':
+                $recipesQuery->where('category_id', 11);
+                break;
+            case 'Late-Night Snacks':
+                $recipesQuery->where('category_id', 12);
+                break;
+            case 'Vegetarian':
+                $recipesQuery->where('category_id', 13);
+                break;
+            case 'Gluten Free':
+                $recipesQuery->where('category_id', 15);
+                break;
+            case 'Low-Carb':
+                $recipesQuery->where('category_id', 16);
+                break;
+            case 'Keto':
+                $recipesQuery->where('category_id', 17);
+                break;
+            case 'Arab Food':
+                $recipesQuery->where('category_id', 18);
+                break;
+            case 'Chinese':
+                $recipesQuery->where('category_id', 19);
+                break;
+            case 'Indian':
+                $recipesQuery->where('category_id', 20);
+                break;
+            case 'Italian':
+                $recipesQuery->where('category_id', 21);
+                break;
+            case 'Mexican':
+                $recipesQuery->where('category_id', 22);
+                break;
+            case 'Korean':
+                $recipesQuery->where('category_id', 23);
+                break;
+            case 'Less than 30 min':
+                $recipesQuery->where('category_id', 24);
+                break;
+            default:
+                // No filter applied, or handle default case
+                break;
+        }
+
+        // Get the recipes with pagination
+        $recipes = $recipesQuery->orderBy('category_id', 'desc')->paginate(12);
+
+        // Handle AJAX request to return filtered HTML
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('user.recipes', compact('recipes'))->render(),
+            ]);
+        }
+
+        // Return the view with the recipes
         return view('user.recipes', compact('recipes'));
     }
+
 
     public function recipe($id, Request $request)
     {
@@ -193,15 +255,23 @@ class UserController extends Controller
     // Handle the contact form submission
     public function contact(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email',
-            'message' => 'required|string',
-        ]);
+        if ($request->isMethod('post')) {
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email',
+                'message' => 'required|string',
+            ]);
 
-        Contact::create($validated);
+            Messages::create([
+                'sender_id' => Auth::check() ? Auth::id() : null,
+                'receiver_id' => 1,
+                'content' => $validated['message'],
+            ]);
 
-        return redirect()->route('user.contact')->with('success', 'Thank you for contacting us!');
+            return redirect()->route('user.contact')->with('success', 'Thank you for contacting us!');
+        }
+
+        return view('user.contact');
     }
 
     // Display the about page
@@ -225,24 +295,21 @@ class UserController extends Controller
     }
 
     // Display the user's favorite items
-    public function favourite()
+    public function favourite(Request $request)
     {
-        $favorites = auth()->user()->wishlist()->get(); // Retrieve all favorite recipes
-        return view('user.favourite', compact('favorites'));
+        $favorites = auth()->user()->wishlist()->paginate(8);
+
+        $totalFavorites = auth()->user()->wishlist()->count();
+
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('user.favourite', compact('favorites', 'totalFavorites'))->render(),
+            ]);
+        }
+
+        return view('user.favourite', compact('favorites', 'totalFavorites'));
     }
 
-
-    // Handle the subscription form submission
-    public function subscribe(Request $request)
-    {
-        $validated = $request->validate([
-            'email' => 'required|email',
-        ]);
-
-        Subscribtion::create($validated);
-
-        return redirect()->route('user.subscribe')->with('success', 'You have successfully subscribed!');
-    }
 
     // Handle the cart form submission
     public function cart(Request $request)
@@ -271,13 +338,27 @@ class UserController extends Controller
         return redirect()->route('user.checkout')->with('success', 'Checkout successful!');
     }
 
+    // Terms Page
     public function terms()
     {
         return view('user.termsOfService');
     }
 
+    // Privacy Page
     public function privacy(){
         return view('user.privacyPolicy');
+    }
+
+    // FQA Page
+    public function fqa()
+    {
+        return view ('user.fqa');
+    }
+
+    // Search Page
+    public function search()
+    {
+        return view ('user.search');
     }
 
 }
