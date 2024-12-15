@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
 
 class User extends Authenticatable
 {
@@ -55,16 +57,20 @@ class User extends Authenticatable
         return $this->hasMany(Comment::class);
     }
 
-    // Relationship with Followers (Who is following)
-    public function followers()
+
+    public function followers(): BelongsToMany
     {
-        return $this->hasMany(Follower::class, 'follower_id');
+        return $this->belongsToMany( User::class, 'followers', 'followed_id',  'follower_id' );
     }
 
-    // Relationship with Following (Who they are following)
-    public function following()
+    public function following(): BelongsToMany
     {
-        return $this->hasMany(Follower::class, 'followed_id');
+        return $this->belongsToMany( User::class, 'followers', 'follower_id', 'followed_id');
+    }
+
+    public function isFollowing($user)
+    {
+        return $this->following()->where('followed_id', $user->id)->exists();
     }
 
     // Relationship with Wishlist

@@ -4,7 +4,13 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
-
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\FavouriteController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\MessageController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -25,10 +31,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
         //Tasks
-        Route::put('/manageTasks/{id}/status', [AdminController::class, 'updateStatus'])->name('manageTasks.updateStatus');
-        Route::post('/manageTasks/store', [AdminController::class, 'storeTask'])->name('manageTasks.store');
-        Route::delete('/manageTasks/destroy/{id}', [AdminController::class, 'destroyTask'])->name('manageTasks.destroy');
-        Route::put('/manageTasks/update/{id}', [AdminController::class, 'updateTask'])->name('manageTasks.update');
+        Route::put('/manageTasks/{id}/status', [TaskController::class, 'updateStatus'])->name('manageTasks.updateStatus');
+        Route::post('/manageTasks/store', [TaskController::class, 'storeTask'])->name('manageTasks.store');
+        Route::delete('/manageTasks/destroy/{id}', [TaskController::class, 'destroyTask'])->name('manageTasks.destroy');
+        Route::put('/manageTasks/update/{id}', [TaskController::class, 'updateTask'])->name('manageTasks.update');
 
 
         // Admin Profile
@@ -45,32 +51,32 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 
         // Categories
-        Route::get('/manageCategory', [AdminController::class, 'manageCategory'])->name('manageCategory');
-        Route::post('/manageCategory/store', [AdminController::class, 'storeCategory'])->name('manageCategory.store');
-        Route::put('/manageCategory/update/{id}', [AdminController::class, 'updateCategory'])->name('manageCategory.update');
-        Route::delete('/manageCategory/destroy/{id}', [AdminController::class, 'destroyCategory'])->name('manageCategory.destroy');
-        Route::put('/manageCategory/toggle-status/{id}', [AdminController::class, 'toggleStatus'])->name('manageCategory.toggleStatus');
+        Route::get('/manageCategory', [CategoryController::class, 'manageCategory'])->name('manageCategory');
+        Route::post('/manageCategory/store', [CategoryController::class, 'storeCategory'])->name('manageCategory.store');
+        Route::put('/manageCategory/update/{id}', [CategoryController::class, 'updateCategory'])->name('manageCategory.update');
+        Route::delete('/manageCategory/destroy/{id}', [CategoryController::class, 'destroyCategory'])->name('manageCategory.destroy');
+        Route::put('/manageCategory/toggle-status/{id}', [CategoryController::class, 'toggleStatus'])->name('manageCategory.toggleStatus');
 
         // Recipes
-        Route::get('/manageRecipes', [AdminController::class, 'manageRecipes'])->name('manageRecipes');
-        Route::post('/manageRecipes/store', [AdminController::class, 'storeRecipe'])->name('manageRecipes.store');
-        Route::get('/manageRecipes/view/{id}', [AdminController::class, 'viewRecipe'])->name('manageRecipes.view');
-        Route::put('/manageRecipes/update/{id}', [AdminController::class, 'updateRecipe'])->name('manageRecipes.update');
-        Route::delete('/manageRecipes/destroy/{id}', [AdminController::class, 'destroyRecipe'])->name('manageRecipes.destroy');
-        Route::put('/manageRecipes/toggle-status/{id}', [AdminController::class, 'toggleRecipeStatus'])->name('manageRecipes.toggleRecipeStatus');
+        Route::get('/manageRecipes', [RecipeController::class, 'manageRecipes'])->name('manageRecipes');
+        Route::post('/manageRecipes/store', [RecipeController::class, 'storeRecipe'])->name('manageRecipes.store');
+        Route::get('/manageRecipes/view/{id}', [RecipeController::class, 'viewRecipe'])->name('manageRecipes.view');
+        Route::put('/manageRecipes/update/{id}', [RecipeController::class, 'updateRecipe'])->name('manageRecipes.update');
+        Route::delete('/manageRecipes/destroy/{id}', [RecipeController::class, 'destroyRecipe'])->name('manageRecipes.destroy');
+        Route::put('/manageRecipes/toggle-status/{id}', [RecipeController::class, 'toggleRecipeStatus'])->name('manageRecipes.toggleRecipeStatus');
 
         // Orders
-        Route::get('/manageOrders', [AdminController::class, 'manageOrders'])->name('manageOrders');
-        Route::put('/manageOrders/update/{id}', [AdminController::class, 'updateOrder'])->name('manageOrders.update');
+        Route::get('/manageOrders', [OrderController::class, 'manageOrders'])->name('manageOrders');
+        Route::put('/manageOrders/update/{id}', [OrderController::class, 'updateOrder'])->name('manageOrders.update');
 
         // Comments
-        Route::get('/manageComments', [AdminController::class, 'manageComments'])->name('manageComments');
-        Route::put('/manageComments/update/{id}', [AdminController::class, 'updateComments'])->name('manageComments.update');
+        Route::get('/manageComments', [CommentController::class, 'manageComments'])->name('manageComments');
+        Route::put('/manageComments/update/{id}', [CommentController::class, 'updateComments'])->name('manageComments.update');
 
         //Messages
-        Route::get('/manageMessages', [AdminController::class, 'manageMessages'])->name('manageMessages');
-        Route::put('/manageMessages/{id}/status', [AdminController::class, 'messagesStatus'])->name('manageMessages.messagesStatus');
-        Route::post('/manageMessages/reply', [AdminController::class, 'replyMessage'])->name('manageMessages.replyMessage');
+        Route::get('/manageMessages', [MessageController::class, 'manageMessages'])->name('manageMessages');
+        Route::put('/manageMessages/{id}/status', [MessageController::class, 'messagesStatus'])->name('manageMessages.messagesStatus');
+        Route::post('/manageMessages/reply', [MessageController::class, 'replyMessage'])->name('manageMessages.replyMessage');
 
         Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
     });
@@ -81,28 +87,37 @@ Route::prefix('admin')->name('admin.')->group(function () {
 Route::get('/', [UserController::class, 'index'])->name('user.index');
 
 // User Category
-Route::get('/categories', [UserController::class, 'categories'])->name('user.categories');
-Route::get('/categories/{id}', [UserController::class, 'category'])->name('user.category');
+Route::get('/categories', [CategoryController::class, 'categories'])->name('user.categories');
+Route::get('/categories/{id}', [CategoryController::class, 'category'])->name('user.category');
 
 // User Recipes
-Route::get('/recipes', [UserController::class, 'recipes'])->name('user.recipes');
-Route::get('/recipe/{id}', [UserController::class, 'recipe'])->name('user.singleRecipes');
-Route::post('/recipe/{id}/comment', [UserController::class, 'saveComment'])->name('recipe.comment');
+Route::get('/recipes', [RecipeController::class, 'recipes'])->name('user.recipes');
+Route::get('/recipe/{id}', [RecipeController::class, 'recipe'])->name('user.singleRecipes');
+Route::post('/recipe/{id}/comment', [CommentController::class, 'saveComment'])->name('recipe.comment');
+Route::post ('/recipes/store', [RecipeController::class, 'storeUserRecipe'])->name('user.recipe.store');
+Route::get('/profile/{id}', [RecipeController::class, 'editUserRecipe'])->name('user.recipes.edit');
+Route::put('/profile/{id}', [RecipeController::class, 'updateUserRecipe'])->name('user.recipes.update');
+Route::get('/recipes/search', [RecipeController::class, 'search'])->name('recipe.search');
+
+
+Route::get('/user/profile/{id}', [UserController::class, 'userProfileView'])->name('user.profile');
+Route::post('/user/follow/{id}', [UserController::class, 'followUser'])->name('user.follow');
 
 // User What to cook
 Route::get('/whatToCook', [UserController::class, 'whatToCook'])->name('user.whatToCook');
 
 // User Favourite
-Route::get('/favourite', [UserController::class, 'favourite'])->name('user.favourite');
-Route::post('/favourite/add/{id}', [UserController::class, 'addToWishlist'])->name('wishlist.add');
-Route::delete('/favourite/destroy/{id}', [UserController::class, 'destroyWishlist'])->name('wishlist.destroy');
+Route::get('/favourite', [FavouriteController::class, 'favourite'])->name('user.favourite');
+Route::post('/favourite/add/{id}', [FavouriteController::class, 'addToWishlist'])->name('wishlist.add');
+Route::delete('/favourite/destroy/{id}', [FavouriteController::class, 'destroyWishlist'])->name('wishlist.destroy');
 
 // User Kitchen Tips
 Route::get('/kitchenTip/{id}', [UserController::class, 'kitchenTip'])->name('user.kitchenTip');
 Route::get('/kitchenTips', [UserController::class, 'kitchenTips'])->name('user.kitchenTips');
 
 // User Other Pages
-Route::match(['get', 'post'], '/contact', [UserController::class, 'contact'])->name('user.contact');
+Route::match(['get', 'post'], '/contact', [MessageController::class, 'contact'])->name('user.contact');
+
 Route::get('/about', [UserController::class, 'about'])->name('user.about');
 Route::get('/fqa', [UserController::class, 'fqa'])->name('user.fqa');
 Route::get('/privacyPolicy', [UserController::class, 'privacy'])->name('user.privacyPolicy');
@@ -110,14 +125,17 @@ Route::get('/termsOfService', [UserController::class, 'terms'])->name('user.term
 Route::post('/subscribe', [UserController::class, 'subscribe'])->name('user.subscribe');
 
 // User Cart & Checkout
-Route::post('/cart', [UserController::class, 'cart'])->name('user.cart');
-Route::post('/checkout', [UserController::class, 'checkout'])->name('user.checkout');
+Route::match(['get', 'post'], '/cart', [OrderController::class, 'cart'])->name('user.cart');
+Route::match(['get', 'post'], '/checkout', [OrderController::class, 'checkout'])->name('user.checkout');
+Route::put('/orders/{order}/cancel', [OrderController::class, 'cancelOrder'])->name('orders.cancel');
+
 
 // Profile Routes
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
 });
 
 // Authentication Routes

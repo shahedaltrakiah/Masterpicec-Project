@@ -11,9 +11,10 @@ class Ingredients extends Model
 
     protected $fillable = [
         'recipe_id',
-        'ingredient_name',
+        'name',
         'quantity',
         'price',
+        'unit'
     ];
 
     // Relationship with Recipe
@@ -22,8 +23,9 @@ class Ingredients extends Model
         return $this->belongsTo(Recipe::class , 'recipe_id');
     }
 
-    public function ingredient()
+    public function order_items()
     {
-        return $this->belongsTo(Ingredients::class , 'ingredient_id');
+        return $this->hasMany(OrderItems::class);
     }
+
 }

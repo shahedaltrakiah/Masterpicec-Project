@@ -13,11 +13,11 @@
                             Dish Type <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#" data-filter="Appetizers">Appetizers</a></li>
-                            <li><a href="#" data-filter="Main Courses">Main Courses</a></li>
-                            <li><a href="#" data-filter="Desserts">Desserts</a></li>
-                            <li><a href="#" data-filter="Snacks">Snacks</a></li>
-                            <li><a href="#" data-filter="Beverages">Beverages</a></li>
+                            <li><a href="javascript:void(0)" onclick="filterResults('dish_type', 'Appetizers')">Appetizers</a></li>
+                            <li><a href="javascript:void(0)" onclick="filterResults('dish_type', 'Main Courses')">Main Courses</a></li>
+                            <li><a href="javascript:void(0)" onclick="filterResults('dish_type', 'Desserts')">Desserts</a></li>
+                            <li><a href="javascript:void(0)"  onclick="filterResults('dish_type', 'Snacks')">Snacks</a></li>
+                            <li><a href="javascript:void(0)"  onclick="filterResults('dish_type', 'Beverages')">Beverages</a></li>
                         </ul>
 
                         <!-- Meal Type Filter -->
@@ -25,11 +25,12 @@
                             Meal Type <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#" data-filter="Breakfast">Breakfast</a></li>
-                            <li><a href="#" data-filter="Lunch">Lunch</a></li>
-                            <li><a href="#" data-filter="Dinners">Dinners</a></li>
-                            <li><a href="#" data-filter="Brunch">Brunch</a></li>
-                            <li><a href="#" data-filter="Late-Night Snacks">Late-Night Snacks</a></li>
+                            <li><a href="javascript:void(0)" onclick="filterResults('meal_type', 'Breakfast')">Breakfast</a></li>
+                            <li><a href="#" onclick="filterResults('meal_type', 'Lunch')">Lunch</a></li>
+                            <li><a href="#" onclick="filterResults('meal_type', 'Dinners')">Dinners</a></li>
+                            <li><a href="#" onclick="filterResults('meal_type', 'Brunch')">Brunch</a></li>
+                            <li><a href="#" onclick="filterResults('meal_type', 'Late-Night Snacks')">Late-Night
+                                    Snacks</a></li>
                         </ul>
 
                         <!-- Diet and Health Filter -->
@@ -37,10 +38,10 @@
                             Diet and Health <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#" data-filter="Vegetarian">Vegetarian</a></li>
-                            <li><a href="#" data-filter="Gluten Free">Gluten Free</a></li>
-                            <li><a href="#" data-filter="Low-Carb">Low-Carb</a></li>
-                            <li><a href="#" data-filter="Keto">Keto</a></li>
+                            <li><a href="#" onclick="filterResults('diet_health', 'Vegetarian')">Vegetarian</a></li>
+                            <li><a href="#" onclick="filterResults('diet_health', 'Gluten Free')">Gluten Free</a></li>
+                            <li><a href="#" onclick="filterResults('diet_health', 'Low-Carb')">Low-Carb</a></li>
+                            <li><a href="#" onclick="filterResults('diet_health', 'Keto')">Keto</a></li>
                         </ul>
 
                         <!-- World Cuisine Filter -->
@@ -48,12 +49,12 @@
                             World Cuisine <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#" data-filter="Arab Food">Arab Food</a></li>
-                            <li><a href="#" data-filter="Chinese">Chinese</a></li>
-                            <li><a href="#" data-filter="Indian">Indian</a></li>
-                            <li><a href="#" data-filter="Italian">Italian</a></li>
-                            <li><a href="#" data-filter="Mexican">Mexican</a></li>
-                            <li><a href="#" data-filter="Korean">Korean</a></li>
+                            <li><a href="#" onclick="filterResults('world_cuisine', 'Arab Food')">Arab Food</a></li>
+                            <li><a href="#" onclick="filterResults('world_cuisine', 'Chinese')">Chinese</a></li>
+                            <li><a href="#" onclick="filterResults('world_cuisine', 'Indian')">Indian</a></li>
+                            <li><a href="#" onclick="filterResults('world_cuisine', 'Italian')">Italian</a></li>
+                            <li><a href="#" onclick="filterResults('world_cuisine', 'Mexican')">Mexican</a></li>
+                            <li><a href="#" onclick="filterResults('world_cuisine', 'Korean')">Korean</a></li>
                         </ul>
 
                         <!-- Seasonal Filter -->
@@ -61,28 +62,31 @@
                             Quick <span class="icon">+</span>
                         </h6>
                         <ul class="filter-list">
-                            <li><a href="#" data-filter="Less than 30 min">Less than 30 min</a></li>
+                            <li><a href="#" onclick="filterResults('quick', 'Less than 30 min')">Less than 30 min</a>
+                            </li>
                         </ul>
-
                     </div>
                 </div>
             </div>
             <div class="col-9">
 
-                <div class=" d-flex search-box" style="margin-top: -20px;">
-                    <input type="text" name="Search" placeholder=" Search"
-                           class="form-control search-input" id="Search2">
-                    <button type="button">
-                        <img src="{{ URL::asset('images/icons/close.svg')}}" alt="img">
-                    </button>
+                <div class="recipe-component search">
+                    <div class="input-group custom-input-group">
+                        <form action="{{ route('recipe.search') }}" method="GET">
+                            <input type="text" class="form-control border" placeholder="Search Recipe" name="search"
+                                   value="{{ request()->input('search') }}">
+                        </form>
+                    </div>
                 </div>
+
 
                 <div class="row" id="recipes-container">
                     @foreach($recipes as $recipe)
-                        <div class="col-lg-4 col-md-4 col-6">
+                        <div class="col-lg-4 col-md-4 col-6 recipe-item">
                             <figure class="my-3 my-md-4 tstbite-card border rounded-6 overflow-hidden">
                                 <!-- Heart Icon -->
-                                <form action="{{ route('wishlist.add', $recipe->id) }}" method="POST" enctype="multipart/form-data">
+                                <form action="{{ route('wishlist.add', $recipe->id) }}" method="POST"
+                                      enctype="multipart/form-data">
                                     @csrf
                                     <button type="submit" class="heart-icon" title="Add to Favorites">
                                         <img src="{{ URL::asset('images/icons/badge-heart.svg') }}" alt="Favorite Icon">
@@ -105,13 +109,15 @@
                                                            name="rate{{ $recipe->id }}"
                                                            value="{{ $i }}"
                                                         {{ $recipe->comments->count() > 0 && $i <= round($recipe->comments->avg('rating')) ? 'checked' : '' }}>
-                                                    <label for="radio{{ $recipe->id }}{{ $i }}" class="custom-starboxes"></label>
+                                                    <label for="radio{{ $recipe->id }}{{ $i }}"
+                                                           class="custom-starboxes"></label>
                                                 @endfor
                                             </div>
 
                                             <!-- Time -->
                                             <div class="text-gray-300 d-flex align-items-center">
-                                                <img src="{{ asset('images/icons/time.svg') }}" alt="Time Icon" style="max-width: 18px;">
+                                                <img src="{{ asset('images/icons/time.svg') }}" alt="Time Icon"
+                                                     style="max-width: 18px;">
                                                 <small class="text-primary">{{$recipe->time}} min</small>
                                             </div>
                                         </div>
@@ -185,25 +191,19 @@
             }
         }
 
-        // Add AJAX call to filter items when a filter is selected
-        document.querySelectorAll('.filter-list a').forEach(item => {
-            item.addEventListener('click', function(e) {
-                e.preventDefault();
+        function filterResults(filterType, filterValue) {
+            const currentUrl = new URL(window.location.href);
+            const existingFilter = currentUrl.searchParams.get(filterType);
 
-                // Get the filter value from the data-filter attribute
-                const filter = this.getAttribute('data-filter');
+            if (existingFilter) {
+                const newFilterValue = existingFilter + ',' + filterValue;
+                currentUrl.searchParams.set(filterType, newFilterValue);
+            } else {
+                currentUrl.searchParams.set(filterType, filterValue);
+            }
 
-                // Make AJAX request to get filtered recipes
-                fetch(`/recipes?filter=${encodeURIComponent(filter)}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        document.querySelector('#recipe-container').innerHTML = data.html;
-                    })
-                    .catch(err => {
-                        console.log('Error:', err);
-                    });
-            });
-        });
+            window.location.href = currentUrl.toString();
+        }
 
     </script>
 

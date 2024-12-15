@@ -25,7 +25,7 @@ class OrderItems extends Model
     // Relationship with Ingredient
     public function ingredient()
     {
-        return $this->belongsTo(Ingredients::class , 'ingredient_id');
+        return $this->belongsTo(Ingredients::class, 'ingredient_id');
     }
 
 }

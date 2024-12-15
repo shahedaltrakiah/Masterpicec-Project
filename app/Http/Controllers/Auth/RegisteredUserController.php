@@ -42,7 +42,7 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'phone_number' => $request->phone_number,
-            'profile_image' => 'images/user.png',
+            'profile_image' => '',
         ]);
 
         event(new Registered($user));

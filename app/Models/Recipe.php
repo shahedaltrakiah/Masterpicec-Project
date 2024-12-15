@@ -16,13 +16,12 @@ class Recipe extends Model
     // Relationship with Ingredients
     public function ingredients()
     {
-        return $this->hasMany(Ingredients::class , 'recipe_id');
+        return $this->hasMany(Ingredients::class);
     }
 
-    // Relationship with Instructions
     public function instructions()
     {
-        return $this->hasMany(Instructions::class , 'recipe_id');
+        return $this->hasMany(Instructions::class);
     }
 
     // Relationship with Nutrition Facts

@@ -1,0 +1,414 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Recipe;
+use Illuminate\Http\Request;
+use App\Models\NutritionFacts;
+use App\Models\Ingredients;
+use App\Models\Instructions;
+
+class RecipeController extends Controller
+{
+    // -------------- Mange Recipes Admin ------------------
+
+    // Display all recipes
+    public function manageRecipes()
+    {
+        $recipes = Recipe::with(['category', 'user'])->get();
+        $categories = Category::all();
+        return view('admin.manage-recipes', compact('recipes', 'categories'));
+
+    }
+
+    // View Recipe details
+    public function viewRecipe($id)
+    {
+        $recipe = Recipe::with(['category', 'user'])->findOrFail($id);
+
+        return view('admin.view-recipes', compact('recipe'));
+    }
+
+    // Store a new recipe
+    public function storeRecipe(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|unique:recipes|max:255',
+            'description' => 'required',
+            'type' => 'required|exists:categories,id',
+            'time' => 'required',
+            'recipe_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $recipe = new Recipe();
+        $recipe->user_id = auth()->user()->id;
+        $recipe->title = $request->title;
+        $recipe->description = $request->description;
+        $recipe->category_id = $request->type;
+        $recipe->time = $request->time;
+
+        if ($request->hasFile('recipe_image')) {
+            $fileName = Str::slug($recipe->title) . '.' . $request->file('recipe_image')->getClientOriginalExtension();
+            $path = $request->file('recipe_image')->storeAs('recipes', $fileName, 'public');
+            $recipe->image = $path;
+        }
+
+        $recipe->save();
+
+        return redirect()->back()->with('success', 'Recipe created successfully.');
+    }
+
+    // Update recipe details
+    public function updateRecipe(Request $request, $id)
+    {
+        $request->validate([
+            'title' => 'required|unique:recipes,title,' . $id . '|max:255',
+            'description' => 'required',
+            'type' => 'required|exists:categories,id',
+            'time' => 'required',
+            'recipe_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $recipe = Recipe::findOrFail($id);
+        $recipe->title = $request->title;
+        $recipe->description = $request->description;
+        $recipe->category_id = $request->type;
+        $recipe->time = $request->time;
+
+        if ($request->hasFile('recipe_image')) {
+            $fileName = Str::slug($recipe->title) . '.' . $request->file('recipe_image')->getClientOriginalExtension();
+            $path = $request->file('recipe_image')->storeAs('recipes', $fileName, 'public');
+            $recipe->image = $path;
+        }
+
+        $recipe->save();
+
+        return redirect()->back()->with('success', 'Recipe updated successfully.');
+    }
+
+    // Delete a recipe
+    public function destroyRecipe($id)
+    {
+        $recipe = Recipe::findOrFail($id);
+        $recipe->delete();
+
+        return redirect()->back()->with('success', 'Recipe deleted successfully.');
+    }
+
+    // Mange View Recipe from the user page
+    public function toggleRecipeStatus(Request $request, $id)
+    {
+        $recipe = Recipe::findOrFail($id);
+
+        $recipe->is_active = $request->is_active;
+        $recipe->save();
+
+        return response()->json(['success' => true]);
+    }
+
+    // -------------- Mange Recipes User ------------------
+
+
+    // Display all recipes with pagination
+    public function recipes(Request $request)
+    {
+        $filter = $request->input('filter');
+
+        $recipesQuery = Recipe::query();
+
+        if ($request->has('dish_type')) {
+            switch ($request->input('dish_type')) {
+                case 'Appetizers':
+                    $recipesQuery->where('category_id', 3);
+                    break;
+                case 'Main Courses':
+                    $recipesQuery->where('category_id', 4);
+                    break;
+                case 'Desserts':
+                    $recipesQuery->where('category_id', 5);
+                    break;
+                case 'Snacks':
+                    $recipesQuery->where('category_id', 6);
+                    break;
+                case 'Beverages':
+                    $recipesQuery->where('category_id', 7);
+                    break;
+            }
+        }
+
+        if ($request->has('quick')) {
+            switch ($request->input('quick')) {
+                case 'Less than 30 min':
+                    $recipesQuery->where('category_id', 24);
+                    break;
+            }
+        }
+
+        if ($request->has('meal_type')) {
+            switch ($request->input('meal_type')) {
+                case 'Breakfast':
+                    $recipesQuery->where('category_id', 8);
+                    break;
+                case 'Lunch':
+                    $recipesQuery->where('category_id', 9);
+                    break;
+                case 'Dinners':
+                    $recipesQuery->where('category_id', 10);
+                    break;
+                case 'Brunch':
+                    $recipesQuery->where('category_id', 11);
+                    break;
+                case 'Late-Night Snacks':
+                    $recipesQuery->where('category_id', 12);
+                    break;
+            }
+        }
+
+        if ($request->has('diet')) {
+            switch ($request->input('diet')) {
+                case 'Vegetarian':
+                    $recipesQuery->where('category_id', 13);
+                    break;
+                case 'Gluten Free':
+                    $recipesQuery->where('category_id', 15);
+                    break;
+                case 'Low-Carb':
+                    $recipesQuery->where('category_id', 16);
+                    break;
+                case 'Keto':
+                    $recipesQuery->where('category_id', 17);
+                    break;
+            }
+        }
+
+        if ($request->has('cuisine')) {
+            switch ($request->input('cuisine')) {
+                case 'Arab Food':
+                    $recipesQuery->where('category_id', 18);
+                    break;
+                case 'Chinese':
+                    $recipesQuery->where('category_id', 19);
+                    break;
+                case 'Indian':
+                    $recipesQuery->where('category_id', 20);
+                    break;
+                case 'Italian':
+                    $recipesQuery->where('category_id', 21);
+                    break;
+                case 'Mexican':
+                    $recipesQuery->where('category_id', 22);
+                    break;
+                case 'Korean':
+                    $recipesQuery->where('category_id', 23);
+                    break;
+            }
+        }
+
+        $recipes = $recipesQuery->orderBy('category_id', 'desc')->paginate(12);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('user.recipes', compact('recipes'))->render(),
+            ]);
+        }
+
+        return view('user.recipes', compact('recipes'));
+    }
+
+    public function search(Request $request)
+    {
+        $query = $request->input('search');
+
+        $recipes = Recipe::where('title', 'like', "%$query%")
+            ->orWhereHas('category', function($q) use ($query) {
+                $q->where('name', 'like', "%$query%"); }) ->get();
+
+        return view('user.recipes', compact('recipes'));
+    }
+
+    public function recipe($id, Request $request)
+    {
+        $recipe = Recipe::findOrFail($id);
+
+        $page = $request->get('page', 1);
+        $commentsPerPage = 3;
+
+        // Retrieve comments with pagination
+        $comments = $recipe->comments()->paginate($commentsPerPage, ['*'], 'page', $page);
+
+        // Check if there are more comments to load
+        $hasMoreComments = $comments->hasMorePages();
+
+        // Get related recipes based on the current recipe's category
+        $relatedRecipes = Recipe::where('category_id', $recipe->category_id)
+            ->where('id', '!=', $id)
+            ->take(8)
+            ->get();
+
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('user.singleRecipe', compact('recipe', 'comments', 'relatedRecipes'))->render(),
+                'hasMoreComments' => $hasMoreComments
+            ]);
+        }
+
+        return view('user.singleRecipe', compact('recipe', 'comments', 'relatedRecipes'));
+    }
+
+    public function storeUserRecipe(Request $request)
+    {
+        // Validate the input data
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:100',
+            'description' => 'required|string',
+            'time' => 'required|integer|min:1',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'category_id' => 'required|integer|exists:categories,id',
+            'service' => 'required|integer|min:1',
+            'ingredients' => 'required|array',
+            'ingredients.*' => 'required|string',
+            'ingredientAmounts' => 'required|array',
+            'ingredientAmounts.*' => 'required|string',
+            'unite' => 'required|array',
+            'unite.*' => 'required|string',
+            'instructions' => 'required|array',
+            'instructions.*' => 'required|string',
+            'calories' => 'nullable|numeric',
+            'protein' => 'nullable|numeric',
+            'fat' => 'nullable|numeric',
+            'carbohydrates' => 'nullable|numeric',
+        ]);
+
+        // Check if user is authenticated
+        if (!auth()->check()) {
+            return redirect()->back()->withErrors('User not authenticated.');
+        }
+
+        // Create the new recipe
+        $recipe = new Recipe();
+        $recipe->user_id = auth()->id();
+        $recipe->title = $validatedData['title'];
+        $recipe->description = $validatedData['description'];
+        $recipe->time = $validatedData['time'];
+        $recipe->service = $validatedData['service'];
+        $recipe->category_id = $validatedData['category_id'];
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('recipes', 'public');
+            $recipe->image = $imagePath;
+        }
+
+        // Save the recipe first
+        $recipe->save();
+
+        // Save nutrition facts
+        $nutritionFacts = [];
+
+        $nutritionFields = [
+            'calories' => 'Calories',
+            'protein' => 'Protein',
+            'fat' => 'Fat',
+            'carbohydrates' => 'Carbohydrates'
+        ];
+
+        foreach ($nutritionFields as $field => $nutrient) {
+            // Only save if the value exists in the validated data
+            if (isset($validatedData[$field]) && $validatedData[$field] !== null) {
+                // Check if it's calories and set the default unit to 'kcal', else set to 'g'
+                $unit = $field === 'calories' ? 'kcal' : 'g';
+
+                $nutritionFacts[] = [
+                    'recipe_id' => $recipe->id,
+                    'nutrient_name' => $nutrient,
+                    'amount' => $validatedData[$field],
+                    'unit' => $unit,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+        }
+
+        NutritionFacts::insert($nutritionFacts);
+
+        // Save ingredients
+        $ingredients = [];
+        foreach ($validatedData['ingredients'] as $index => $ingredient) {
+            $ingredients[] = [
+                'recipe_id' => $recipe->id,
+                'name' => $ingredient,
+                'quantity' => $validatedData['ingredientAmounts'][$index],
+                'unit' => $validatedData['unite'][$index],
+                'price' => $validatedData['ingredientPrices'][$index] ?? 0, // Default value for price
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+        Ingredients::insert($ingredients); // Insert the ingredients data
+
+        // Save instructions
+        $instructions = [];
+        foreach ($validatedData['instructions'] as $index => $instruction) {
+            $instructions[] = [
+                'recipe_id' => $recipe->id,
+                'step_number' => $index + 1,
+                'description' => $instruction,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+        Instructions::insert($instructions); // Insert the instructions data
+
+        // Log the recipe data for debugging
+        \Log::info('Recipe saved: ', $recipe->toArray());
+
+        // Redirect back with success message
+        return redirect()->back()->with('success', 'Recipe created successfully!');
+    }
+
+    public function editUserRecipe($recipeId)
+    {
+        // Retrieve the recipe by ID
+        $recipe = Recipe::findOrFail($recipeId);
+
+        return view('user.recipes.edit', compact('recipe'));
+    }
+
+    public function updateUserRecipe(Request $request, $recipeId)
+    {
+        $recipe = Recipe::findOrFail($recipeId);
+
+        // Validate and update the recipe
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'time' => 'required|integer',
+            'description' => 'required|string',
+            'servings' => 'required|integer',
+            'image' => 'nullable|image|max:2048',
+            'ingredients.*' => 'required|string',
+            'ingredientAmounts.*' => 'required|string',
+            'unite.*' => 'required|string',
+            'instructions.*' => 'required|string',
+            'calories' => 'nullable|integer',
+            'protein' => 'nullable|integer',
+            'fat' => 'nullable|integer',
+            'carbohydrates' => 'nullable|integer',
+        ]);
+
+        $recipe->update($validated);
+
+        // Handle image upload if present
+        if ($request->hasFile('image')) {
+            $image = $request->file('image')->store('images', 'public');
+            $recipe->image = $image;
+            $recipe->save();
+        }
+
+        // Update ingredients and instructions logic here...
+
+        return redirect()->back->with('success', 'Recipe updated successfully!');
+    }
+
+
+}

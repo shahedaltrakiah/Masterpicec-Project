@@ -15,9 +15,8 @@ class NutritionFacts extends Model
         'unit',
     ];
 
-    // Define the relationship with the Recipe model
     public function recipe()
     {
-        return $this->belongsTo(Recipe::class , 'recipe_id');
+        return $this->belongsTo(Recipe::class);
     }
 }

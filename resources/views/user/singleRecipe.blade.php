@@ -146,12 +146,12 @@
                         <li>
                             <i class="fas fa-clock" style="font-size: 2rem;"></i>  <!-- Icon for Prep Time -->
                             <small>Total Time</small>
-                            <span class="text-primary">{{$recipe->time}} min</span>
+                            <span class="text-primary">{{$recipe->time}} </span> <span> min</span>
                         </li>
                         <li>
                             <i class="fas fa-users" style="font-size: 2rem;"></i>  <!-- Icon for Servings -->
                             <small>Servings</small>
-                            <span class="text-primary">{{$recipe->service}} people</span>
+                            <span class="text-primary">{{$recipe->service}} </span> <span>people </span>
                         </li>
                     </ul>
                 </div>
@@ -161,7 +161,7 @@
                 <div class=" row align-items-center tstbite-svg">
                     <div class="col-11">
                         Created by:
-                        <a href="#" class="hover-black ">
+                        <a href="{{ route('user.profile', $recipe->user->id) }}" class="hover-black ">
                             <b class="text-primary uerName-text"> {{$recipe->user->full_name}} </b>
                         </a>
                         ( <span class="text-primary">{{ $recipe->user->recipes->count() }}</span> Recipes )
@@ -238,12 +238,12 @@
                             </div>
                         @endforeach
 
-
                         <!-- Cart Message (Initially Hidden) -->
                         <div id="cart-message" class="mt-3" style="display: none;">
                             <p><strong>Note:</strong> The following ingredients have been added to your cart:</p>
                             <ul id="cart-list"></ul>
                         </div>
+
                     </div>
 
                     <script>

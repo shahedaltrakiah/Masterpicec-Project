@@ -26,16 +26,22 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        // Validate and fill the user data
+        $user = $request->user();
+        $user->fill($request->validated());
 
+        // Check if email has changed, and reset email verification
         if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        // Save the user
+        $user->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        // Redirect with success message
+        return redirect()->route('profile.edit')->with('success', 'Profile Updated Successfully');
     }
+
 
     /**
      * Delete the user's account.
@@ -57,4 +63,5 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
+
 }

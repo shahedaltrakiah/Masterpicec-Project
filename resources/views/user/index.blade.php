@@ -59,12 +59,12 @@
                                     </svg>
                                     <span class="ml-2 caption font-weight-medium">85% would make this again</span>
                                 </strong>
-                                <h4 class="my-3">Korean Chicken</h4>
+                                <h4 class="my-3">Sweet and Sour Chicken</h4>
                                 <p class="big pr-0 pr-md-5 pb-3 pb-sm-5 pb-lg-0">
                                     This sticky and crispy Korean chicken is packed with flavor. Perfect for every
                                     occasion.
                                 </p>
-                                <a href="{{ route('user.singleRecipes', 22) }}" class="circle circle-lg tstbite-arrow">
+                                <a href="{{ route('user.singleRecipes', 90) }}" class="circle circle-lg tstbite-arrow">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="13.333" height="13.333"
                                          viewBox="0 0 13.333 13.333">
                                         <path
