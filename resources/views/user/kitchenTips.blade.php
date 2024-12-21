@@ -4,17 +4,8 @@
     <section class="tstbite-components" style="margin-top: -20px;">
 
         <div class="row align-items-end mb-0 mb-md-4 pt-0 ">
-            <div class="col-lg-9 col-md-8">
+            <div>
                 <h5 class="py-3 mb-3 mb-lg-5 h4 border-bottom border-gray-200">Kitchen Tips</h5>
-            </div>
-
-            <div class="col-lg-3 col-md-4">
-                <div class="sort-filter">
-                    <select id="sort-by" class="form-control">
-                        <option value="latest">Sort by: Latest</option>
-                        <option value="top_rated">Sort by: Top Rated</option>
-                    </select>
-                </div>
             </div>
         </div>
 

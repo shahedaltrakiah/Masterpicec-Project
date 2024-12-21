@@ -51,7 +51,7 @@ class CommentController extends Controller
         $recipe->comments()->create([
             'user_id' => auth()->id(),
             'comment' => $request->comment,
-            'rating' => $request->rating, // Save the rating
+            'rating' => $request->rating,
         ]);
 
         return redirect()->back()->with('success', 'Comment and rating posted successfully!');

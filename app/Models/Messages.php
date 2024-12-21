@@ -16,6 +16,11 @@ class Messages extends Model
         'is_read',
         'reply_content',
     ];
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
     // Relationship with Sender (User)
     public function sender()
     {

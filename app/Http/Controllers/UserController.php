@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ingredients;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +25,7 @@ class UserController extends Controller
 
         $categories = Category::withCount('recipes')
             ->orderByDesc('recipes_count')  // Sort by the number of recipes
-            ->take(5)  // Get the top 5 popular categories
+            ->take(6)  // Get the top 5 popular categories
             ->get();
 
         $latestRecipes = Recipe::latest()->paginate(16);
@@ -36,8 +37,41 @@ class UserController extends Controller
     // What to cook? Page
     public function whatToCook()
     {
-        return view('user.whatToCook');
+        $popularIngredients = DB::table('ingredients')
+            ->select('name', DB::raw('COUNT(*) as count'))
+            ->groupBy('name')
+            ->orderByDesc('count')
+            ->limit(10)
+            ->pluck('name');
+
+        return view('user.whatToCook', compact('popularIngredients'));
     }
+
+    public function searchRecipes(Request $request)
+    {
+        $query = $request->input('search', '');
+
+        // Split the query into terms by multiple delimiters (comma or dash)
+        $terms = array_filter(array_map('trim', preg_split('/[,-]/', $query))); // Support ',' and '-'
+
+        if (!empty($terms)) {
+            // Query the recipes based on the ingredients
+            $recipes = Recipe::whereHas('ingredients', function ($queryBuilder) use ($terms) {
+                $queryBuilder->where(function ($subQuery) use ($terms) {
+                    foreach ($terms as $term) {
+                        $subQuery->orWhere('name', 'like', "%{$term}%");
+                    }
+                });
+            })->get();
+        } else {
+            // Fetch latest recipes if no search query is provided
+            $recipes = Recipe::latest()->paginate(16);
+        }
+
+        return view('user.whatToCook', compact('recipes'));
+    }
+
+
 
     // Display the about page
     public function about()
@@ -82,7 +116,8 @@ class UserController extends Controller
 
         $recipes = Recipe::where('user_id', $id)->paginate(12);
 
-        if ($request->ajax()) { return response()->json([
+        if ($request->ajax()) {
+            return response()->json([
                 'html' => view('user.userProfile', compact('recipes'))->render(),
             ]);
         }
@@ -104,4 +139,8 @@ class UserController extends Controller
         return back()->with('success', 'You followed ' . $userToFollow->full_name);
     }
 
+    public function subscribe()
+    {
+        return view ('user.subscribe');
+    }
 }

@@ -7,6 +7,8 @@ use App\Models\Recipe;
 use Illuminate\Http\Request;
 use App\Models\NutritionFacts;
 use App\Models\Ingredients;
+use Illuminate\Support\Facades\Http;
+
 use App\Models\Instructions;
 
 class RecipeController extends Controller
@@ -234,13 +236,10 @@ class RecipeController extends Controller
         $page = $request->get('page', 1);
         $commentsPerPage = 3;
 
-        // Retrieve comments with pagination
-        $comments = $recipe->comments()->paginate($commentsPerPage, ['*'], 'page', $page);
+        $comments = $recipe->comments()->where('comment_status', 'accepted')->paginate($commentsPerPage, ['*'], 'page', $page);
 
-        // Check if there are more comments to load
         $hasMoreComments = $comments->hasMorePages();
 
-        // Get related recipes based on the current recipe's category
         $relatedRecipes = Recipe::where('category_id', $recipe->category_id)
             ->where('id', '!=', $id)
             ->take(8)
@@ -358,57 +357,121 @@ class RecipeController extends Controller
                 'updated_at' => now(),
             ];
         }
-        Instructions::insert($instructions); // Insert the instructions data
+        Instructions::insert($instructions);
 
-        // Log the recipe data for debugging
-        \Log::info('Recipe saved: ', $recipe->toArray());
-
-        // Redirect back with success message
         return redirect()->back()->with('success', 'Recipe created successfully!');
     }
 
-    public function editUserRecipe($recipeId)
+    public function updateUserRecipe(Request $request, $id)
     {
-        // Retrieve the recipe by ID
-        $recipe = Recipe::findOrFail($recipeId);
+        // Find the recipe
+        $recipe = Recipe::findOrFail($id);
 
-        return view('user.recipes.edit', compact('recipe'));
-    }
-
-    public function updateUserRecipe(Request $request, $recipeId)
-    {
-        $recipe = Recipe::findOrFail($recipeId);
-
-        // Validate and update the recipe
+        // Validate inputs
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'time' => 'required|integer',
+            'title' => 'required|string|max:100',
             'description' => 'required|string',
-            'servings' => 'required|integer',
-            'image' => 'nullable|image|max:2048',
+            'time' => 'required|integer|min:1',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'category_id' => 'required|integer|exists:categories,id',
+            'service' => 'required|integer|min:1',
+            'ingredients' => 'required|array',
             'ingredients.*' => 'required|string',
+            'ingredientAmounts' => 'required|array',
             'ingredientAmounts.*' => 'required|string',
+            'unite' => 'required|array',
             'unite.*' => 'required|string',
+            'instructions' => 'required|array',
             'instructions.*' => 'required|string',
-            'calories' => 'nullable|integer',
-            'protein' => 'nullable|integer',
-            'fat' => 'nullable|integer',
-            'carbohydrates' => 'nullable|integer',
+            'calories' => 'nullable|numeric',
+            'protein' => 'nullable|numeric',
+            'fat' => 'nullable|numeric',
+            'carbohydrates' => 'nullable|numeric',
+            'ingredientPrices' => 'nullable|array', // Validate ingredient prices
+            'ingredientPrices.*' => 'nullable|numeric', // If prices are present, they should be numeric
         ]);
 
-        $recipe->update($validated);
+        // Update the base recipe details
+        $recipe->update([
+            'title' => $validated['title'],
+            'time' => $validated['time'],
+            'description' => $validated['description'],
+            'service' => $validated['service'],
+            'category_id' => $validated['category_id'],
+        ]);
 
         // Handle image upload if present
         if ($request->hasFile('image')) {
-            $image = $request->file('image')->store('images', 'public');
-            $recipe->image = $image;
-            $recipe->save();
+            $imagePath = $request->file('image')->store('recipes', 'public');
+            $recipe->image = $imagePath;
         }
 
-        // Update ingredients and instructions logic here...
+        // Save recipe updates
+        $recipe->save();
 
-        return redirect()->back->with('success', 'Recipe updated successfully!');
+        // Delete existing related ingredients, instructions, and nutrition facts
+        Ingredients::where('recipe_id', $recipe->id)->delete();
+        Instructions::where('recipe_id', $recipe->id)->delete();
+        NutritionFacts::where('recipe_id', $recipe->id)->delete();
+
+        // Save nutrition facts
+        $nutritionFacts = [];
+
+        $nutritionFields = [
+            'calories' => 'Calories',
+            'protein' => 'Protein',
+            'fat' => 'Fat',
+            'carbohydrates' => 'Carbohydrates'
+        ];
+
+        foreach ($nutritionFields as $field => $nutrient) {
+            // Only save if the value exists in the validated data
+            if (isset($validated[$field]) && $validated[$field] !== null) {
+                // For calories, set unit to kcal, for others to g
+                $unit = ($field === 'calories') ? 'kcal' : 'g';
+
+                $nutritionFacts[] = [
+                    'recipe_id' => $recipe->id,
+                    'nutrient_name' => $nutrient,
+                    'amount' => $validated[$field],
+                    'unit' => $unit,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+        }
+        NutritionFacts::insert($nutritionFacts);
+
+        // Save ingredients
+        $ingredients = [];
+        foreach ($validated['ingredients'] as $index => $ingredient) {
+            $ingredients[] = [
+                'recipe_id' => $recipe->id,
+                'name' => $ingredient,
+                'quantity' => $validated['ingredientAmounts'][$index],
+                'unit' => $validated['unite'][$index],
+                'price' => $validated['ingredientPrices'][$index] ?? 0, // Default price to 0 if not provided
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+        Ingredients::insert($ingredients); // Insert ingredients data
+
+        // Save instructions
+        $instructions = [];
+        foreach ($validated['instructions'] as $index => $instruction) {
+            $instructions[] = [
+                'recipe_id' => $recipe->id,
+                'step_number' => $index + 1,
+                'description' => $instruction,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+        Instructions::insert($instructions);
+
+        return redirect()->route('profile.userRecipes', ['id' => $recipe->id])
+            ->with('success', 'Recipe updated successfully!');
     }
-
 
 }

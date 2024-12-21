@@ -12,7 +12,6 @@ class OrderItems extends Model
     protected $fillable = [
         'order_id',
         'ingredient_id',
-        'quantity',
         'price',
     ];
 

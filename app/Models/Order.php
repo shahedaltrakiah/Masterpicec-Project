@@ -20,7 +20,7 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function order_items()
+    public function items()
     {
         return $this->hasMany(OrderItems::class); // Adjust the class name if it's different
     }

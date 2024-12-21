@@ -39,13 +39,13 @@
                             <tr>
                                 <td>
                                     <img
-                                        src="{{ $recipe->image ? asset('storage/' . $recipe->image) : asset('images/category.png') }}"
+                                        src="{{ $recipe->image ? asset('images/' . $recipe->image) : asset('images/category.png') }}"
                                         alt="Category Image"
-                                        style="width: 80px; height: 70px; border-radius: 50%;">
+                                        style="width: 70px; height: 70px; border-radius: 50%;">
                                 </td>
                                 <td>{{ $recipe->category->name ?? 'N/A' }}</td>  <!-- Fixed: using the relationship -->
                                 <td>{{ $recipe->title }}</td>
-                                <td>{{ $recipe->user->full_name }}</td>
+                                <td>{{ $recipe->user->full_name ?? 'N/A' }}</td>
                                 <td>
                                     <label class="switch">
                                         <input type="checkbox"

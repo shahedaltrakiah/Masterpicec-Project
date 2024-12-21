@@ -206,12 +206,23 @@
                 <div class="col-md-5">
                     <div class="mt-4 mt-md-5">
                         <div class=" row align-items-center mb-2">
-                            <div class="col-11">
+                            <div class="col-10">
                                 <h6 class="text-primary">Ingredients</h6>
-
                             </div>
-                            <div class="col-1" >
-                                <a href="#0" class="icon-link" id="cart-icon"  >
+                            <div class="col-2 d-flex justify-content-between">
+
+                                <!-- Add to Cart Icon -->
+                                <a href="#0" class="icon-link" id="add-cart-icon">
+                                    <svg width="24px" height="24px" viewBox="0 0 24 24"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M19,1.99999996 C20.6568543,1.99999996 22,3.34314571 22,4.99999996 L22,19 C22,20.6568543 20.6568543,22 19,22 L4.99999996,22 C3.34314571,22 1.99999996,20.6568543 1.99999996,19 L1.99999996,4.99999996 C1.99999996,3.34314571 3.34314571,1.99999996 4.99999996,1.99999996 L19,1.99999996 Z M19,3.99999997 L4.99999997,3.99999997 C4.44771522,3.99999997 3.99999997,4.44771522 3.99999997,4.99999997 L3.99999997,19 C3.99999997,19.5522848 4.44771522,20 4.99999997,20 L19,20 C19.5522848,20 20,19.5522848 20,19 L20,4.99999997 C20,4.44771522 19.5522848,3.99999997 19,3.99999997 Z M12,6.99999998 C12.5522848,6.99999998 13,7.44771523 13,7.99999998 L13,7.99999998 L13,11 L16,11 C16.5128359,11 16.9355071,11.3860402 16.9932722,11.8833789 L17,12 C17,12.5522848 16.5522848,13 16,13 L16,13 L13,13 L13,16 C13,16.5128359 12.6139598,16.9355071 12.1166211,16.9932722 L12,17 C11.4477152,17 11,16.5522848 11,16 L11,16 L11,13 L7.99999998,13 C7.48716414,13 7.06449282,12.6139598 7.00672771,12.1166211 L6.99999998,12 C6.99999998,11.4477152 7.44771523,11 7.99999998,11 L7.99999998,11 L11,11 L11,7.99999998 C11,7.48716414 11.3860402,7.06449282 11.8833789,7.00672771 Z"
+                                            fill="#000000"></path>
+                                    </svg>
+                                </a>
+
+                                <!-- View Cart Icon -->
+                                <a href="{{ route('user.cart') }}" class="icon-link" id="view-cart-icon">
                                     <svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1"
                                          xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                         <path
@@ -223,64 +234,141 @@
                         </div>
 
                         <!-- Note for User -->
-                        <small class="mt-4">
+                        <small class="mt-4 bg-primary-light">
                             <strong>Note:</strong>
-                            You can add missing ingredients to your cart by clicking the cart icon.
+                            You can add missing ingredients to your cart by clicking the add-to-cart icon.
                         </small>
 
                         <!-- Ingredients Checkbox List -->
                         @foreach($recipe->ingredients as $ingredient)
                             <div class="form-check form-check-rounded recipe-checkbox">
+                                <input type="hidden" value="{{$ingredient->id}}">
                                 <input type="checkbox" id="{{ $ingredient->name }}" name="{{ $ingredient->name }}"
                                        class="form-check-input ingredient-checkbox" value="{{ $ingredient->name }}">
-                                <label class="form-check-label"
-                                       for="{{ $ingredient->name }}">{{ $ingredient->quantity }} {{ $ingredient->unit }} {{ $ingredient->name }}</label>
+                                <label class="form-check-label" for="{{ $ingredient->name }}">
+                                    {{ $ingredient->quantity }} {{ $ingredient->unit }} {{ $ingredient->name }}
+                                </label>
+                                <input type="hidden" value="{{$ingredient->price}}">
                             </div>
                         @endforeach
 
-                        <!-- Cart Message (Initially Hidden) -->
-                        <div id="cart-message" class="mt-3" style="display: none;">
-                            <p><strong>Note:</strong> The following ingredients have been added to your cart:</p>
-                            <ul id="cart-list"></ul>
-                        </div>
+                    </div>
 
+                    <!-- Modal -->
+                    <div class="modal fade" id="cartConfirmationModal" tabindex="-1" aria-labelledby="cartModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="cartModalLabel">Add to Cart</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    These ingredients will be added to your cart. Do you want to proceed?
+                                    <ul id="confirmation-list"></ul>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="confirm-add">Yes, Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <script>
-                        // Get the cart icon element and cart message
-                        let cartIcon = document.getElementById('cart-icon');
-                        let cartMessage = document.getElementById('cart-message');
-                        let cartList = document.getElementById('cart-list');
+                        // Function to get the cart from cookies
+                        function getCartFromCookies() {
+                            const cart = document.cookie.split('; ').find(row => row.startsWith('cart='));
+                            if (cart) {
+                                return JSON.parse(decodeURIComponent(cart.split('=')[1]));
+                            }
+                            return [];
+                        }
 
-                        // Add event listener for clicking the cart icon
-                        cartIcon.addEventListener('click', function() {
-                            let selectedIngredients = [];
+                        // Function to save the cart to cookies
+                        function saveToCart(cartItems) {
+                            const existingCart = getCartFromCookies();
+                            const updatedCart = [...existingCart, ...cartItems];
+                            document.cookie = "cart=" + encodeURIComponent(JSON.stringify(updatedCart)) + ";path=/;max-age=31536000"; // 1 year expiration
+                        }
 
-                            // Collect the selected ingredients
-                            document.querySelectorAll('.ingredient-checkbox:checked').forEach(function (checkbox) {
-                                selectedIngredients.push(checkbox.value);
-                            });
+                        // Event listener for adding items to the cart
+                        document.getElementById('add-cart-icon').addEventListener('click', function () {
+                            const uncheckedIngredients = [];
+                            const confirmationList = document.getElementById('confirmation-list');
+                            confirmationList.innerHTML = '';
 
-                            // Clear the cart list before adding new items
-                            cartList.innerHTML = '';
+                            document.querySelectorAll('.ingredient-checkbox:not(:checked)').forEach((checkbox) => {
+                                const ingredientName = checkbox.getAttribute('name');
+                                const ingredientId = checkbox.closest('.form-check').querySelector('input[type="hidden"]').value;
+                                const ingredientPrice = checkbox.closest('.form-check').querySelectorAll('input[type="hidden"]')[1].value;
 
-                            if (selectedIngredients.length > 0) {
-                                // Populate the cart list with the selected ingredients
-                                selectedIngredients.forEach(function (ingredient) {
-                                    let li = document.createElement('li');
-                                    li.textContent = ingredient;
-                                    cartList.appendChild(li);
+                                uncheckedIngredients.push({
+                                    id: ingredientId,
+                                    name: ingredientName,
+                                    price: ingredientPrice
                                 });
 
-                                // Show the cart message
-                                cartMessage.style.display = 'block';
-                            } else {
-                                // If no ingredients are selected, hide the cart message
-                                cartMessage.style.display = 'none';
+                                // Add the ingredient to the modal list
+                                const listItem = document.createElement('li');
+                                listItem.textContent = ingredientName;
+                                confirmationList.appendChild(listItem);
+                            });
+
+                            if (uncheckedIngredients.length === 0) {
+                                Swal.fire({
+                                    title: 'No Items!',
+                                    text: 'All ingredients are already checked.',
+                                    icon: 'info',
+                                    confirmButtonColor: '#FF642F',
+                                });
+                                return;
                             }
+
+                            const modal = new bootstrap.Modal(document.getElementById('cartConfirmationModal'));
+                            modal.show();
+
+                            // Handle 'confirm' action in the modal
+                            document.getElementById('confirm-add').addEventListener('click', function () {
+                                // Check if items are already in the cart
+                                const existingCart = getCartFromCookies();
+                                const itemsToAdd = uncheckedIngredients.filter(item =>
+                                    !existingCart.some(cartItem => cartItem.id === item.id)
+                                );
+
+                                if (itemsToAdd.length > 0) {
+                                    saveToCart(itemsToAdd); // Save to cart
+                                    Swal.fire({
+                                        title: 'Added to Cart!',
+                                        text: 'Your ingredients have been added to the cart.',
+                                        icon: 'success',
+                                        confirmButtonColor: '#FF642F',
+                                    });
+
+                                    // Mark the items as checked
+                                    uncheckedIngredients.forEach(item => {
+                                        const checkbox = document.querySelector(`input[type="checkbox"][name="${item.name}"]`);
+                                        if (checkbox) {
+                                            checkbox.checked = true;
+                                        }
+                                    });
+
+                                } else {
+                                    Swal.fire({
+                                        title: 'Already in Cart!',
+                                        text: 'These ingredients are already in your cart.',
+                                        icon: 'info',
+                                        confirmButtonColor: '#FF642F',
+                                    });
+                                }
+
+                                modal.hide();
+                            });
                         });
                     </script>
-
 
                     <div class="row mt-4 g-0">
                         <div class="col-lg-12">
@@ -340,48 +428,54 @@
             </div>
             <hr class="orange hr-11">
         </div>
+
         <div class="my-5 pt-0 pt-md-3" style="margin-top: -20px;">
             <div class="border-bottom mb-4 pb-3">
                 <h5 class="d-inline-block">Comments</h5>
                 <span class="f-size-24">({{ $recipe->comments->count() }})</span>
             </div>
 
-            @foreach($comments as $comment)
-                <ul id="comments-container" class="tstbite-comments list-unstyled mb-0">
-                    <li class="comment-item">
-                        <div class="media">
-                            <a href="#" class="tstbite-avatar align-self-start mr-3">
-                                <img
-                                    src="{{ Auth::user()->profile_image ? URL::asset('/images/' .Auth::user()->profile_image) : URL::asset('images/user.png') }}"
-                                    alt="Avatar">
-                            </a>
-                            <div class="media-body">
-                                <div class="pt-1 pb-3">
-                                    <h6 class="big inter-font font-weight-semibold">{{ $comment->user->full_name }}</h6>
-                                    <div class="text-gray-300"> @php
-                                            $createdAt = \Carbon\Carbon::parse($comment->created_at);
-                                        @endphp
-                                        @if ($createdAt->isToday())
-                                            Today
-                                        @elseif ($createdAt->isYesterday())
-                                            Yesterday
-                                        @else
-                                            {{ $createdAt->format('M d, Y') }}
-                                        @endif
+            @if($recipe->comments->count() > 0)
+                @foreach($comments as $comment)
+                    <ul id="comments-container" class="tstbite-comments list-unstyled mb-0">
+                        <li class="comment-item">
+                            <div class="media">
+                                <a href="#" class="tstbite-avatar align-self-start mr-3">
+                                    <img
+                                        src="{{ Auth::user()->profile_image ? URL::asset('/images/' . Auth::user()->profile_image) : URL::asset('images/user.png') }}"
+                                        alt="Avatar">
+                                </a>
+                                <div class="media-body">
+                                    <div class="pt-1 pb-3">
+                                        <h6 class="big inter-font font-weight-semibold">{{ $comment->user->full_name }}</h6>
+                                        <div class="text-gray-300">
+                                            @php
+                                                $createdAt = \Carbon\Carbon::parse($comment->created_at);
+                                            @endphp
+                                            @if ($createdAt->isToday())
+                                                Today
+                                            @elseif ($createdAt->isYesterday())
+                                                Yesterday
+                                            @else
+                                                {{ $createdAt->format('M d, Y') }}
+                                            @endif
+                                        </div>
                                     </div>
+                                    <p>{{ $comment->comment }}</p>
                                 </div>
-                                <p>{{ $comment->comment }}</p>
                             </div>
-                        </div>
-                    </li>
-                </ul>
-            @endforeach
+                        </li>
+                    </ul>
+                @endforeach
 
-            <div class="text-center py-5">
-                <button id="load-more" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
-                    Load More
-                </button>
-            </div>
+                <div class="text-center py-5">
+                    <button id="load-more" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+                        Load More
+                    </button>
+                </div>
+            @else
+                <p class="text-center">No comments yet</p>
+            @endif
 
             <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
             <script>

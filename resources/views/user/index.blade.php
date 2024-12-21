@@ -14,28 +14,23 @@
                                 <p class="big pr-0 pr-md-5 pb-3 pb-sm-5 pb-lg-0">Where Every Dish Tells a Story.</p>
                                 <div class="d-flex gap-2">
                                     <a href="{{ route('user.recipes') }}">
-                                        <button  class="btn btn-primary"
-                                                 type="button">
+                                        <button class="btn btn-primary" type="button">
                                             Explore Recipes
                                         </button>
                                     </a>
-
                                     @if(auth()->check())
-                                        <!-- User is logged in, go to the Share Recipes page -->
-                                        <a href="{{ route('user.recipes') }}">
+                                        <a href="{{ route('profile.createRecipe') }}">
                                             <button class="btn btn-outline-primary" type="button">
                                                 Share Your Recipe
                                             </button>
                                         </a>
                                     @else
-                                        <!-- User is not logged in, go to the Login page -->
                                         <a href="{{ route('login') }}">
                                             <button class="btn btn-outline-primary" type="button">
                                                 Share Your Recipe
                                             </button>
                                         </a>
                                     @endif
-
                                 </div>
                             </div>
                         </div>
@@ -44,6 +39,7 @@
                     </div>
                 </div>
             </div>
+
             <!-- Second Slide -->
             <div class="carousel-item">
                 <div class="card rounded-16 overflow-hidden border-0 bg-primary-light mt-0 mt-md-4">
@@ -81,20 +77,28 @@
                 </div>
             </div>
         </div>
+
+        <!-- Carousel Dots Navigation (Under the Carousel) -->
+        <div style="margin-top: 30px;" class="carousel-indicators">
+            <button type="button" data-bs-target="#foodMoodCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#foodMoodCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        </div>
     </div>
 
-    <div style="margin-top: 90px;">
-        <!-- Carousel controls -->
-        <button class="carousel-control-prev" type="button" data-bs-target="#foodMoodCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#foodMoodCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
 
-    </div>
+    {{--    <div style="margin-top: 90px;">--}}
+    {{--        <!-- Carousel controls -->--}}
+    {{--        <button class="carousel-control-prev" type="button" data-bs-target="#foodMoodCarousel" data-bs-slide="prev">--}}
+    {{--            <span class="carousel-control-prev-icon" aria-hidden="true"></span>--}}
+    {{--            <span class="visually-hidden">Previous</span>--}}
+    {{--        </button>--}}
+    {{--        <button class="carousel-control-next" type="button" data-bs-target="#foodMoodCarousel" data-bs-slide="next">--}}
+    {{--            <span class="carousel-control-next-icon" aria-hidden="true"></span>--}}
+    {{--            <span class="visually-hidden">Next</span>--}}
+    {{--        </button>--}}
+
+    {{--    </div>--}}
 
     <!-- Top-Rated Recipes -->
     <section class="tstbite-components my-4 my-md-5">
@@ -143,13 +147,14 @@
     <!-- Popular Categories -->
     <section class="tstbite-components my-4 my-md-5">
         <h5 class="py-3 mb-0">Popular Categories</h5>
-        <div class="row popular-categories-row">
+        <div class="row">
             @foreach ($categories as $category)
-                <div class="col-lg-2 col-md-4 col-6">
+                <div class="col-lg-2 col-md-4 col-4">
                     <figure class="my-3 text-center tstbite-card">
                         <a href="{{ route('user.category' , $category->id) }}"
                            class="tstbite-animation stretched-link rounded-circle">
-                            <img src="{{ URL::asset('images/' . $category->image) }}" class="rounded-circle popular-category"
+                            <img src="{{ URL::asset('images/' . $category->image) }}"
+                                 class="rounded-circle popular-category"
                                  alt="{{ $category->name }}">
                         </a>
                         <figcaption class="mt-2">
@@ -170,9 +175,16 @@
             <div class="row align-items-center">
                 <!-- Text Section -->
                 <div class="col-lg-8 text-center text-lg-left">
-                    <h3 class="mb-3" style="color: #FD7C43; font-weight: bold;">Join Our Community!</h3>
-                    <p class="mb-4">Get exclusive cooking tips and delicious recipes. Sign in to unlock a world of flavor and inspiration!</p>
-                    <a href="{{ route('login') }}" class="btn btn-primary" >Join Now</a>
+                    @auth
+                        <h3 class="mb-3" style="color: #FD7C43; font-weight: bold;">Start and Share Your Recipes!</h3>
+                        <p class="mb-4">Share your delicious recipes with the community and inspire others!</p>
+                        <a href="{{ route('profile.createRecipe') }}" class="btn btn-primary">Start Sharing</a>
+                    @else
+                        <h3 class="mb-3" style="color: #FD7C43; font-weight: bold;">Join Our Community!</h3>
+                        <p class="mb-4">Get exclusive cooking tips and delicious recipes. Sign in to unlock a world of
+                            flavor and inspiration!</p>
+                        <a href="{{ route('login') }}" class="btn btn-primary">Join Now</a>
+                    @endauth
                 </div>
                 <!-- Chef Image Section -->
                 <div class="col-lg-4 text-center">
@@ -181,6 +193,7 @@
             </div>
         </div>
     </section>
+
 
     <div class="container">
         <!-- Latest Recipes -->
@@ -191,18 +204,22 @@
                     <div class="col-lg-3 col-md-4 col-6">
                         <figure class="my-3 my-md-4 tstbite-card position-relative">
                             <!-- Heart Icon -->
-                            <form action="{{ route('wishlist.add', $recipe->id) }}" method="POST" enctype="multipart/form-data">
+                            <form action="{{ route('wishlist.add', $recipe->id) }}" method="POST"
+                                  enctype="multipart/form-data">
                                 @csrf
                                 <button type="submit" class="heart-icon" title="Add to Favorites">
                                     <img src="{{ URL::asset('images/icons/badge-heart.svg') }}" alt="Favorite Icon">
                                 </button>
                             </form>
 
-                            <a href="{{ route('user.singleRecipes', $recipe->id) }}" class="tstbite-animation stretched-link rounded-6">
-                                <img src="{{ asset('images/' . $recipe->image) }}" class="w-100 recipe-img" alt="{{ $recipe->title }}">
+                            <a href="{{ route('user.singleRecipes', $recipe->id) }}"
+                               class="tstbite-animation stretched-link rounded-6">
+                                <img src="{{ asset('images/' . $recipe->image) }}" class="w-100 recipe-img"
+                                     alt="{{ $recipe->title }}">
                             </a>
                             <figcaption class="mt-2">
-                                <a href="{{ route('user.singleRecipes', $recipe->id) }}" class="text-black d-block mt-1 font-weight-semibold big">
+                                <a href="{{ route('user.singleRecipes', $recipe->id) }}"
+                                   class="text-black d-block mt-1 font-weight-semibold big">
                                     {{ $recipe->title }}
                                 </a>
                             </figcaption>
@@ -210,6 +227,14 @@
                     </div>
                 @endforeach
             </div>
+
+            <div class="text-center py-4 mt-3">
+                <a id="load-more" href="{{route('user.recipes')}}"
+                   class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+                    Show More
+                </a>
+            </div>
+
         </section>
     </div>
 
@@ -236,6 +261,5 @@
             });
         </script>
     @endif
-
 
 @endsection

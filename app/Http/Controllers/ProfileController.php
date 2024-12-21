@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\MealPlanner;
+use App\Models\Messages;
+use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,7 +19,7 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        return view('profile.edit', [
+        return view('profile.userInfo', [
             'user' => $request->user(),
         ]);
     }
@@ -39,7 +42,7 @@ class ProfileController extends Controller
         $user->save();
 
         // Redirect with success message
-        return redirect()->route('profile.edit')->with('success', 'Profile Updated Successfully');
+        return redirect()->route('profile.userInfo')->with('success', 'Profile Updated Successfully');
     }
 
 
@@ -64,4 +67,47 @@ class ProfileController extends Controller
         return Redirect::to('/');
     }
 
+    public function showUserRecipes()
+    {
+        return view ('profile.userRecipes');
+    }
+
+    public function editUserRecipe($id)
+    {
+        $recipe = Recipe::findOrFail($id);
+
+        return view('profile.userEditRecipe', compact('recipe'));
+    }
+
+    public function createUserRecipe()
+    {
+        return view ('profile.userCreateRecipe');
+    }
+
+    public function showUserOrders()
+    {
+        return view ('profile.userOrders');
+    }
+    public function showUserSettings()
+    {
+        return view ('profile.userSettings');
+    }
+
+    public function showUserMessages()
+    {
+        $userId = Auth::id(); // Get the authenticated user's ID
+        $sentMessages = \DB::table('messages')
+            ->where('sender_id', $userId)
+            ->get();
+
+        return view('profile.userMessages', compact('sentMessages'));
+    }
+
+    public function deleteMessage($id)
+    {
+        $message = Messages::findOrFail($id);
+        $message->delete();
+        return redirect()->back()->with('success', 'Message deleted successfully.');
+    }
 }
+

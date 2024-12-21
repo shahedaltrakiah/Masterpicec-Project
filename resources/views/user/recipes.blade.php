@@ -80,6 +80,13 @@
                 </div>
 
 
+                @if($recipes->isEmpty())
+                    <div class="mt-4 text-center mb-5">
+                        <h6>No recipes found. Try searching for something else!</h6>
+                        <img src="{{ asset('images/no-results.png') }}" style="max-width: 200px;" >
+                    </div>
+                @else
+
                 <div class="row" id="recipes-container">
                     @foreach($recipes as $recipe)
                         <div class="col-lg-4 col-md-4 col-6 recipe-item">
@@ -140,7 +147,7 @@
                         Load More
                     </button>
                 </div>
-
+                @endif
             </div>
         </div>
 

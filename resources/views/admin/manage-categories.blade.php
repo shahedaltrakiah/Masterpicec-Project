@@ -34,7 +34,7 @@
                         @foreach ($categories as $category)
                             <tr>
                                 <td>
-                                    <img src="{{ $category->image ? asset('storage/' . $category->image) : asset('images/category.png') }}"
+                                    <img src="{{ $category->image ? asset('images/' . $category->image) : asset('images/category.png') }}"
                                          alt="Category Image"
                                          style="width: 70px; height: 70px; border-radius: 50%;">
                                 </td>
@@ -107,7 +107,7 @@
     <!-- Edit Category Modal -->
     <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <form id="editCategoryForm" action="{{ route('user.manageCategory.update', ':id') }}" method="POST" enctype="multipart/form-data">
+            <form id="editCategoryForm" action="{{ route('admin.manageCategory.update', ':id') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="modal-content">

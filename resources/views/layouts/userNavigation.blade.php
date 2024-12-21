@@ -81,7 +81,9 @@
 
                         @if(Auth::check())
                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                                <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profile</a></li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('profile.userInfo') }}">Profile</a>
+                                </li>
                                 <li>
                                     <form action="{{ route('logout') }}" method="POST" id="logout-form">
                                         @csrf
@@ -143,6 +145,30 @@
         @yield('content')
 
     </div>
+
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                title: 'Success!',
+                text: '{{ session('success') }}',
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ff672f',
+            });
+        </script>
+    @endif
+
+    @if (session('error'))
+        <script>
+            Swal.fire({
+                title: 'Error!',
+                text: '{{ session('error') }}',
+                icon: 'error',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ff672f',
+            });
+        </script>
+    @endif
 
     <!-- Tstbite Footer-->
     <footer class="tstbite-footer pt-3 pt-md-5 bg-lightest-gray">

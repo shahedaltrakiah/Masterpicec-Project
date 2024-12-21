@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ingredients;
+use App\Models\OrderItems;
 use Illuminate\Http\Request;
 use App\Models\Order;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
@@ -46,33 +49,47 @@ class OrderController extends Controller
         return redirect()->back()->with('error', 'You can only cancel orders within 1 hour of placing them.');
     }
 
-    // Handle the cart form submission
-//    public function cart(Request $request)
-//    {
-//        // Assuming you're adding an item to the cart
-//        $validated = $request->validate([
-//            'item_id' => 'required|integer',
-//            'quantity' => 'required|integer|min:1',
-//        ]);
-//
-//        $cart = new Cart($validated);
-//        $cart->user_id = auth()->id();
-//        $cart->save();
-//
-//        return redirect()->route('user.cart')->with('success', 'Item added to cart!');
-//    }
-
-    public function cart()
+    public function showCheckout()
     {
+        $subtotal = 0;
 
-        return view ('user.cart');
+        // Retrieve the subtotal from cookies
+        if (isset($_COOKIE['subtotal'])) {
+            $subtotal = floatval($_COOKIE['subtotal']);
+        }
+
+        $shipping = 3.00;
+        $total = $subtotal + $shipping;
+
+        return view('user.checkout', compact('subtotal', 'shipping', 'total'));
     }
 
-    // Handle the checkout form submission
-    public function checkout(Request $request)
+
+    public function submitOrder(Request $request)
     {
+        if (!auth()->check()) {
+            return redirect()->route('login')->with('error', 'You need to be logged in to place an order.');
+        }
 
+        // Validate the address
+        $request->validate([
+            'address' => 'required|string|max:255',
+        ]);
 
-        return view ('user.checkout');
+        // Create the order
+        $order = new Order();
+        $order->user_id = auth()->id();
+        $order->delivery_address = $request->input('address');
+        $order->order_status = 'pending';
+        $order->total_amount = $request->input('total_price');
+        $order->order_date = Now();
+
+        $order->save();
+
+        cookie()->queue(cookie()->forget('cart'));
+        cookie()->queue(cookie()->forget('subtotal'));
+
+        return redirect()->route('user.index')->with('success', 'Order Placed Successfully!');
     }
+
 }

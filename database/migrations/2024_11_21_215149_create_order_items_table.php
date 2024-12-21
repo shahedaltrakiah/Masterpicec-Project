@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('order_id')->constrained('orders');
             $table->foreignId('ingredient_id')->constrained('ingredients');
-            $table->integer('quantity');
             $table->decimal('price', 10, 2);
             $table->timestamps();
         });

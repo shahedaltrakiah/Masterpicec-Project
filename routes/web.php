@@ -11,16 +11,8 @@ use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\FavouriteController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\MessageController;
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\MealPlannerController;
 
 // Admin Routes
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -95,8 +87,7 @@ Route::get('/recipes', [RecipeController::class, 'recipes'])->name('user.recipes
 Route::get('/recipe/{id}', [RecipeController::class, 'recipe'])->name('user.singleRecipes');
 Route::post('/recipe/{id}/comment', [CommentController::class, 'saveComment'])->name('recipe.comment');
 Route::post ('/recipes/store', [RecipeController::class, 'storeUserRecipe'])->name('user.recipe.store');
-Route::get('/profile/{id}', [RecipeController::class, 'editUserRecipe'])->name('user.recipes.edit');
-Route::put('/profile/{id}', [RecipeController::class, 'updateUserRecipe'])->name('user.recipes.update');
+Route::put('/editRecipe/{id}', [RecipeController::class, 'updateUserRecipe'])->name('user.recipes.update');
 Route::get('/recipes/search', [RecipeController::class, 'search'])->name('recipe.search');
 
 
@@ -105,6 +96,8 @@ Route::post('/user/follow/{id}', [UserController::class, 'followUser'])->name('u
 
 // User What to cook
 Route::get('/whatToCook', [UserController::class, 'whatToCook'])->name('user.whatToCook');
+Route::get('/whatToCook/recipes/search', [UserController::class, 'searchRecipes'])->name('whatToCook.search');
+
 
 // User Favourite
 Route::get('/favourite', [FavouriteController::class, 'favourite'])->name('user.favourite');
@@ -122,20 +115,42 @@ Route::get('/about', [UserController::class, 'about'])->name('user.about');
 Route::get('/fqa', [UserController::class, 'fqa'])->name('user.fqa');
 Route::get('/privacyPolicy', [UserController::class, 'privacy'])->name('user.privacyPolicy');
 Route::get('/termsOfService', [UserController::class, 'terms'])->name('user.termsOfService');
-Route::post('/subscribe', [UserController::class, 'subscribe'])->name('user.subscribe');
+Route::match(['get', 'post'], '/subscribe', [UserController::class, 'subscribe'])->name('user.subscribe');
 
-// User Cart & Checkout
-Route::match(['get', 'post'], '/cart', [OrderController::class, 'cart'])->name('user.cart');
-Route::match(['get', 'post'], '/checkout', [OrderController::class, 'checkout'])->name('user.checkout');
+// User Checkout
+Route::get('/checkout', [OrderController::class, 'showCheckout'])->name('checkout.show');
+Route::post ( '/checkout', [OrderController::class, 'submitOrder'])->name('user.checkout');
 Route::put('/orders/{order}/cancel', [OrderController::class, 'cancelOrder'])->name('orders.cancel');
+
+// User Cart
+
+Route::get('/cart', [CartController::class, 'showCart'])->name('user.cart');
+Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
+Route::post('/cart/remove', [CartController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/cart/update', [CartController::class, 'updateCart'])->name('cart.update');
 
 
 // Profile Routes
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.userInfo');
+
+    Route::get('/userRecipes' , [ProfileController::class, 'showUserRecipes'])->name('profile.userRecipes');
+    Route::get('/editRecipe/{id}' , [ProfileController::class, 'editUserRecipe'])->name('profile.editRecipe');
+    Route::get('/createRecipe' , [ProfileController::class, 'createUserRecipe'])->name('profile.createRecipe');
+    Route::get('/userOrders' , [ProfileController::class, 'showUserOrders'])->name('profile.userOrders');
+
+    Route::get('/userMealPlanner' , [MealPlannerController::class, 'showUserMealPlanner'])->name('profile.userMealPlanner');
+    Route::post('/userMealPlanner', [MealPlannerController::class, 'store'])->name('userMealPlanner.store');
+    Route::get('/userMealPlanner/recipes/search', [MealPlannerController::class, 'searchRecipes'])->name('userMealPlanner.search');
+    Route::delete('/userMealPlanner/destroy/{id}', [MealPlannerController::class, 'destroyMealPlanner'])->name('userMealPlanner.destroy');
+
+    Route::get('/userMessages' , [ProfileController::class, 'showUserMessages'])->name('profile.userMessages');
+    Route::delete('/userMessages/{id}', [ProfileController::class, 'deleteMessage'])->name('profile.userMessages.delete');
+
+    Route::get('/userSettings' , [ProfileController::class, 'showUserSettings'])->name('profile.userSettings');
+
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
 });
 
 // Authentication Routes

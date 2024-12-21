@@ -243,13 +243,13 @@
                                     <td>{{ $recipe->id }}</td>
                                     <td>
                                         <img
-                                            src="{{ $recipe->image ? asset('storage/' . $recipe->image) : asset('images/category.png') }}"
+                                            src="{{ $recipe->image ? asset('images/' . $recipe->image) : asset('images/category.png') }}"
                                             alt="Category Image"
                                             style="width: 60px; height: 50px;">
                                     </td>
                                     <td>{{ $recipe->category->name }}</td>
                                     <td>{{ $recipe->title }}</td>
-{{--                                    <td>{{ $recipe->user->full_name }}</td>--}}
+                                    <td>{{ $recipe->user->full_name }}</td>
                                 </tr>
                             @endforeach
                             </tbody>

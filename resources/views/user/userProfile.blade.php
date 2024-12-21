@@ -87,8 +87,7 @@
         </div>
 
         <div class="text-center py-5">
-            <button id="load-more"
-                    class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+            <button id="load-more" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
                 Load More
             </button>
         </div>
@@ -103,7 +102,7 @@
             $('#load-more').click(function () {
                 page++;
                 $.ajax({
-                    url: '{{ route("user.profile", $user->id) }}',
+                    url: '{{ route("user.profile" , $user->id) }}',
                     method: 'GET',
                     data: {
                         page: page,
