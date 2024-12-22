@@ -2,11 +2,11 @@
 
 @section('page-title', 'Dashboard')
 
-@section('panel-header')
-    <div class="panel-header panel-header-lg">
-        <canvas id="bigDashboardChart"></canvas>
-    </div>
-@endsection
+{{--@section('panel-header')--}}
+{{--    <div class="panel-header panel-header-lg">--}}
+{{--        <canvas id="bigDashboardChart"></canvas>--}}
+{{--    </div>--}}
+{{--@endsection--}}
 
 @section('content')
     <div class="row">

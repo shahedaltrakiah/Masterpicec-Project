@@ -134,9 +134,15 @@
                             <a class="nav-link" href="{{ route('user.kitchenTips') }}">Kitchen Tips</a>
                         </li>
 
-                        <li class=" nav-item {{ Route::is('user.about') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ route('user.about') }}">About</a>
-                        </li>
+                        @if(Auth::check())
+                            <li class=" nav-item {{ Route::is('user.userFollowing') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('user.userFollowing') }}">Following </a>
+                            </li>
+                        @else
+                            <li class=" nav-item {{ Route::is('user.about') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('user.about') }}">About</a>
+                            </li>
+                        @endif
                     </ul>
                 </div>
             </nav>

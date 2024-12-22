@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\KitchenTipController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
@@ -57,6 +58,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/manageRecipes/destroy/{id}', [RecipeController::class, 'destroyRecipe'])->name('manageRecipes.destroy');
         Route::put('/manageRecipes/toggle-status/{id}', [RecipeController::class, 'toggleRecipeStatus'])->name('manageRecipes.toggleRecipeStatus');
 
+        // Kitchen Tip
+        Route::get('/manageKitchenTip', [KitchenTipController::class, 'manageKitchenTip'])->name('manageKitchenTip');
+        Route::post('/manageKitchenTip/store', [KitchenTipController::class, 'storeKitchenTip'])->name('manageKitchenTip.store');
+        Route::put('/manageKitchenTip/update/{id}', [KitchenTipController::class, 'updateKitchenTip'])->name('manageKitchenTip.update');
+        Route::delete('/manageKitchenTip/destroy/{id}', [KitchenTipController::class, 'destroyKitchenTip'])->name('manageKitchenTip.destroy');
+        Route::put('/manageKitchenTip/toggle-status/{id}', [KitchenTipController::class, 'toggleKitchenTipStatus'])->name('manageKitchenTip.toggleStatus');
+
+
         // Orders
         Route::get('/manageOrders', [OrderController::class, 'manageOrders'])->name('manageOrders');
         Route::put('/manageOrders/update/{id}', [OrderController::class, 'updateOrder'])->name('manageOrders.update');
@@ -86,9 +95,10 @@ Route::get('/categories/{id}', [CategoryController::class, 'category'])->name('u
 Route::get('/recipes', [RecipeController::class, 'recipes'])->name('user.recipes');
 Route::get('/recipe/{id}', [RecipeController::class, 'recipe'])->name('user.singleRecipes');
 Route::post('/recipe/{id}/comment', [CommentController::class, 'saveComment'])->name('recipe.comment');
-Route::post ('/recipes/store', [RecipeController::class, 'storeUserRecipe'])->name('user.recipe.store');
+Route::post('/recipes/store', [RecipeController::class, 'storeUserRecipe'])->name('user.recipe.store');
 Route::put('/editRecipe/{id}', [RecipeController::class, 'updateUserRecipe'])->name('user.recipes.update');
 Route::get('/recipes/search', [RecipeController::class, 'search'])->name('recipe.search');
+Route::delete('/recipes/destroy/{id}', [RecipeController::class, 'destroyUserRecipe'])->name('userRecipe.destroy');
 
 
 Route::get('/user/profile/{id}', [UserController::class, 'userProfileView'])->name('user.profile');
@@ -107,6 +117,10 @@ Route::delete('/favourite/destroy/{id}', [FavouriteController::class, 'destroyWi
 // User Kitchen Tips
 Route::get('/kitchenTip/{id}', [UserController::class, 'kitchenTip'])->name('user.kitchenTip');
 Route::get('/kitchenTips', [UserController::class, 'kitchenTips'])->name('user.kitchenTips');
+
+
+Route::get('/userFollowing', [UserController::class, 'userFollowing'])->name('user.userFollowing');
+
 
 // User Other Pages
 Route::match(['get', 'post'], '/contact', [MessageController::class, 'contact'])->name('user.contact');
@@ -137,6 +151,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/userRecipes' , [ProfileController::class, 'showUserRecipes'])->name('profile.userRecipes');
     Route::get('/editRecipe/{id}' , [ProfileController::class, 'editUserRecipe'])->name('profile.editRecipe');
     Route::get('/createRecipe' , [ProfileController::class, 'createUserRecipe'])->name('profile.createRecipe');
+
+    Route::get('/userKitchenTip' , [ProfileController::class, 'showUserKitchenTip'])->name('profile.userKitchenTip');
+    Route::match(['post', 'put'], '/editKitchenTip/{id}' , [ProfileController::class, 'editUserKitchenTip'])->name('profile.editKitchenTip');
+    Route::post('/createKitchenTip' , [ProfileController::class, 'createUserKitchenTip'])->name('profile.createKitchenTip');
+    Route::delete('/userKitchenTip/destroy/{id}', [ProfileController::class, 'destroyKitchenTip'])->name('userKitchenTip.destroy');
+
     Route::get('/userOrders' , [ProfileController::class, 'showUserOrders'])->name('profile.userOrders');
 
     Route::get('/userMealPlanner' , [MealPlannerController::class, 'showUserMealPlanner'])->name('profile.userMealPlanner');

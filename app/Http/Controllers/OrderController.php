@@ -38,8 +38,7 @@ class OrderController extends Controller
 
     public function cancelOrder(Order $order)
     {
-        // Check if the order is pending and within 1 hour of creation
-        if ($order->order_status === 'pending' && $order->created_at->diffInHours(now()) < 1) {
+        if ($order->order_status === 'pending' && $order->created_at->diffInMinutes(now()) < 5) {
             $order->order_status = 'canceled';
             $order->save();
 

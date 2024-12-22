@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\KitchenTips;
 use App\Models\MealPlanner;
 use App\Models\Messages;
 use App\Models\Recipe;
@@ -109,5 +110,69 @@ class ProfileController extends Controller
         $message->delete();
         return redirect()->back()->with('success', 'Message deleted successfully.');
     }
+
+    public function showUserKitchenTip()
+    {
+        return view ('profile.userKitchenTip');
+    }
+
+    public function editUserKitchenTip(Request $request, $id)
+    {
+        $tip = KitchenTips::findOrFail($id);
+
+        $tip->title = $request->input('title');
+        $tip->description = $request->input('description');
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $fileName = strtolower(str_replace(' ', '_', $tip->title)) . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/tips'), $fileName);
+            $tip->image = 'tips/' . $fileName;
+        }
+
+        $tip->save();
+
+        return redirect()->back()->with('success', 'Kitchen Tip updated successfully');
+    }
+
+
+
+    public function createUserKitchenTip(Request $request)
+    {
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:191',
+            'description' => 'nullable|string|max:191',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $kitchenTip = new KitchenTips();
+        $kitchenTip->user_id = Auth::id();
+        $kitchenTip->title = $validatedData['title'];
+        $kitchenTip->description = $validatedData['description'];
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $fileName = strtolower(str_replace(' ', '_', $kitchenTip->title)) . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/tips'), $fileName);
+            $kitchenTip->image = 'tips/' . $fileName;
+        }
+
+        $kitchenTip->save();
+
+        if ($request->ajax()) {
+            return response()->json(['success' => true, 'message' => 'Kitchen Tip created successfully!']);
+        }
+
+        return redirect()->route('profile.userKitchenTip')->with('success', 'Kitchen Tip created successfully!');
+    }
+
+    public function destroyKitchenTip($id)
+    {
+        $tip = KitchenTips::findOrFail($id);
+        $tip->delete();
+        return redirect()->back()->with('success', 'Tip deleted successfully.');
+    }
+
+
 }
 

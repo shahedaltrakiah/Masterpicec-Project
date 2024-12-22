@@ -30,8 +30,7 @@
                             </span>
                         </td>
                         <td>
-                            <!-- Cancel Button: Show only if order is pending and within 1 hour -->
-                            @if($order->order_status === 'pending' && $order->created_at->diffInHours(now()) < 1)
+                            @if($order->order_status === 'pending' && $order->created_at->diffInMinutes(now()) < 5)
                                 <form action="{{ route('orders.cancel', $order->id) }}" method="POST">
                                     @csrf
                                     @method('PUT')
@@ -40,6 +39,7 @@
                                     </button>
                                 </form>
                             @endif
+
                         </td>
                     </tr>
                 @endforeach

@@ -29,7 +29,6 @@
                                                         {{ $mealsForDays[$day][$mealType]->title }}                                                    </a>
                                                 </p>
                                             </div>
-                                            <p> {{ $mealsForDays[$day][$mealType]->id }}   </p>
                                             @if(isset($mealsForDays[$day][$mealType]))
                                                 <form action="{{ route('userMealPlanner.destroy', $mealsForDays[$day][$mealType]->id) }}" method="POST">
                                                     @csrf
@@ -132,5 +131,7 @@
         });
 
     </script>
+
+    </div>
 
 @endsection

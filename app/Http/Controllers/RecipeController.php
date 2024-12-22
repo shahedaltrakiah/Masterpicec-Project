@@ -295,9 +295,16 @@ class RecipeController extends Controller
 
         // Handle image upload
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('recipes', 'public');
-            $recipe->image = $imagePath;
+            $image = $request->file('image');
+
+            $imageName = strtolower(str_replace(' ', '_', $recipe->title)) . '.' . $image->getClientOriginalExtension();
+
+            $image->move(public_path('images/recipes'), $imageName);
+
+            $recipe->image = 'recipes/' . $imageName;
         }
+
+
 
         // Save the recipe first
         $recipe->save();
@@ -402,8 +409,10 @@ class RecipeController extends Controller
 
         // Handle image upload if present
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('recipes', 'public');
-            $recipe->image = $imagePath;
+            $image = $request->file('image');
+            $imageName = strtolower(str_replace(' ', '_', $recipe->title)) . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/recipes'), $imageName);
+            $recipe->image = 'recipes/' . $imageName;
         }
 
         // Save recipe updates
@@ -474,4 +483,11 @@ class RecipeController extends Controller
             ->with('success', 'Recipe updated successfully!');
     }
 
+    public function destroyUserRecipe($id)
+    {
+        $recipe = Recipe::findOrFail($id);
+        $recipe->delete();
+
+        return redirect()->back()->with('success', 'Recipe deleted successfully.');
+    }
 }

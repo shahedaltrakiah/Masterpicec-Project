@@ -30,6 +30,11 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public function KitchenTips()
+    {
+        return $this->hasMany(KitchenTips::class);
+    }
+
     public function mealPlanner()
     {
         return $this->hasMany(MealPlanner::class);

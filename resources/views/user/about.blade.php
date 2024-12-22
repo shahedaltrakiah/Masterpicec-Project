@@ -26,33 +26,23 @@
                     <!-- Right Side - Cards -->
                     <div class="story-cards">
                         <div class="card-about">
-                            <div class="icon-container">
-                                <span class="emoji">👨‍👩‍👧‍👦</span>
-                            </div>
-                            <h3 class="text-primary">Bring Families Together</h3>
+                            <h3 class="text-primary mt-5">Bring Families Together</h3>
                             <p>Explore recipes that connect generations and create lasting memories around the dinner
                                 table.</p>
                         </div>
                         <div class="card-about">
-                            <div class="icon-container">
-                                <span class="emoji">🥗</span>
-                            </div>
-                            <h3 class="text-primary">Healthy Recipes</h3>
+                            <h3 class="text-primary mt-5">Healthy Recipes</h3>
                             <p>Discover nutritious and delicious meals that nourish your body and soul.</p>
                         </div>
                         <div class="card-about">
-                            <div class="icon-container">
-                                <span class="emoji">🌎</span>
-                            </div>
-                            <h3 class="text-primary">Global Flavors</h3>
+
+                            <h3 class="text-primary mt-4">Global Flavors</h3>
                             <p>Travel the world from your kitchen with recipes inspired by diverse cultures and
                                 traditions.</p>
                         </div>
                         <div class="card-about">
-                            <div class="icon-container">
-                                <span class="emoji">⏱️</span>
-                            </div>
-                            <h3 class="text-primary">Quick & Easy</h3>
+
+                            <h3 class="text-primary mt-4">Quick & Easy</h3>
                             <p>Short on time? Whip up something tasty in no time with our quick and easy recipes.</p>
                         </div>
                     </div>
@@ -65,7 +55,7 @@
             <div class="container">
                 <div class="counters-row">
                     <div class="counter">
-                        <span class="emoji">🌟</span>
+                        <span class="emoji">👨‍🍳</span>
                         <h3 class="counter-number" data-target="500">0</h3>
                         <p>Amazing Recipes</p>
                     </div>
@@ -75,9 +65,9 @@
                         <p>Happy Users</p>
                     </div>
                     <div class="counter">
-                        <span class="emoji">👨‍🍳</span>
+                        <span class="emoji">🌟</span>
                         <h3 class="counter-number" data-target="100">0</h3>
-                        <p>Professional Chefs</p>
+                        <p> Recipe Rating</p>
                     </div>
                     <div class="counter">
                         <span class="emoji">💬</span>
@@ -93,10 +83,10 @@
         <section class="trusted-by">
             <h5 class="text-primary mb-4">Trusted By </h5>
             <div class="brands">
-                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 1">
-                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 2">
-                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 3">
-                <img src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 4">
+                <img class="rounded" src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 1">
+                <img class="rounded" src="{{ URL::asset('images/brand-2.jpeg')}}" alt="Brand 2">
+                <img class="rounded" src="{{ URL::asset('images/brand-3.png')}}" alt="Brand 3">
+                <img class="rounded" src="{{ URL::asset('images/brand-4.jpg')}}" alt="Brand 4">
             </div>
         </section>
 

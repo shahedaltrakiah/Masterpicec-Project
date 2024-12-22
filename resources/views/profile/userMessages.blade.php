@@ -6,7 +6,7 @@
             <div class="card-body p-0">
                 <div class="card-header bg-white">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h6 class="mb-0"> All Messages</h6>
+                        <h6 class="mb-0 " style="font-size: 25px;"> All Messages</h6>
                     </div>
                 </div>
                 <!-- Messages List -->

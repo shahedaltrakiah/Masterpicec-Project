@@ -34,7 +34,7 @@ class RegisteredUserController extends Controller
             'full_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'phone_number' =>['required', 'string', 'max:255'],
+            'phone_number' =>['required', 'string', 'max:10'],
         ]);
 
         $user = User::create([

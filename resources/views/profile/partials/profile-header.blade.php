@@ -31,7 +31,7 @@
             <li class="nav-item" role="presentation">
                 <a href="{{ route('profile.userInfo') }}"
                    class="nav-link {{ Route::is('profile.userInfo') ? 'active' : '' }}">
-                    <i class="fas fa-user"></i> Personal Info
+                    <i class="fas fa-user"></i>  Info
                 </a>
             </li>
 
@@ -55,6 +55,13 @@
                 <a href="{{ route('profile.createRecipe') }}"
                    class="nav-link {{ Route::is('profile.createRecipe') ? 'active' : '' }}">
                     <i class="fas fa-plus-circle"></i> Create Recipe
+                </a>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <a href="{{ route('profile.userKitchenTip') }}"
+                   class="nav-link {{ Route::is('profile.userKitchenTip') ? 'active' : '' }}">
+                    <i class="fa-regular fa-lightbulb"></i> Tips
                 </a>
             </li>
 

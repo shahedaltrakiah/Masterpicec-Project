@@ -13,6 +13,12 @@ class Recipe extends Model
 
     protected $fillable = ['user_id', 'category_name', 'title', 'description', 'time', 'image','is_active'];
 
+
+    public function wishlist()
+    {
+        return $this->hasMany(Wishlist::class, 'recipe_id');
+    }
+
     // Relationship with Ingredients
     public function ingredients()
     {

@@ -69,8 +69,8 @@
                                placeholder="Ingredient" required>
                         <input type="text" class="form-control me-2" name="ingredientAmounts[]"
                                placeholder="Quantity"  required>
-                        <input type="text" class="form-control me-2" name="unit[]"
-                               placeholder="Amount" required>
+                        <input type="text" class="form-control me-2" name="unite[]"
+                               placeholder="Amount like cup , ml , l" required>
                         <button type="button" class="btn btn-link remove-btn" onclick="removeIngredient(this)">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -132,7 +132,7 @@
                                placeholder="Ingredient" required>
                         <input type="text" class="form-control me-2" name="ingredientAmounts[]"
                                placeholder="Quantity"  required>
-                        <input type="text" class="form-control me-2" name="unit[]"
+                        <input type="text" class="form-control me-2" name="unite[]"
                                placeholder="Amount" required>
             <button type="button" class="btn btn-link remove-btn" onclick="removeIngredient(this)">
                 <i class="fas fa-trash"></i>

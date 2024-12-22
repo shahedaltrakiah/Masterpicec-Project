@@ -29,7 +29,7 @@
                         <th>Name</th>
                         <th>Email</th>
                         <th>Active</th>
-                        <th>Action</th>
+{{--                        <th>Action</th>--}}
                         </thead>
                         <tbody>
                         @foreach ($users as $user)
@@ -47,22 +47,22 @@
                                         <span class="slider round"></span>
                                     </label>
                                 </td>
-                                <td>
-                                    <!-- Action Icons -->
-                                    <a href="#" class="btn btn-success btn-sm"
-                                       data-bs-toggle="modal" data-bs-target="#editUserModal"
-                                       onclick="loadUserData({{ $user->id }}, '{{ $user->full_name }}', '{{ $user->email }}')">
-                                        <i class="fa fa-edit"></i>
-                                    </a>
+{{--                                <td>--}}
+{{--                                    <!-- Action Icons -->--}}
+{{--                                    <a href="#" class="btn btn-success btn-sm"--}}
+{{--                                       data-bs-toggle="modal" data-bs-target="#editUserModal"--}}
+{{--                                       onclick="loadUserData({{ $user->id }}, '{{ $user->full_name }}', '{{ $user->email }}')">--}}
+{{--                                        <i class="fa fa-edit"></i>--}}
+{{--                                    </a>--}}
 
-                                    <form action="{{ route('admin.manageUser.destroy', $user->id) }}" method="POST" style="display: inline-block;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmDelete(event, this)">
-                                            <i class="fa fa-trash"></i> <!-- Delete Icon -->
-                                        </button>
-                                    </form>
-                                </td>
+{{--                                    <form action="{{ route('admin.manageUser.destroy', $user->id) }}" method="POST" style="display: inline-block;">--}}
+{{--                                        @csrf--}}
+{{--                                        @method('DELETE')--}}
+{{--                                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmDelete(event, this)">--}}
+{{--                                            <i class="fa fa-trash"></i> <!-- Delete Icon -->--}}
+{{--                                        </button>--}}
+{{--                                    </form>--}}
+{{--                                </td>--}}
                             </tr>
                         @endforeach
                         </tbody>

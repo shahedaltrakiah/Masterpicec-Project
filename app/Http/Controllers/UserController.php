@@ -10,6 +10,7 @@ use App\Models\Category;
 use App\Models\Recipe;
 use App\Models\KitchenTips;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Wishlist;
 
 class UserController extends Controller
 {
@@ -143,4 +144,22 @@ class UserController extends Controller
     {
         return view ('user.subscribe');
     }
+
+    public function userFollowing()
+    {
+        $followingIds = auth()->user()->following()->pluck('users.id');
+
+        $recipes = Recipe::whereIn('user_id', $followingIds)
+            ->where('is_active', 1)
+            ->get();
+
+        foreach ($recipes as $recipe) {
+            $recipe->total_comments = $recipe->comments()->count();
+            $recipe->average_rating = $recipe->comments()->avg('rating');
+            $recipe->total_likes = $recipe->wishlist()->count();
+        }
+
+        return view('user.userFollowing', compact('recipes'));
+    }
+
 }

@@ -22,13 +22,13 @@
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table text-center">
-                        <thead class=" text-primary ">
-                        <th> Image </th>
-                        <th> Category Name </th>
-                        <th> Type </th>
-                        <th> Active </th>
-                        <th> Action </th>
+                    <table class="table text-center" id="categoriesTable">
+                        <thead class="text-primary">
+                        <th>Image</th>
+                        <th>Category Name</th>
+                        <th>Type</th>
+                        <th>Active</th>
+                        <th>Action</th>
                         </thead>
                         <tbody>
                         @foreach ($categories as $category)
@@ -46,14 +46,12 @@
                                         <span class="slider round"></span>
                                     </label>
                                 </td>
-
                                 <td>
                                     <a href="#" class="btn btn-success btn-sm"
                                        data-bs-toggle="modal" data-bs-target="#editUserModal"
                                        onclick="loadUserData({{ $category->id }}, '{{ $category->name }}', '{{ $category->type }}')">
                                         <i class="fa fa-edit"></i>
                                     </a>
-
                                     <form action="{{ route('admin.manageCategory.destroy', $category->id) }}" method="POST" style="display: inline-block;">
                                         @csrf
                                         @method('DELETE')
@@ -141,6 +139,31 @@
     </div>
 
     <script>
+        // Initialize DataTable
+        $(document).ready(function() {
+            $('table').DataTable();
+        });
+
+        $(document).ready(function () {
+            // Check if DataTable is already initialized
+            if ($.fn.dataTable.isDataTable('#categoriesTable')) {
+                // Destroy the existing DataTable instance before reinitializing
+                $('#categoriesTable').DataTable().destroy();
+            }
+
+            // Initialize the DataTable
+            $('#categoriesTable').DataTable({
+                "paging": true,           // Enable pagination
+                "searching": true,        // Enable search
+                "ordering": true,         // Enable ordering/sorting
+                "info": true,             // Display info about the table (e.g., showing 1 to 10 of 50 entries)
+                "autoWidth": false,       // Disable automatic column width adjustment
+                "responsive": true        // Make the table responsive on smaller screens
+            });
+        });
+
+
+
         function loadUserData(id, name, type) {
             $('#editCategoryId').val(id);
             $('#editName').val(name);
@@ -203,7 +226,6 @@
                 })
                 .catch(error => console.error('Error:', error));
         }
-
     </script>
 
 @endsection

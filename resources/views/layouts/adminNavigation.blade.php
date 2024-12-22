@@ -37,6 +37,10 @@
     <link href="{{ URL::asset('css/now-ui-dashboard.css?v=1.5.0')}}" rel="stylesheet"/>
     <!-- CSS Just for demo purpose, don't include it in your project -->
     <link href="{{ URL::asset('demo/demo.css')}}" rel="stylesheet"/>
+
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css" rel="stylesheet">
+
 </head>
 
 <body class="">
@@ -74,6 +78,12 @@
                     <a href="{{ route('admin.manageRecipes') }}">
                         <i class="now-ui-icons education_paper"></i>
                         <p>Recipes</p>
+                    </a>
+                </li>
+                <li class="{{ Route::is('admin.manageKitchenTip') ? 'active' : '' }}">
+                    <a href="{{ route('admin.manageKitchenTip') }}">
+                        <i class="now-ui-icons education_paper"></i>
+                        <p>Kitchen Tips</p>
                     </a>
                 </li>
                 <li class="{{ Route::is('admin.manageOrders') ? 'active' : '' }}">
@@ -209,6 +219,11 @@
 
     });
 </script>
+
+<!-- DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+
 </body>
 </html>
 

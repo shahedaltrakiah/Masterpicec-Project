@@ -12,4 +12,9 @@ class KitchenTips extends Model
     protected $table = 'kitchen_tips';
 
     protected $fillable = ['name','description','image'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

@@ -79,7 +79,6 @@
                     </div>
                 </div>
 
-
                 @if($recipes->isEmpty())
                     <div class="mt-4 text-center mb-5">
                         <h6>No recipes found. Try searching for something else!</h6>
@@ -105,6 +104,7 @@
                                     <img src="{{ asset('images/' . $recipe->image) }}" class="w-100 recipe-img"
                                          alt="{{ $recipe->title }}">
                                 </a>
+
                                 <figcaption class="tstbite-delicious border-0">
                                     <div class="text-black pt-3 mb-2 px-3">
                                         <div class="d-flex flex-wrap w-100 align-items-center justify-content-between">

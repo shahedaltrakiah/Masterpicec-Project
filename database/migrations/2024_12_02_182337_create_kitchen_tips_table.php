@@ -13,11 +13,15 @@ return new class extends Migration
     {
         Schema::create('kitchen_tips', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('user_id');
             $table->string('title')->nullable();
             $table->string('category')->nullable();
             $table->string('description')->nullable();
             $table->string('image')->nullable();
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+
         });
     }
 
