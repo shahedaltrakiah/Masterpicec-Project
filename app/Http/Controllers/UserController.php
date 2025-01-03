@@ -17,6 +17,9 @@ class UserController extends Controller
     // Home Page
     public function index(Request $request)
     {
+        $user = auth()->user();
+        $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
         $topRecipes = Recipe::with('comments')
             ->get()
             ->sortByDesc(function ($recipe) {
@@ -25,15 +28,15 @@ class UserController extends Controller
             ->take(12);
 
         $categories = Category::withCount('recipes')
-            ->orderByDesc('recipes_count')  // Sort by the number of recipes
-            ->take(6)  // Get the top 5 popular categories
+            ->orderByDesc('recipes_count')
+            ->take(6)
             ->get();
 
         $latestRecipes = Recipe::latest()->paginate(16);
 
-
-        return view('user.index', compact('topRecipes', 'categories', 'latestRecipes'));
+        return view('user.index', compact('topRecipes', 'categories', 'latestRecipes', 'wishlist'));
     }
+
 
     // What to cook? Page
     public function whatToCook()
@@ -42,7 +45,7 @@ class UserController extends Controller
             ->select('name', DB::raw('COUNT(*) as count'))
             ->groupBy('name')
             ->orderByDesc('count')
-            ->limit(10)
+            ->limit(5)
             ->pluck('name');
 
         return view('user.whatToCook', compact('popularIngredients'));
@@ -52,11 +55,10 @@ class UserController extends Controller
     {
         $query = $request->input('search', '');
 
-        // Split the query into terms by multiple delimiters (comma or dash)
-        $terms = array_filter(array_map('trim', preg_split('/[,-]/', $query))); // Support ',' and '-'
+        $terms = array_filter(array_map('trim', preg_split('/[,-]/', $query)));
 
         if (!empty($terms)) {
-            // Query the recipes based on the ingredients
+
             $recipes = Recipe::whereHas('ingredients', function ($queryBuilder) use ($terms) {
                 $queryBuilder->where(function ($subQuery) use ($terms) {
                     foreach ($terms as $term) {
@@ -65,13 +67,12 @@ class UserController extends Controller
                 });
             })->get();
         } else {
-            // Fetch latest recipes if no search query is provided
+
             $recipes = Recipe::latest()->paginate(16);
         }
 
         return view('user.whatToCook', compact('recipes'));
     }
-
 
 
     // Display the about page
@@ -88,9 +89,17 @@ class UserController extends Controller
         return view('user.kitchenTip' , compact('latestKitchenTip' , 'kitchenTip'));
     }
 
-    public function kitchenTips()
+    public function kitchenTips(Request $request)
     {
-        $kitchenTips = kitchenTips::all();
+        $kitchenTips = kitchenTips::latest()->paginate(12);
+
+        if ($request->ajax()) {
+
+            return response()->json([
+                'html' => view('user.kitchenTips', compact('kitchenTips'))->render(),
+            ]);
+        }
+
         return view('user.kitchenTips' , compact('kitchenTips'));
     }
 
@@ -118,10 +127,12 @@ class UserController extends Controller
         $recipes = Recipe::where('user_id', $id)->paginate(12);
 
         if ($request->ajax()) {
+
             return response()->json([
-                'html' => view('user.userProfile', compact('recipes'))->render(),
+                'html' => view('user.profile', compact('recipes'))->render(),
             ]);
         }
+
 
         return view('user.userProfile', compact('user', 'recipes'));
     }
@@ -145,13 +156,15 @@ class UserController extends Controller
         return view ('user.subscribe');
     }
 
-    public function userFollowing()
+    public function userFollowing(Request $request)
     {
         $followingIds = auth()->user()->following()->pluck('users.id');
+        $user = auth()->user();
+        $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
 
         $recipes = Recipe::whereIn('user_id', $followingIds)
             ->where('is_active', 1)
-            ->get();
+            ->paginate(15);
 
         foreach ($recipes as $recipe) {
             $recipe->total_comments = $recipe->comments()->count();
@@ -159,7 +172,17 @@ class UserController extends Controller
             $recipe->total_likes = $recipe->wishlist()->count();
         }
 
-        return view('user.userFollowing', compact('recipes'));
+        if ($request->ajax()) {
+
+            $user = auth()->user();
+            $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
+            return response()->json([
+                'html' => view('user.userFollowing', compact('recipes','wishlist'))->render(),
+            ]);
+        }
+
+        return view('user.userFollowing', compact('recipes','wishlist'));
     }
 
 }

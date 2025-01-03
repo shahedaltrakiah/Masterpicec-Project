@@ -7,9 +7,10 @@ use App\Models\Recipe;
 use Illuminate\Http\Request;
 use App\Models\NutritionFacts;
 use App\Models\Ingredients;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-
 use App\Models\Instructions;
+use Illuminate\Support\Facades\Log;
 
 class RecipeController extends Controller
 {
@@ -167,8 +168,8 @@ class RecipeController extends Controller
             }
         }
 
-        if ($request->has('diet')) {
-            switch ($request->input('diet')) {
+        if ($request->has('diet_health')) {
+            switch ($request->input('diet_health')) {
                 case 'Vegetarian':
                     $recipesQuery->where('category_id', 13);
                     break;
@@ -184,38 +185,45 @@ class RecipeController extends Controller
             }
         }
 
-        if ($request->has('cuisine')) {
-            switch ($request->input('cuisine')) {
+        if ($request->has('world_cuisine')) {
+            switch ($request->input('world_cuisine')) {
                 case 'Arab Food':
-                    $recipesQuery->where('category_id', 18);
+                    $recipesQuery->where('category_id', 23);
                     break;
                 case 'Chinese':
-                    $recipesQuery->where('category_id', 19);
+                    $recipesQuery->where('category_id', 21);
                     break;
                 case 'Indian':
                     $recipesQuery->where('category_id', 20);
                     break;
                 case 'Italian':
-                    $recipesQuery->where('category_id', 21);
+                    $recipesQuery->where('category_id', 18);
                     break;
                 case 'Mexican':
-                    $recipesQuery->where('category_id', 22);
+                    $recipesQuery->where('category_id', 19);
                     break;
                 case 'Korean':
-                    $recipesQuery->where('category_id', 23);
+                    $recipesQuery->where('category_id', 22);
                     break;
             }
         }
 
-        $recipes = $recipesQuery->orderBy('category_id', 'desc')->paginate(12);
+        $recipes = $recipesQuery->orderBy('created_at', 'desc')->paginate(12);
 
         if ($request->ajax()) {
+
+            $user = auth()->user();
+            $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
             return response()->json([
-                'html' => view('user.recipes', compact('recipes'))->render(),
+                'html' => view('user.recipes', compact('recipes','wishlist'))->render(),
             ]);
         }
 
-        return view('user.recipes', compact('recipes'));
+        $user = auth()->user();
+        $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
+        return view('user.recipes', compact('recipes','wishlist'));
     }
 
     public function search(Request $request)
@@ -226,17 +234,18 @@ class RecipeController extends Controller
             ->orWhereHas('category', function($q) use ($query) {
                 $q->where('name', 'like', "%$query%"); }) ->get();
 
-        return view('user.recipes', compact('recipes'));
+        $user = auth()->user();
+        $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
+        return view('user.recipes', compact('recipes' ,'wishlist'));
     }
 
     public function recipe($id, Request $request)
     {
         $recipe = Recipe::findOrFail($id);
 
-        $page = $request->get('page', 1);
         $commentsPerPage = 3;
-
-        $comments = $recipe->comments()->where('comment_status', 'accepted')->paginate($commentsPerPage, ['*'], 'page', $page);
+        $comments = $recipe->comments()->where('comment_status', 'accepted')->paginate($commentsPerPage);
 
         $hasMoreComments = $comments->hasMorePages();
 
@@ -255,6 +264,7 @@ class RecipeController extends Controller
         return view('user.singleRecipe', compact('recipe', 'comments', 'relatedRecipes'));
     }
 
+
     public function storeUserRecipe(Request $request)
     {
         // Validate the input data
@@ -268,15 +278,11 @@ class RecipeController extends Controller
             'ingredients' => 'required|array',
             'ingredients.*' => 'required|string',
             'ingredientAmounts' => 'required|array',
-            'ingredientAmounts.*' => 'required|string',
+            'ingredientAmounts.*' => 'required|numeric|min:0',
             'unite' => 'required|array',
             'unite.*' => 'required|string',
             'instructions' => 'required|array',
             'instructions.*' => 'required|string',
-            'calories' => 'nullable|numeric',
-            'protein' => 'nullable|numeric',
-            'fat' => 'nullable|numeric',
-            'carbohydrates' => 'nullable|numeric',
         ]);
 
         // Check if user is authenticated
@@ -296,75 +302,115 @@ class RecipeController extends Controller
         // Handle image upload
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-
-            $imageName = strtolower(str_replace(' ', '_', $recipe->title)) . '.' . $image->getClientOriginalExtension();
-
+            $imageName = uniqid() . '_' . strtolower(str_replace(' ', '_', $recipe->title)) . '.' . $image->getClientOriginalExtension();
             $image->move(public_path('images/recipes'), $imageName);
-
             $recipe->image = 'recipes/' . $imageName;
         }
 
+        // Begin database transaction
+        DB::transaction(function () use ($recipe, $validatedData) {
+            // Save the recipe
+            $recipe->save();
 
+            // Fetch and calculate nutrition data
+            $nutritionData = [];
+            foreach ($validatedData['ingredients'] as $index => $ingredient) {
+                $quantity = $validatedData['ingredientAmounts'][$index] ?? 1;
+                $ingredientQuery = $quantity . ' ' . $ingredient; // prepend quantity to ingredient
 
-        // Save the recipe first
-        $recipe->save();
+                // Make API request to get nutritional data
+                $response = Http::withHeaders([
+                    'X-Api-Key' => env('API_KEY'),
+                ])->withoutVerifying()
+                    ->get('https://api.calorieninjas.com/v1/nutrition', ['query' => $ingredientQuery]);
 
-        // Save nutrition facts
-        $nutritionFacts = [];
+                // Check if the response is valid
+                if ($response->ok()) {
+                    // Log the JSON data returned
+                    $jsonResponse = $response->json();
 
-        $nutritionFields = [
-            'calories' => 'Calories',
-            'protein' => 'Protein',
-            'fat' => 'Fat',
-            'carbohydrates' => 'Carbohydrates'
-        ];
+                    // Check if the 'items' array exists
+                    if (isset($jsonResponse['items']) && count($jsonResponse['items']) > 0) {
+                        $data = $jsonResponse['items'][0]; // Get the first item
 
-        foreach ($nutritionFields as $field => $nutrient) {
-            // Only save if the value exists in the validated data
-            if (isset($validatedData[$field]) && $validatedData[$field] !== null) {
-                // Check if it's calories and set the default unit to 'kcal', else set to 'g'
-                $unit = $field === 'calories' ? 'kcal' : 'g';
+                        $nutritionData[] = [
+                            'calories' => ($data['calories'] ?? 0) * $quantity,
+                            'protein' => ($data['protein_g'] ?? 0) * $quantity,
+                            'fat' => ($data['fat_total_g'] ?? 0) * $quantity,
+                            'carbohydrates' => ($data['carbohydrates_total_g'] ?? 0) * $quantity,
+                        ];
+                    } else {
+                        // Add default values if no data
+                        $nutritionData[] = [
+                            'calories' => 0,
+                            'protein' => 0,
+                            'fat' => 0,
+                            'carbohydrates' => 0,
+                        ];
+                    }
+                } else {
+                    $nutritionData[] = [
+                        'calories' => 0,
+                        'protein' => 0,
+                        'fat' => 0,
+                        'carbohydrates' => 0,
+                    ];
+                }
+            }
 
+            // Sum all nutrition data
+            $totalNutrition = collect($nutritionData)->reduce(function ($carry, $item) {
+                return [
+                    'calories' => $carry['calories'] + $item['calories'],
+                    'protein' => $carry['protein'] + $item['protein'],
+                    'fat' => $carry['fat'] + $item['fat'],
+                    'carbohydrates' => $carry['carbohydrates'] + $item['carbohydrates'],
+                ];
+            }, ['calories' => 0, 'protein' => 0, 'fat' => 0, 'carbohydrates' => 0]);
+
+            // Save nutrition facts
+            $nutritionFacts = [];
+            foreach ($totalNutrition as $nutrient => $amount) {
+                $unit = $nutrient === 'calories' ? 'kcal' : 'g';
                 $nutritionFacts[] = [
                     'recipe_id' => $recipe->id,
-                    'nutrient_name' => $nutrient,
-                    'amount' => $validatedData[$field],
+                    'nutrient_name' => ucfirst($nutrient),
+                    'amount' => $amount,
                     'unit' => $unit,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ];
             }
-        }
+            NutritionFacts::insert($nutritionFacts);
 
-        NutritionFacts::insert($nutritionFacts);
+            // Save ingredients
+            $ingredients = [];
+            foreach ($validatedData['ingredients'] as $index => $ingredient) {
+                $ingredients[] = [
+                    'recipe_id' => $recipe->id,
+                    'name' => $ingredient,
+                    'quantity' => $validatedData['ingredientAmounts'][$index],
+                    'unit' => $validatedData['unite'][$index],
+                    'price' => $validatedData['ingredientPrices'][$index] ?? 0,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+            Ingredients::insert($ingredients);
 
-        // Save ingredients
-        $ingredients = [];
-        foreach ($validatedData['ingredients'] as $index => $ingredient) {
-            $ingredients[] = [
-                'recipe_id' => $recipe->id,
-                'name' => $ingredient,
-                'quantity' => $validatedData['ingredientAmounts'][$index],
-                'unit' => $validatedData['unite'][$index],
-                'price' => $validatedData['ingredientPrices'][$index] ?? 0, // Default value for price
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-        }
-        Ingredients::insert($ingredients); // Insert the ingredients data
-
-        // Save instructions
-        $instructions = [];
-        foreach ($validatedData['instructions'] as $index => $instruction) {
-            $instructions[] = [
-                'recipe_id' => $recipe->id,
-                'step_number' => $index + 1,
-                'description' => $instruction,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-        }
-        Instructions::insert($instructions);
+            // Save instructions
+            $instructions = [];
+            foreach ($validatedData['instructions'] as $index => $instruction) {
+                $instructions[] = [
+                    'recipe_id' => $recipe->id,
+                    'step_number' => $index + 1,
+                    'description' => $instruction,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+            Instructions::insert($instructions);
+        });
 
         return redirect()->back()->with('success', 'Recipe created successfully!');
     }
@@ -486,8 +532,14 @@ class RecipeController extends Controller
     public function destroyUserRecipe($id)
     {
         $recipe = Recipe::findOrFail($id);
+
+        Ingredients::where('recipe_id', $recipe->id)->delete();
+        Instructions::where('recipe_id', $recipe->id)->delete();
+        NutritionFacts::where('recipe_id', $recipe->id)->delete();
+
         $recipe->delete();
 
-        return redirect()->back()->with('success', 'Recipe deleted successfully.');
+        return redirect()->back()->with('success', 'Recipe and related records deleted successfully.');
     }
+
 }

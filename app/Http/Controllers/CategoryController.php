@@ -110,11 +110,18 @@ class CategoryController extends Controller
         }
 
         if ($request->ajax()) {
+            $user = auth()->user();
+            $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
             return response()->json([
-                'html' => view('user.category', compact('category', 'recipes'))->render(),
+                'html' => view('user.category', compact('category', 'recipes', 'wishlist'))->render(),
             ]);
         }
 
-        return view('user.category', compact('category', 'recipes'));
+        $user = auth()->user();
+        $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
+        return view('user.category', compact('category', 'recipes', 'wishlist'));
     }
+
 }

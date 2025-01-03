@@ -22,49 +22,59 @@
         <div class="uk-width-3-4@s">
             <div class="uk-text-center uk-margin-bottom">
                 <a class="uk-logo uk-text-primary uk-text-bold" href="#">
-                    <img src="{{ URL::asset('images/logo.png')}}" style="max-width: 150px;" alt="Taste & Chef">
+                    <img src="{{ URL::asset('images/logo-login.png')}}" style="max-width: 170px;" alt="Taste & Chef">
                 </a>
             </div>
-            <div class="uk-text-center uk-margin-medium-bottom">
+            <div class="uk-text-center uk-margin-medium-bottom" style="margin-top: -20px;">
                 <h1 class="uk-h2 uk-letter-spacing-small">Create an Account</h1>
             </div>
 
-            <form class="uk-text-center" method="POST" action="{{ route('register') }}">
+            <form class="uk-text-center" method="POST" action="{{ route('register') }}" style="margin-top: -10px;">
                 @csrf
 
                 <!-- Name -->
                 <div class="uk-width-1-1 uk-margin">
                     <input id="name" name="full_name" class="uk-input uk-form-large uk-border-pill uk-text-center"
                            type="text" placeholder="Full Name" value="{{ old('full_name') }}" required autofocus autocomplete="name">
-                    <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
+                    <div style="color: red; margin-top: 10px;">
+                        <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
+                    </div>
                 </div>
 
                 <!-- Email Address -->
                 <div class="uk-width-1-1 uk-margin">
                     <input id="email" name="email" class="uk-input uk-form-large uk-border-pill uk-text-center"
                            type="email" placeholder="Email" value="{{ old('email') }}" required autocomplete="email">
+                    <div style="color: red; margin-top: 10px;">
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                    </div>
                 </div>
 
                 <!-- Phone Number -->
                 <div class="uk-width-1-1 uk-margin">
                     <input id="phone_number" name="phone_number" class="uk-input uk-form-large uk-border-pill uk-text-center"
                            type="tel" placeholder="Phone Number" value="{{ old('phone_number') }}" required>
+                    <div style="color: red; margin-top: 10px;">
                     <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
+                    </div>
                 </div>
 
                 <!-- Password -->
                 <div class="uk-width-1-1 uk-margin">
                     <input id="password" name="password" class="uk-input uk-form-large uk-border-pill uk-text-center"
                            type="password" placeholder="Password" required autocomplete="new-password">
+                    <div style="color: red; margin-top: 10px;">
                     <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                    </div>
                 </div>
 
                 <!-- Confirm Password -->
                 <div class="uk-width-1-1 uk-margin">
                     <input id="password_confirmation" name="password_confirmation" class="uk-input uk-form-large uk-border-pill uk-text-center"
                            type="password" placeholder="Confirm Password" required autocomplete="new-password">
+                    <div style="color: red; margin-top: 10px;">
                     <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+                    </div>
                 </div>
 
                 <div class="uk-width-1-1 uk-text-center">

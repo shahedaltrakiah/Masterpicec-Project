@@ -18,7 +18,7 @@
                             <div class="message-item d-flex border-bottom p-3">
                                 <div class="message-content flex-grow-1">
                                     <div class=" row ">
-                                        <div class="col-11">
+                                        <div class="col-10">
                                             <h6 class="mb-2" style="font-size: 22px;">Admin Team</h6>
                                             <div class="message-preview text-muted">
                                                 {{ $message->content }}
@@ -29,7 +29,7 @@
                                                 </div>
                                             @endif
                                         </div>
-                                        <div class="col-1 text-right">
+                                        <div class="col-2 text-right">
                                             <small class="text-muted">{{ \Illuminate\Support\Carbon::parse($message->created_at)->format('Y-m-d') }}</small>
                                             <div class="ms-3 mt-2">
                                                 <button type="button" class="btn btn-sm btn-link text-danger delete-message-btn" data-id="{{ $message->id }}">

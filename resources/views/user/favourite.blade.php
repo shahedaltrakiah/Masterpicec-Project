@@ -11,9 +11,7 @@
                 <div class="mr-2 mr-md-3">
                     <small class="font-size-16">({{ $totalFavorites }} Recipes)</small>
                 </div>
-
             </div>
-
         </div>
         <hr>
         <div id="favourite-container" class="row">
@@ -21,15 +19,39 @@
                 <div class="col-lg-3 col-md-4 col-6 mb-4">
                     <figure class="tstbite-card position-relative">
 
-                        <form action="{{ route('wishlist.destroy', $favorite->id) }}" method="POST">
+                        <form action="{{ route('wishlist.destroy', $favorite->id) }}" method="POST" id="delete-form-{{ $favorite->id }}">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="heart-icon" title="Remove from Favorites">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="13.333" height="14.666" viewBox="0 0 13.333 14.666">
-                                    <path d="M3.333,14.666a2,2,0,0,1-2-1.882l0-.118V4H.667a.667.667,0,0,1,0-1.334H3.333V2A2,2,0,0,1,5.216,0l.118,0H8a2,2,0,0,1,2,1.882L10,2v.667h2.667a.667.667,0,0,1,0,1.334H12v8.666a2,2,0,0,1-1.883,2l-.118,0Zm-.667-2a.666.666,0,0,0,.589.662l.077,0H10a.666.666,0,0,0,.662-.589l0-.078V4h-8Zm6-10V2a.666.666,0,0,0-.589-.662L8,1.333H5.333a.667.667,0,0,0-.662.589l0,.077v.667Zm-1.333,8v-4a.667.667,0,0,1,1.333,0v4a.667.667,0,1,1-1.333,0Zm-2.666,0v-4A.667.667,0,1,1,6,6.667v4a.667.667,0,1,1-1.333,0Z" />
+                            <button type="submit" class="heart-icon" title="Remove from Favorites" style="background-color: #ea2323;" onclick="return confirmDelete({{ $favorite->id }})">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="13.333" height="14.666"
+                                     viewBox="0 0 13.333 14.666">
+                                    <path
+                                        d="M3.333,14.666a2,2,0,0,1-2-1.882l0-.118V4H.667a.667.667,0,0,1,0-1.334H3.333V2A2,2,0,0,1,5.216,0l.118,0H8a2,2,0,0,1,2,1.882L10,2v.667h2.667a.667.667,0,0,1,0,1.334H12v8.666a2,2,0,0,1-1.883,2l-.118,0Zm-.667-2a.666.666,0,0,0,.589.662l.077,0H10a.666.666,0,0,0,.662-.589l0-.078V4h-8Zm6-10V2a.666.666,0,0,0-.589-.662L8,1.333H5.333a.667.667,0,0,0-.662.589l0,.077v.667Zm-1.333,8v-4a.667.667,0,0,1,1.333,0v4a.667.667,0,1,1-1.333,0Zm-2.666,0v-4A.667.667,0,1,1,6,6.667v4a.667.667,0,1,1-1.333,0Z"
+                                        fill="#ffffff"/>
                                 </svg>
                             </button>
                         </form>
+
+                        <script>
+                            function confirmDelete(id) {
+                                Swal.fire({
+                                    title: 'Are you sure?',
+                                    text: "You won't be able to undo this!",
+                                    icon: 'warning',
+                                    showCancelButton: true,
+                                    confirmButtonText: 'Yes, delete it!',
+                                    confirmButtonColor: 'red',
+                                    cancelButtonText: 'No, cancel!',
+                                    reverseButtons: true
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        document.getElementById('delete-form-' + id).submit();
+                                    }
+                                });
+                                return false;
+                            }
+                        </script>
+
 
                         <!-- Link to the single recipe -->
                         <a href="{{ route('user.singleRecipes', $favorite->id) }}"

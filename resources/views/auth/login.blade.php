@@ -22,17 +22,17 @@
         <div class="uk-width-3-4@s">
             <div class="uk-text-center uk-margin-bottom">
                 <a class="uk-logo uk-text-primary uk-text-bold" href="/">
-                    <img src="{{ URL::asset('images/logo.png')}}" style="max-width: 150px;" alt="Taste & Chef">
+                    <img src="{{ URL::asset('images/logo-login.png')}}" style="max-width: 170px;" alt="Taste & Chef">
                 </a>
             </div>
-            <div class="uk-text-center uk-margin-medium-bottom">
+            <div class="uk-text-center uk-margin-medium-bottom" style="margin-top: -20px;">
                 <h1 class="uk-h2 uk-letter-spacing-small">Sign In to Taste & Chef</h1>
             </div>
 
             <!-- Session Status -->
             <x-auth-session-status class="mb-4" :status="session('status')"/>
 
-            <form class="uk-text-center" method="POST" action="{{ route('login') }}">
+            <form class="uk-text-center" method="POST" action="{{ route('login') }}" style="margin-top: -10px;">
 
                 @csrf
 
@@ -42,7 +42,9 @@
                     <input class="uk-input uk-form-large uk-border-pill uk-text-center"
                            id="email" type="email" name="email" placeholder="name@example.com"
                            :value="old('email')" required autofocus autocomplete="username">
-                    <x-input-error :messages="$errors->get('email')" class="mt-2"/>
+                    <div style="color: red; margin-top: 10px;">
+                        <x-input-error :messages="$errors->get('email')" class="mt-2"/>
+                    </div>
                 </div>
 
                 <!-- Password -->
@@ -52,7 +54,9 @@
                            id="password" type="password"
                            name="password" required autocomplete="current-password"
                            placeholder="Min 8 characters">
+                    <div style="color: red; margin-top: 10px;">
                     <x-input-error :messages="$errors->get('password')" class="mt-2"/>
+                    </div>
                 </div>
 
                 <!-- Remember Me -->

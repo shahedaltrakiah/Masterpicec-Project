@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('profile_image')->default('images/user.png');
+            $table->string('profile_image');
             $table->integer('phone_number')->nullable();
             $table->text('bio')->nullable();
             $table->rememberToken();

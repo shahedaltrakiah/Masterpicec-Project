@@ -23,9 +23,9 @@
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table text-center" id="categoriesTable">
-                        <thead class="text-primary">
+                        <thead class="text-primary text-center">
                         <th>Image</th>
-                        <th>Category Name</th>
+                        <th>Category</th>
                         <th>Type</th>
                         <th>Active</th>
                         <th>Action</th>

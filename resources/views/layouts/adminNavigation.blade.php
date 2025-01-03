@@ -145,16 +145,7 @@
                     <span class="navbar-toggler-bar navbar-kebab"></span>
                 </button>
                 <div class="collapse navbar-collapse justify-content-end" id="navigation">
-                    <form>
-                        <div class="input-group no-border">
-                            <input type="text" value="" class="form-control" placeholder="Search...">
-                            <div class="input-group-append">
-                                <div class="input-group-text">
-                                    <i class="now-ui-icons ui-1_zoom-bold"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
+
                     <ul class="navbar-nav">
                         <li class="nav-item dropdown ">
                             <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown"
@@ -164,11 +155,11 @@
                                 </p>
                             </a>
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-                                <a class="dropdown-item" href ="{{ route('admin.adminProfile') }}"> <b> Profile</b></a>
+                                <a class="dropdown-item text-black" href ="{{ route('admin.adminProfile') }}"> <b> Profile</b></a>
                                 <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" style="display: none;">
                                     @csrf
                                 </form>
-                                <a class="dropdown-item text-blue" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                <a class="dropdown-item text-primary" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                     <b> Logout</b>
                                 </a>
                             </div>

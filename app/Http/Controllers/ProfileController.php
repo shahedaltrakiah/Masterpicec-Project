@@ -68,10 +68,23 @@ class ProfileController extends Controller
         return Redirect::to('/');
     }
 
-    public function showUserRecipes()
+    public function showUserRecipes(Request $request)
     {
-        return view ('profile.userRecipes');
+        $userId = Auth::id();
+
+        $userRecipes = Recipe::where('user_id', $userId)
+            ->orderBy('created_at', 'desc')
+            ->paginate(12);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'html' => view('profile.userRecipes', compact('userRecipes'))->render(),
+            ]);
+        }
+
+        return view('profile.userRecipes', compact('userRecipes'));
     }
+
 
     public function editUserRecipe($id)
     {
@@ -134,8 +147,6 @@ class ProfileController extends Controller
 
         return redirect()->back()->with('success', 'Kitchen Tip updated successfully');
     }
-
-
 
     public function createUserKitchenTip(Request $request)
     {

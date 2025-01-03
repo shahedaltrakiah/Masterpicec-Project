@@ -4,7 +4,7 @@
 
 @section('content')
 
-    <div class="profile-header rounded-2">
+    <div class="profile-header rounded-4">
         <img
             src="{{ Auth::user()->profile_image ? URL::asset('/images/' .Auth::user()->profile_image) : URL::asset('images/user.png') }}"
             alt="Profile Picture" class="profile-image">

@@ -7,6 +7,7 @@ use App\Models\MealPlanner;
 use App\Models\NutritionFacts;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class MealPlannerController extends Controller
 {
@@ -67,16 +68,18 @@ class MealPlannerController extends Controller
 
     public function destroyMealPlanner($id)
     {
-        $mealPlans = MealPlanner::where('id', $id)
-            ->where('user_id', auth()->id());
+        $userId = Auth::id();
 
-        if (!$mealPlans) {
+        $mealPlan = MealPlanner::where('id', $id)->where('user_id', $userId);
+
+        if (!$mealPlan) {
             return redirect()->back()->with('error', 'Meal not found or access denied!');
         }
 
-        $mealPlans->delete();
+        $mealPlan->delete();
 
         return redirect()->back()->with('success', 'Meal deleted successfully!');
+
     }
 
 

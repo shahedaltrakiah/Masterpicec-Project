@@ -65,12 +65,11 @@
                 <label class="form-label">Ingredients</label>
                 <div id="ingredientsContainer">
                     <div class="ingredient-row">
-                        <input type="text" class="form-control me-2" name="ingredients[]"
-                               placeholder="Ingredient" required>
-                        <input type="text" class="form-control me-2" name="ingredientAmounts[]"
-                               placeholder="Quantity"  required>
-                        <input type="text" class="form-control me-2" name="unite[]"
-                               placeholder="Amount like cup , ml , l" required>
+                        <input type="text" class="form-control" name="ingredients[]" placeholder="Ingredient" required>
+                        <input type="text" class="form-control ml-3" name="ingredientAmounts[]" placeholder="Quantity"
+                               required>
+                        <input type="text" class="form-control ml-3" name="unite[]" placeholder="Amount like cup, ml, l"
+                               required>
                         <button type="button" class="btn btn-link remove-btn" onclick="removeIngredient(this)">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -98,23 +97,6 @@
                 </button>
             </div>
 
-            <div class="row">
-                <label class="form-label">Nutrition Facts:</label>
-
-                <div class="col-md-3 mb-3">
-                    <input type="number" name="calories" class="form-control" placeholder="Calories (kcal)">
-                </div>
-                <div class="col-md-3 mb-3">
-                    <input type="number" name="protein" class="form-control" placeholder="Protein (g)">
-                </div>
-                <div class="col-md-3 mb-3">
-                    <input type="number" name="fat" class="form-control" placeholder="Fat (g)">
-                </div>
-                <div class="col-md-3 mb-3">
-                    <input type="number" name="carbohydrates" class="form-control" placeholder="Carbohydrates (g)">
-                </div>
-            </div>
-
             <div class="text-right">
                 <button type="submit" class="btn btn-primary">Create Recipe</button>
             </div>
@@ -128,22 +110,13 @@
             const newRow = document.createElement('div');
             newRow.className = 'ingredient-row';
             newRow.innerHTML = `
-        <input type="text" class="form-control me-2" name="ingredients[]"
-                               placeholder="Ingredient" required>
-                        <input type="text" class="form-control me-2" name="ingredientAmounts[]"
-                               placeholder="Quantity"  required>
-                        <input type="text" class="form-control me-2" name="unite[]"
-                               placeholder="Amount" required>
+            <input type="text" class="form-control" name="ingredients[]" placeholder="Ingredient" required>
+            <input type="text" class="form-control ml-3" name="ingredientAmounts[]" placeholder="Quantity" required>
+            <input type="text" class="form-control ml-3" name="unite[]" placeholder="Amount like cup, ml, l" required>
             <button type="button" class="btn btn-link remove-btn" onclick="removeIngredient(this)">
                 <i class="fas fa-trash"></i>
-            </button>
-    `;
-
+            </button>`;
             container.appendChild(newRow);
-            // Add event listener after appending the row
-            newRow.querySelector('.remove-btn').addEventListener('click', function () {
-                removeIngredient(this);
-            });
         }
 
         function removeIngredient(btn) {
@@ -173,7 +146,6 @@
                 btn.closest('.instruction-row').remove();
             }
         }
-
     </script>
 
 @endsection

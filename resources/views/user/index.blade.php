@@ -118,15 +118,16 @@
                             <div class="pl-3">
                                 <div class="w-100 float-left">
                                     <div class="float-left">
+                                        <!-- Star Ratings -->
                                         <div class="fabrx-ratings has-rating rating">
-                                            @for ($i = 1; $i <= 5; $i++)
+                                            @for ($i = 5; $i >= 1; $i--)
                                                 <input type="radio"
                                                        id="radio{{ $recipe->id }}{{ $i }}"
                                                        name="rate{{ $recipe->id }}"
                                                        value="{{ $i }}"
-                                                    {{ $recipe->comments->count() > 0 && $i <= round($recipe->comments->avg('rating')) ? 'checked' : '' }}>
-                                                <label for="radio{{ $recipe->id }}{{ $i }}"
-                                                       class="custom-starboxes"></label>
+                                                       disabled
+                                                    {{ $i >= ($recipe->comments->avg('rating') ?? 0) && $recipe->comments->avg('rating') > 0 ? 'checked' : '' }}>
+                                                <label for="radio{{ $recipe->id }}{{ $i }}" class="custom-starboxes"></label>
                                             @endfor
                                         </div>
                                     </div>
@@ -203,14 +204,66 @@
                 @foreach ($latestRecipes as $recipe)
                     <div class="col-lg-3 col-md-4 col-6">
                         <figure class="my-3 my-md-4 tstbite-card position-relative">
+
                             <!-- Heart Icon -->
                             <form action="{{ route('wishlist.add', $recipe->id) }}" method="POST"
                                   enctype="multipart/form-data">
                                 @csrf
                                 <button type="submit" class="heart-icon" title="Add to Favorites">
-                                    <img src="{{ URL::asset('images/icons/badge-heart.svg') }}" alt="Favorite Icon">
+                                    @if (in_array($recipe->id, $wishlist))
+                                        <!-- Filled Heart -->
+                                        <svg width="24px" height="24px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12,4.25578642 L12.3527273,3.90305917 C13.5718013,2.68341272 15.2255642,1.99817434 16.95,1.99817434 C18.6744359,1.99817434 20.3281987,2.68341272 21.5469408,3.90272724 C22.7665873,5.1218013 23.4518257,6.77556413 23.4518257,8.49999999 C23.4518257,10.2244358 22.7665873,11.8781987 21.5471068,13.0971068 L12.7071068,21.9371068 C12.3165825,22.3276311 11.6834175,22.3276311 11.2928932,21.9371068 L2.45289317,13.0971068 C-0.0860187461,10.5581948 -0.0860187154,6.4418052 2.45289324,3.90289324 C4.99180519,1.36398129 9.10819478,1.36398126 11.6471068,3.90289319 L12,4.25578642 Z" fill="white"></path>
+                                        </svg>
+                                    @else
+                                        <!-- Outlined Heart -->
+                                        <svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M12,4.25578642 L12.3527273,3.90305917 C13.5718013,2.68341272 15.2255642,1.99817434 16.95,1.99817434 C18.6744359,1.99817434 20.3281987,2.68341272 21.5469408,3.90272724 C22.7665873,5.1218013 23.4518257,6.77556413 23.4518257,8.49999999 C23.4518257,10.2244358 22.7665873,11.8781987 21.5471068,13.0971068 L12.7071068,21.9371068 C12.3165825,22.3276311 11.6834175,22.3276311 11.2928932,21.9371068 L2.45289317,13.0971068 C-0.0860187461,10.5581948 -0.0860187154,6.4418052 2.45289324,3.90289324 C4.99180519,1.36398129 9.10819478,1.36398126 11.6471068,3.90289319 L12,4.25578642 Z M20.1330592,11.6827273 C20.9774299,10.8387529 21.4518257,9.69384019 21.4518257,8.49999999 C21.4518257,7.30615978 20.9774299,6.16124705 20.1327273,5.31694077 C19.288753,4.47257015 18.1438402,3.99817435 16.95,3.99817435 C15.7561598,3.99817435 14.6112471,4.47257015 13.7671068,5.31710675 L12.7071068,6.37710676 C12.3165825,6.76763105 11.6834175,6.76763105 11.2928932,6.37710676 L10.2328932,5.31710676 C8.47502982,3.55924342 5.62497018,3.55924344 3.86710681,5.31710681 C2.10924343,7.07497019 2.10924341,9.92502983 3.86710675,11.6828932 L12,19.8157865 L20.1330592,11.6827273 Z"
+                                                fill="white"></path>
+                                        </svg>
+                                    @endif
                                 </button>
                             </form>
+
+                            <script>
+                                document.addEventListener('DOMContentLoaded', () => {
+                                    const wishlistForms = document.querySelectorAll('.wishlist-form');
+
+                                    wishlistForms.forEach((form) => {
+                                        form.addEventListener('submit', (event) => {
+                                            event.preventDefault(); // Prevent default form submission
+
+                                            const recipeId = form.getAttribute('data-recipe-id');
+                                            const csrfToken = form.querySelector('input[name="_token"]').value;
+
+                                            fetch(`/wishlist/add/${recipeId}`, {
+                                                method: 'POST',
+                                                headers: {
+                                                    'Content-Type': 'application/json',
+                                                    'X-CSRF-TOKEN': csrfToken,
+                                                },
+                                                body: JSON.stringify({}),
+                                            })
+                                                .then((response) => response.json())
+                                                .then((data) => {
+                                                    if (data.success) {
+                                                        // Update heart icon to filled
+                                                        const heartSvg = document.getElementById(`heart-svg-${recipeId}`);
+                                                        heartSvg.innerHTML = `<path d="M12,4.25578642 L12.3527273,3.90305917 C13.5718013,2.68341272 15.2255642,1.99817434 16.95,1.99817434 C18.6744359,1.99817434 20.3281987,2.68341272 21.5469408,3.90272724 C22.7665873,5.1218013 23.4518257,6.77556413 23.4518257,8.49999999 C23.4518257,10.2244358 22.7665873,11.8781987 21.5471068,13.0971068 L12.7071068,21.9371068 C12.3165825,22.3276311 11.6834175,22.3276311 11.2928932,21.9371068 L2.45289317,13.0971068 C-0.0860187461,10.5581948 -0.0860187154,6.4418052 2.45289324,3.90289324 C4.99180519,1.36398129 9.10819478,1.36398126 11.6471068,3.90289319 L12,4.25578642 Z" fill="red"></path>`;
+                                                    } else {
+                                                        alert('Error adding to wishlist!');
+                                                    }
+                                                })
+                                                .catch((error) => {
+                                                    console.error('Error:', error);
+                                                });
+                                        });
+                                    });
+                                });
+
+                            </script>
 
                             <a href="{{ route('user.singleRecipes', $recipe->id) }}"
                                class="tstbite-animation stretched-link rounded-6">
@@ -236,6 +289,53 @@
             </div>
 
         </section>
+
+        <section class="partners-section">
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide-track">
+                        <!-- Double the logos for seamless loop -->
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-4.jpg')}}" alt="Brand 1">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 2">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-2.png')}}" alt="Brand 3">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-3.png')}}" alt="Brand 4">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-5.png')}}" alt="Brand 5">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-6.png')}}" alt="Brand 6">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-7.png')}}" alt="Brand 7">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-8.png')}}" alt="Brand 8">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-9.png')}}" alt="Brand 9">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-10.jpg')}}" alt="Brand 10">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-11.png')}}" alt="Brand 11">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-12.png')}}" alt="Brand 12">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
 
     @if (session('success'))

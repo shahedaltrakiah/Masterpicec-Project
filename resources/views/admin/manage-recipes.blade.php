@@ -25,7 +25,7 @@
 
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table text-center">
+                    <table id="recipesTable"  class="table text-center">
                         <thead class=" text-primary">
                         <th> Image</th>
                         <th> Category</th>
@@ -77,7 +77,7 @@
                             </tr>
                         @endforeach
                         </tbody>
-                    </table>
+                    </>
                 </div>
             </div>
         </div>
@@ -253,4 +253,29 @@
         }
     </script>
 
+    <script>
+        // Initialize DataTable
+        $(document).ready(function() {
+            $('table').DataTable();
+        });
+
+        $(document).ready(function () {
+            // Check if DataTable is already initialized
+            if ($.fn.dataTable.isDataTable('#recipesTable')) {
+                // Destroy the existing DataTable instance before reinitializing
+                $('#recipesTable').DataTable().destroy();
+            }
+
+            // Initialize the DataTable
+            $('#recipesTable').DataTable({
+                "paging": true,           // Enable pagination
+                "searching": true,        // Enable search
+                "ordering": true,         // Enable ordering/sorting
+                "info": true,             // Display info about the table (e.g., showing 1 to 10 of 50 entries)
+                "autoWidth": false,       // Disable automatic column width adjustment
+                "responsive": true        // Make the table responsive on smaller screens
+            });
+        });
+
+    </script>
 @endsection

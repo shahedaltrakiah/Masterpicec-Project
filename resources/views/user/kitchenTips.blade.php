@@ -30,6 +30,42 @@
             </div>
             @endforeach
         </div>
+
+        <div class="text-center py-5">
+            <button id="load-more" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+                Load More
+            </button>
+        </div>
+
+        <!-- Add jQuery for AJAX -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script>
+            let page = 1; // Current page number
+            $(document).ready(function () {
+                // Load more button functionality
+                $('#load-more').click(function () {
+                    page++;
+                    $.ajax({
+                        url: '{{ route("user.kitchenTips") }}',
+                        method: 'GET',
+                        data: {
+                            page: page,
+                        },
+                        success: function (data) {
+                            if (data.html.trim() === '') {
+                                $('#load-more').hide();
+                            } else {
+                                // Append new recipes
+                                $('#recipes-container').append($(data.html).find('#recipes-container').html());
+                            }
+                        },
+                        error: function () {
+                            alert('Failed to load more recipes. Please try again later.');
+                        }
+                    });
+                });
+            });
+        </script>
     </section>
 
     @if (session('success'))

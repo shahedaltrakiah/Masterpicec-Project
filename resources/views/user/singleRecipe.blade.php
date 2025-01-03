@@ -125,12 +125,16 @@
                     <div class="my-2">
                         <div class="w-100 float-left">
                             <div class="float-left">
+                                <!-- Star Ratings -->
                                 <div class="fabrx-ratings has-rating rating">
-                                    @for ($i = 1; $i <= 5; $i++)
+                                    @for ($i = 5; $i >= 1; $i--)
                                         <input type="radio"
-                                            {{ $recipe->comments->count() > 0 && $i <= round($recipe->comments->avg('rating')) ? 'checked' : '' }}>
-                                        <label for="radio{{ $recipe->id }}{{ $i }}"
-                                               class="custom-starboxes"></label>
+                                               id="radio{{ $recipe->id }}{{ $i }}"
+                                               name="rate{{ $recipe->id }}"
+                                               value="{{ $i }}"
+                                               disabled
+                                            {{ $i >= ($recipe->comments->avg('rating') ?? 0) && $recipe->comments->avg('rating') > 0 ? 'checked' : '' }}>
+                                        <label for="radio{{ $recipe->id }}{{ $i }}" class="custom-starboxes"></label>
                                     @endfor
                                 </div>
                             </div>
@@ -144,12 +148,12 @@
                 <div class="mt-4">
                     <ul class="list-unstyled component-list tstbite-svg">
                         <li>
-                            <i class="fas fa-clock" style="font-size: 2rem;"></i>  <!-- Icon for Prep Time -->
+                            <i class="fas fa-clock" style="font-size: 2rem;"></i>
                             <small>Total Time</small>
                             <span class="text-primary">{{$recipe->time}} </span> <span> min</span>
                         </li>
                         <li>
-                            <i class="fas fa-users" style="font-size: 2rem;"></i>  <!-- Icon for Servings -->
+                            <i class="fas fa-users" style="font-size: 2rem;"></i>
                             <small>Servings</small>
                             <span class="text-primary">{{$recipe->service}} </span> <span>people </span>
                         </li>
@@ -213,12 +217,8 @@
 
                                 <!-- Add to Cart Icon -->
                                 <a href="#0" class="icon-link" id="add-cart-icon">
-                                    <svg width="24px" height="24px" viewBox="0 0 24 24"
-                                         xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M19,1.99999996 C20.6568543,1.99999996 22,3.34314571 22,4.99999996 L22,19 C22,20.6568543 20.6568543,22 19,22 L4.99999996,22 C3.34314571,22 1.99999996,20.6568543 1.99999996,19 L1.99999996,4.99999996 C1.99999996,3.34314571 3.34314571,1.99999996 4.99999996,1.99999996 L19,1.99999996 Z M19,3.99999997 L4.99999997,3.99999997 C4.44771522,3.99999997 3.99999997,4.44771522 3.99999997,4.99999997 L3.99999997,19 C3.99999997,19.5522848 4.44771522,20 4.99999997,20 L19,20 C19.5522848,20 20,19.5522848 20,19 L20,4.99999997 C20,4.44771522 19.5522848,3.99999997 19,3.99999997 Z M12,6.99999998 C12.5522848,6.99999998 13,7.44771523 13,7.99999998 L13,7.99999998 L13,11 L16,11 C16.5128359,11 16.9355071,11.3860402 16.9932722,11.8833789 L17,12 C17,12.5522848 16.5522848,13 16,13 L16,13 L13,13 L13,16 C13,16.5128359 12.6139598,16.9355071 12.1166211,16.9932722 L12,17 C11.4477152,17 11,16.5522848 11,16 L11,16 L11,13 L7.99999998,13 C7.48716414,13 7.06449282,12.6139598 7.00672771,12.1166211 L6.99999998,12 C6.99999998,11.4477152 7.44771523,11 7.99999998,11 L7.99999998,11 L11,11 L11,7.99999998 C11,7.48716414 11.3860402,7.06449282 11.8833789,7.00672771 Z"
-                                            fill="#000000"></path>
-                                    </svg>
+                                    <img src="{{ URL::asset('images/add-cartt.png')}}"
+                                         style="max-width: 26px;" alt="Icon">
                                 </a>
 
                                 <!-- View Cart Icon -->
@@ -432,84 +432,89 @@
         <div class="my-5 pt-0 pt-md-3" style="margin-top: -20px;">
             <div class="border-bottom mb-4 pb-3">
                 <h5 class="d-inline-block">Comments</h5>
-                <span class="f-size-24">({{ $recipe->comments->count() }})</span>
+                <span class="f-size-24">
+                    ({{ $recipe->comments()->where('comment_status', 'accepted')->count() }})
+                </span>
             </div>
 
             @if($recipe->comments->count() > 0)
-                @foreach($comments as $comment)
-                    <ul id="comments-container" class="tstbite-comments list-unstyled mb-0">
-                        <li class="comment-item">
-                            <div class="media">
-                                <a href="#" class="tstbite-avatar align-self-start mr-3">
-                                    <img
-                                        src="{{ Auth::user()->profile_image ? URL::asset('/images/' . Auth::user()->profile_image) : URL::asset('images/user.png') }}"
-                                        alt="Avatar">
-                                </a>
-                                <div class="media-body">
-                                    <div class="pt-1 pb-3">
-                                        <h6 class="big inter-font font-weight-semibold">{{ $comment->user->full_name }}</h6>
-                                        <div class="text-gray-300">
-                                            @php
-                                                $createdAt = \Carbon\Carbon::parse($comment->created_at);
-                                            @endphp
-                                            @if ($createdAt->isToday())
-                                                Today
-                                            @elseif ($createdAt->isYesterday())
-                                                Yesterday
-                                            @else
-                                                {{ $createdAt->format('M d, Y') }}
-                                            @endif
+                <div id="comments-container">
+                    @foreach($comments as $comment)
+                        <ul class="tstbite-comments list-unstyled mb-0">
+                            <li class="comment-item">
+                                <div class="media">
+                                    <a href="#" class="tstbite-avatar align-self-start mr-3">
+                                        <img
+                                            src="{{ Auth::user()->profile_image ? URL::asset('/images/' . Auth::user()->profile_image) : URL::asset('images/user.png') }}"
+                                            alt="Avatar">
+                                    </a>
+                                    <div class="media-body">
+                                        <div class="pt-1 pb-3">
+                                            <h6 class="big inter-font font-weight-semibold">{{ $comment->user->full_name }}</h6>
+                                            <div class="text-gray-300">
+                                                @php
+                                                    $createdAt = \Carbon\Carbon::parse($comment->created_at);
+                                                @endphp
+                                                @if ($createdAt->isToday())
+                                                    Today
+                                                @elseif ($createdAt->isYesterday())
+                                                    Yesterday
+                                                @else
+                                                    {{ $createdAt->format('M d, Y') }}
+                                                @endif
+                                            </div>
                                         </div>
+                                        <p>{{ $comment->comment }}</p>
                                     </div>
-                                    <p>{{ $comment->comment }}</p>
                                 </div>
-                            </div>
-                        </li>
-                    </ul>
-                @endforeach
-
-                <div class="text-center py-5">
-                    <button id="load-more" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
-                        Load More
-                    </button>
+                            </li>
+                        </ul>
+                    @endforeach
                 </div>
+
+                @if ($comments->hasMorePages())
+                    <!-- Only show this button if there are more comments -->
+                    <div class="text-center py-3">
+                        <button id="load-more"
+                                class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+                            Load More
+                        </button>
+                    </div>
+                @endif
             @else
                 <p class="text-center">No comments yet</p>
             @endif
+        </div>
 
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-            <script>
-                let page = 1; // Keep track of current page
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script>
+            let page = 1; // Track the current page
 
-                $(document).ready(function () {
-                    $('#load-more').click(function () {
-                        page++; // Increase the page number
+            $(document).ready(function () {
+                $('#load-more').click(function () {
+                    page++; // Increase the page number
 
-                        let sortBy = $('#sort-by').val(); // Get the current sort option
-
-                        $.ajax({
-                            url: '{{ route("user.singleRecipes", $recipe->id) }}', // Use the correct route for the recipe page
-                            method: 'GET',
-                            data: {
-                                page: page,
-                                sort_by: sortBy
-                            },
-                            success: function (data) {
-                                // Append the new comments to the container
-                                if (data.html) {
-                                    $('#comments-container').append($(data.html).find('#comments-container').html());
-                                }
-
-                                // Hide the "Load More" button if there are no more comments
-                                if (!data.hasMoreComments) {
-                                    $('#load-more').hide();
-                                }
+                    $.ajax({
+                        url: '{{ route("user.singleRecipes", $recipe->id) }}',
+                        method: 'GET',
+                        data: {
+                            page: page
+                        },
+                        success: function (data) {
+                            // Append the new comments to the container
+                            if (data.html) {
+                                $('#comments-container').append($(data.html).find('#comments-container').html());
                             }
-                        });
+
+                            // Hide the "Load More" button if there are no more comments
+                            if (!data.hasMoreComments) {
+                                $('#load-more').hide();
+                            }
+                        }
                     });
                 });
-            </script>
-        </div>
+            });
+        </script>
     </section>
 
     <!-- Tstbite Components, My 4, My Md 5 -->

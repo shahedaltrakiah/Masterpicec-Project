@@ -22,7 +22,7 @@
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table text-center">
+                    <table id="recipesTable"  class="table text-center">
                         <thead class=" text-primary ">
                         <th> Image </th>
                         <th> Title </th>
@@ -46,9 +46,6 @@
 {{--                                </td>--}}
 
                                 <td>
-                                    <a href="{{ route('admin.manageRecipes.view', ['id' => $kitchenTip->id]) }}" class="btn btn-info btn-sm">
-                                        <i class="fa fa-eye"></i>
-                                    </a>
 
                                     <a href="#" class="btn btn-success btn-sm"
                                        data-bs-toggle="modal" data-bs-target="#editUserModal"
@@ -122,13 +119,13 @@
                         <input type="hidden" id="editCategoryId" name="id">
 
                         <div class="mb-3">
-                            <label for="title" class="form-label">Title</label>
-                            <input type="text" class="form-control" id="title" name="title" required>
+                            <label for="editTitle" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="editTitle" name="title" required>
                         </div>
                         <div class="mb-3">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea type="text" rows="5" class="form-control" id="description" name="description" required>
-                            </textarea>
+                            <label for="editDescription" class="form-label">Description</label>
+                            <textarea type="text" rows="5" class="form-control" id="editDescription" name="description" required>
+                        </textarea>
                         </div>
 
                         <div class="mb-3">
@@ -145,11 +142,37 @@
         </div>
     </div>
 
+
     <script>
-        function loadUserData(id, name, type) {
+        // Initialize DataTable
+        $(document).ready(function() {
+            $('table').DataTable();
+        });
+
+        $(document).ready(function () {
+            // Check if DataTable is already initialized
+            if ($.fn.dataTable.isDataTable('#recipesTable')) {
+                // Destroy the existing DataTable instance before reinitializing
+                $('#recipesTable').DataTable().destroy();
+            }
+
+            // Initialize the DataTable
+            $('#recipesTable').DataTable({
+                "paging": true,           // Enable pagination
+                "searching": true,        // Enable search
+                "ordering": true,         // Enable ordering/sorting
+                "info": true,             // Display info about the table (e.g., showing 1 to 10 of 50 entries)
+                "autoWidth": false,       // Disable automatic column width adjustment
+                "responsive": true        // Make the table responsive on smaller screens
+            });
+        });
+
+    </script>
+    <script>
+        function loadUserData(id, title, description) {
             $('#editCategoryId').val(id);
-            $('#editName').val(name);
-            $('#editType').val(type);
+            $('#editTitle').val(title);  // Use correct ID
+            $('#editDescription').val(description);  // Use correct ID
 
             const form = $('#editCategoryForm');
             form.attr('action', form.attr('action').replace(':id', id));

@@ -43,20 +43,17 @@
                 <div class="table-responsive">
                     <table class="table text-center">
                         <thead class=" text-primary">
-                        <th> User ID</th>
                         <th> Recipes ID</th>
                         <th> Rating</th>
                         <th> Comment</th>
-                        <th> Date</th>
                         <th> Status</th>
                         <th> Action</th>
                         </thead>
                         <tbody>
                         @foreach ($comments as $comment)
                             <tr>
-                                <td> {{$comment->user_id}} </td>
                                 <td>{{ $comment->recipe_id }}</td>
-                                <td>
+                                <td style="width: 15%;">
                                     @for ($i = 1; $i <= 5; $i++)
                                         @if ($i <= $comment->rating)
                                             <i class="fas fa-star" style="color: #FFD700;"></i> <!-- Gold for filled stars -->
@@ -66,7 +63,6 @@
                                     @endfor
                                 </td>
                                 <td>{{ $comment->comment}}</td>
-                                <td> {{$comment->created_at}}</td>
                                 <td>
                                     <span class="badge
                                     @if ($comment->comment_status === 'pending') bg-warning

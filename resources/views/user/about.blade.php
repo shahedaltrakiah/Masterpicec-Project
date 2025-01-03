@@ -80,13 +80,51 @@
 
 
         <!-- Trusted By Section -->
-        <section class="trusted-by">
-            <h5 class="text-primary mb-4">Trusted By </h5>
-            <div class="brands">
-                <img class="rounded" src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 1">
-                <img class="rounded" src="{{ URL::asset('images/brand-2.jpeg')}}" alt="Brand 2">
-                <img class="rounded" src="{{ URL::asset('images/brand-3.png')}}" alt="Brand 3">
-                <img class="rounded" src="{{ URL::asset('images/brand-4.jpg')}}" alt="Brand 4">
+        <section class="partners-section">
+            <div class="slider-container">
+                <h5 class="text-primary  text-center mb-4 mt-5">Trusted By </h5>
+
+                <div class="slider">
+                    <div class="slide-track">
+                        <!-- Double the logos for seamless loop -->
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-4.jpg')}}" alt="Brand 1">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-1.jpg')}}" alt="Brand 2">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-2.png')}}" alt="Brand 3">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-3.png')}}" alt="Brand 4">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-5.png')}}" alt="Brand 5">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-6.png')}}" alt="Brand 6">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-7.png')}}" alt="Brand 7">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-8.png')}}" alt="Brand 8">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-9.png')}}" alt="Brand 9">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-10.jpg')}}" alt="Brand 10">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-11.png')}}" alt="Brand 11">
+                        </div>
+                        <div class="partner">
+                            <img class="rounded" src="{{ URL::asset('images/brand-12.png')}}" alt="Brand 12">
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 

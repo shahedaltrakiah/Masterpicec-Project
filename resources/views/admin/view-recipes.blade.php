@@ -38,17 +38,60 @@
 
                 <div class="mb-3">
                     <label for="viewIngredients" class="form-label">Ingredients</label>
-                    <textarea class="form-control" id="viewIngredients" rows="3" readonly>{{ $recipe->ingredients }}</textarea>
+                    <div id="ingredientsContainer">
+                        @foreach($recipe->ingredients as $ingredients)
+
+                            <div class="ingredient-row d-flex mb-2">
+                                <input type="text" class="form-control me-2" name="ingredients[]"
+                                       placeholder="Ingredient" value="{{ $ingredients->name }}" readonly>
+                                <label class="form-label">Quantity: </label>
+                                <input type="text" class="form-control me-2" name="ingredientAmounts[]"
+                                       placeholder="Amount" value="{{ $ingredients->quantity }}" readonly>
+                                <label class="form-label">Unit: </label>
+                                <input type="text" class="form-control me-2" name="unite[]"
+                                       placeholder="Amount" value="{{ $ingredients->unit }}" readonly>
+                            </div>
+                        @endforeach
+
+                    </div>
                 </div>
 
                 <div class="mb-3">
                     <label for="viewInstructions" class="form-label">Instructions</label>
-                    <textarea class="form-control" id="viewInstructions" rows="3" readonly>{{ $recipe->instructions }}</textarea>
+                    <div id="instructionsContainer">
+                        @foreach($recipe->instructions as $instruction)
+                            <div class="instruction-row d-flex mb-2">
+                                <input type="text" class="form-control" name="instructions[]"
+                                       value="{{ $instruction->step_number . ') ' . $instruction->description }}"
+                                       placeholder="Instruction Step" readonly>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
                 <div class="mb-3">
-                    <label for="viewNutritionFacts" class="form-label">Nutrition Facts</label>
-                    <textarea class="form-control" id="viewNutritionFacts" rows="3" readonly>{{ $recipe->nutrition_facts }}</textarea>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Calories (kcal):</label>
+                            <input type="number" name="calories" class="form-control" readonly
+                                   value="{{ $recipe->nutritionFacts->where('nutrient_name', 'Calories')->first()->amount ?? '' }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Protein (g):</label>
+                            <input type="number" name="protein" class="form-control" readonly
+                                   value="{{ $recipe->nutritionFacts->where('nutrient_name', 'Protein')->first()->amount ?? '' }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Fat (g):</label>
+                            <input type="number" name="fat" class="form-control" readonly
+                                   value="{{ $recipe->nutritionFacts->where('nutrient_name', 'Fat')->first()->amount ?? '' }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Carbohydrates (g):</label>
+                            <input type="number" name="carbohydrates" class="form-control" readonly
+                                   value="{{ $recipe->nutritionFacts->where('nutrient_name', 'Carbohydrates')->first()->amount ?? '' }}">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

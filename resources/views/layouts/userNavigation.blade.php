@@ -32,7 +32,7 @@
         <header class="tstbite-header bg-white">
             <nav class="navbar navbar-expand-lg has-header-inner px-0">
                 <a class="navbar-brand" href="/">
-                    <img src="{{ URL::asset('images/logo.png')}}" style="max-width: 100px;" alt="Taste & Chef">
+                    <img src="{{ URL::asset('images/logo.png')}}" style="max-width: 150px;" alt="Taste & Chef">
                 </a>
 
                 <div class="tstbite-header-links d-flex align-items-center ml-auto order-0 order-lg-2">
@@ -45,19 +45,36 @@
                     </a>
 
                     @if(Auth::check())
-                        <a href="{{ route('user.favourite') }}" class="ml-4 ml-md-4 mr-2 mr-md-0">
-                            <img src="{{ URL::asset('images/icons/badge-heart.svg')}}" alt="Icon" class="mr-2"
-                            style="max-width: 30px;">
+
+                        <!-- View Cart Icon -->
+                        <a href="{{ route('user.cart') }}" class="icon-link" id="view-cart-icon"
+                           style="margin-right: -10px; margin-left: 14px;">
+                            <svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1"
+                                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path
+                                    d="M8.99999998,19 C10.1045695,19 11,19.8954305 11,21 C11,22.1045695 10.1045695,23 8.99999998,23 C7.89543048,23 6.99999998,22.1045695 6.99999998,21 C6.99999998,19.8954305 7.89543048,19 8.99999998,19 Z M20,19 C21.1045695,19 22,19.8954305 22,21 C22,22.1045695 21.1045695,23 20,23 C18.8954305,23 18,22.1045695 18,21 C18,19.8954305 18.8954305,19 20,19 Z M4.99999995,-4.99998674e-08 C5.476627,-4.99998674e-08 5.8870111,0.336385165 5.98055248,0.803742993 L5.98055248,0.803742993 L6.8204303,4.99999995 L23,4.99999995 C23.6273967,4.99999995 24.0998261,5.57103708 23.9822976,6.18732728 L23.9822976,6.18732728 L22.3808398,14.5848164 C22.0977343,16.0101638 20.8337639,17.02766 19.4,17 L19.4,17 L9.69916027,16.9998164 C8.24623617,17.02766 6.98226571,16.0101638 6.69944748,14.586257 L6.69944748,14.586257 L4.18031613,1.99999995 L0.99999995,1.99999995 C0.447715202,1.99999995 -4.99999899e-08,1.55228471 -4.99999899e-08,0.99999995 C-4.99999899e-08,0.447715202 0.447715202,-4.99998674e-08 0.99999995,-4.99998674e-08 L0.99999995,-4.99998674e-08 Z M21.7912754,6.99999998 L7.22072887,6.99999998 L8.66083971,14.1951836 C8.75520819,14.6702994 9.17653168,15.0094648 9.67999999,15 L9.67999999,15 L19.4191603,15.0001836 C19.9034683,15.0094648 20.3247918,14.6702994 20.4177025,14.2026727 L20.4177025,14.2026727 L21.7912754,6.99999998 Z"
+                                    fill="#000000"/>
+                            </svg>
                         </a>
+
+                        <a href="{{ route('user.favourite') }}" class="ml-4 ml-md-4 mr-2 mr-md-0">
+                            <svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12,4.25578642 L12.3527273,3.90305917 C13.5718013,2.68341272 15.2255642,1.99817434 16.95,1.99817434 C18.6744359,1.99817434 20.3281987,2.68341272 21.5469408,3.90272724 C22.7665873,5.1218013 23.4518257,6.77556413 23.4518257,8.49999999 C23.4518257,10.2244358 22.7665873,11.8781987 21.5471068,13.0971068 L12.7071068,21.9371068 C12.3165825,22.3276311 11.6834175,22.3276311 11.2928932,21.9371068 L2.45289317,13.0971068 C-0.0860187461,10.5581948 -0.0860187154,6.4418052 2.45289324,3.90289324 C4.99180519,1.36398129 9.10819478,1.36398126 11.6471068,3.90289319 L12,4.25578642 Z M20.1330592,11.6827273 C20.9774299,10.8387529 21.4518257,9.69384019 21.4518257,8.49999999 C21.4518257,7.30615978 20.9774299,6.16124705 20.1327273,5.31694077 C19.288753,4.47257015 18.1438402,3.99817435 16.95,3.99817435 C15.7561598,3.99817435 14.6112471,4.47257015 13.7671068,5.31710675 L12.7071068,6.37710676 C12.3165825,6.76763105 11.6834175,6.76763105 11.2928932,6.37710676 L10.2328932,5.31710676 C8.47502982,3.55924342 5.62497018,3.55924344 3.86710681,5.31710681 C2.10924343,7.07497019 2.10924341,9.92502983 3.86710675,11.6828932 L12,19.8157865 L20.1330592,11.6827273 Z"
+                                    fill="#000000"></path>
+                            </svg>
+                        </a>
+
                     @endif
 
                     <div class="dropdown" style="margin-left: -10px">
-                        <a href="{{ route('login') }}" class="ml-4 ml-md-4 mr-2 mr-md-0 circle dropdown-toggle"
+                        <a href="{{ route('login') }}" class="ml-4 circle dropdown-toggle"
                            id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                             @if(Auth::check())
                                 <!-- Show user's profile icon -->
                                 <img
-                                    src="{{ Auth::user()->profile_image ? URL::asset('/images/' .Auth::user()->profile_image) : URL::asset('images/user.png') }}"
+                                    src="{{ Auth::user()->profile_image ? URL::asset('/images/' .Auth::user()->profile_image) : URL::asset('/images/user.png') }}"
                                     alt="User Profile"
                                     class="rounded-circle"
                                     style="width: 40px;">
@@ -107,7 +124,7 @@
                     </svg>
                 </button>
 
-                <div class="collapse navbar-collapse" id="menu-4">
+                <div class="collapse navbar-collapse" id="menu-4" style="margin-left: -25px;">
                     <ul class="navbar-nav m-auto pt-3 pt-lg-0">
 
                         <li class=" nav-item {{ Route::is('user.index') ? 'active' : '' }}">

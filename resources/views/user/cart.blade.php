@@ -37,7 +37,8 @@
                     <strong>Total</strong>
                     <strong id="total">0.00 JD</strong>
                 </div>
-                <a href="{{route('user.checkout')}}" class="btn btn-primary w-100 mt-3" id="checkout-btn">Proceed to Checkout</a>
+                <a href="{{route('user.checkout')}}" class="btn btn-primary w-100 mt-3" id="checkout-btn">Proceed to
+                    Checkout</a>
             </div>
         </div>
 
@@ -62,13 +63,16 @@
                         <td>${item.name}</td>
                         <td style="max-width: 40px;">
                             <div class="input-group">
-                                <button class="btn btn-outline-secondary decrease-quantity" type="button" data-id="${item.id}">-</button>
-                                <input type="number" class="form-control quantity-input text-center" value="${item.quantity || 1}" min="1" data-id="${item.id}">
-                                <button class="btn btn-outline-secondary increase-quantity" type="button" data-id="${item.id}">+</button>
+                                <button class="btn btn-outline-primary decrease-quantity" type="button" data-id="${item.id}">-</button>
+                                <input type="number" class="form-control border-primary quantity-input text-center" value="${item.quantity || 1}" min="1" data-id="${item.id}">
+                                <button class="btn btn-outline-primary increase-quantity" type="button" data-id="${item.id}">+</button>
                             </div>
                         </td>
                         <td class="price">${item.price} JD</td>
-                        <td><button class="btn btn-danger remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></button></td>
+
+                        <td><button type="button" class="btn btn-link remove-btn" data-id="${item.id}"">
+                            <i class="fas fa-trash"></i>
+                        </button></td>
                     `;
                     cartItemsBody.appendChild(row);
                     subtotal += parseFloat(item.price) * (item.quantity || 1);
@@ -79,7 +83,7 @@
             }
 
             // Add event listener for remove item buttons
-            document.querySelectorAll('.remove-item').forEach(button => {
+            document.querySelectorAll('.remove-btn').forEach(button => {
                 button.addEventListener('click', function () {
                     const itemId = this.getAttribute('data-id');
                     removeItemFromCart(itemId);
