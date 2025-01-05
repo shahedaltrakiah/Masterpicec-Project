@@ -162,8 +162,6 @@
             });
         });
 
-
-
         function loadUserData(id, name, type) {
             $('#editCategoryId').val(id);
             $('#editName').val(name);

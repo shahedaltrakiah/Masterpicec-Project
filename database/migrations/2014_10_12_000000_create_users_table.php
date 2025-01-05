@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('profile_image');
             $table->integer('phone_number')->nullable();
             $table->text('bio')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });

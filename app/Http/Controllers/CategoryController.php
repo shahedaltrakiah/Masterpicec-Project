@@ -90,10 +90,11 @@ class CategoryController extends Controller
     // Display the categories page
     public function categories()
     {
-        $categories = Category::all();
+        $categories = Category::where('is_active', 1)->get();
 
         return view('user.categories', compact('categories'));
     }
+
 
     // Display a specific category's page
     public function category($id, Request $request)

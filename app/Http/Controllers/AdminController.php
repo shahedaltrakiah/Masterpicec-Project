@@ -170,5 +170,16 @@ class AdminController extends Controller
         return redirect()->back()->with('success', 'User deleted successfully.');
     }
 
+    public function toggleStatus(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+
+        $user->is_active = $request->is_active;
+        $user->save();
+
+        return redirect()->back()->with('success' , 'Status updated successfully!');
+    }
+
+
 }
 

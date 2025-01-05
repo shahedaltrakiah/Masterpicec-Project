@@ -41,6 +41,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/manageUser/store', [AdminController::class, 'storeUser'])->name('manageUser.store');
         Route::put('/manageUser/update/{id}', [AdminController::class, 'update'])->name('manageUser.update');
         Route::delete('/manageUser/destroy/{id}', [AdminController::class, 'destroyUser'])->name('manageUser.destroy');
+        Route::put('/manageUser/toggle-status/{id}', [AdminController::class, 'toggleStatus'])->name('manageUser.toggleStatus');
 
 
         // Categories

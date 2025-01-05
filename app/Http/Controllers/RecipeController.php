@@ -118,7 +118,11 @@ class RecipeController extends Controller
     {
         $filter = $request->input('filter');
 
-        $recipesQuery = Recipe::query();
+        $recipesQuery = Recipe::query()
+            ->where('is_active', 1)
+            ->whereHas('category', function ($query) {
+                $query->where('is_active', 1);
+            });
 
         if ($request->has('dish_type')) {
             switch ($request->input('dish_type')) {
@@ -211,20 +215,20 @@ class RecipeController extends Controller
         $recipes = $recipesQuery->orderBy('created_at', 'desc')->paginate(12);
 
         if ($request->ajax()) {
-
             $user = auth()->user();
             $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
 
             return response()->json([
-                'html' => view('user.recipes', compact('recipes','wishlist'))->render(),
+                'html' => view('user.recipes', compact('recipes', 'wishlist'))->render(),
             ]);
         }
 
         $user = auth()->user();
         $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
 
-        return view('user.recipes', compact('recipes','wishlist'));
+        return view('user.recipes', compact('recipes', 'wishlist'));
     }
+
 
     public function search(Request $request)
     {

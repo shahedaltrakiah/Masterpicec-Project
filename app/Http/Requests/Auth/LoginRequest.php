@@ -49,6 +49,16 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // Check if the user is active
+        $user = Auth::user();
+        if (! $user->is_active) {
+            // If the user is not active, log them out and show an error
+            Auth::logout();
+            throw ValidationException::withMessages([
+                'email' => 'Your account is not active.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

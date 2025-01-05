@@ -14,11 +14,11 @@
                     </div>
                 @endif
 
-                <!-- Add User Button -->
-                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addUserModal">
-                    <img src="{{ URL::asset('images/add.png')}}" style="max-width: 18px; margin-right: 5px; margin-top: -5px" >
-                    Add User
-                </button>
+{{--                <!-- Add User Button -->--}}
+{{--                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addUserModal">--}}
+{{--                    <img src="{{ URL::asset('images/add.png')}}" style="max-width: 18px; margin-right: 5px; margin-top: -5px" >--}}
+{{--                    Add User--}}
+{{--                </button>--}}
             </div>
 
             <div class="card-body">
@@ -43,7 +43,7 @@
                                 <td>{{ $user->email }}</td>
                                 <td>
                                     <label class="switch">
-                                        <input type="checkbox" onchange="toggleStatus({{ $user->id }})" {{ $user->is_active ? '' : 'checked' }}>
+                                        <input type="checkbox" onchange="toggleStatus(event, {{ $user->id }})" {{ $user->is_active ? 'checked' : '' }}>
                                         <span class="slider round"></span>
                                     </label>
                                 </td>
@@ -191,6 +191,28 @@
             }
         }, 5000); // Adjust the time here if needed
 
+        function toggleStatus(event, userId) {
+            const isActive = event.target.checked ? 1 : 0;
+
+            // Send AJAX request to update the status
+            fetch(`/admin/manageUser/toggle-status/${userId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify({ is_active: isActive })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('Status updated successfully!');
+                    } else {
+                        console.log('Error updating status');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
     </script>
 
 @endsection

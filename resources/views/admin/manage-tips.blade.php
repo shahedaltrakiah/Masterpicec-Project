@@ -23,9 +23,10 @@
             <div class="card-body">
                 <div class="table-responsive">
                     <table id="recipesTable"  class="table text-center">
-                        <thead class=" text-primary ">
+                        <thead class=" text-primary text-center">
                         <th> Image </th>
                         <th> Title </th>
+                        <th>Description</th>
 {{--                        <th> Active </th>--}}
                         <th> Action </th>
                         </thead>
@@ -38,6 +39,7 @@
                                          style="width: 70px; height: 70px; border-radius: 50%;">
                                 </td>
                                 <td>{{ $kitchenTip->title }}</td>
+                                <td>{{ \Illuminate\Support\Str::limit($kitchenTip->description, 50) }}</td>
 {{--                                <td>--}}
 {{--                                    <label class="switch">--}}
 {{--                                        <input type="checkbox" onchange="toggleStatus(event, {{ $kitchenTip->id }})" {{ $kitchenTip->is_active ? 'checked' : '' }}>--}}
