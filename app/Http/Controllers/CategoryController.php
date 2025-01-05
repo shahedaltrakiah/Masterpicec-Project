@@ -109,12 +109,16 @@ class CategoryController extends Controller
             $recipes = $category->recipes()->paginate(8);
         }
 
+        // Check if there are more pages
+        $hasMoreRecipes = $recipes->hasMorePages();
+
         if ($request->ajax()) {
             $user = auth()->user();
             $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
 
             return response()->json([
                 'html' => view('user.category', compact('category', 'recipes', 'wishlist'))->render(),
+                'hasMoreRecipes' => $hasMoreRecipes,
             ]);
         }
 
@@ -123,5 +127,6 @@ class CategoryController extends Controller
 
         return view('user.category', compact('category', 'recipes', 'wishlist'));
     }
+
 
 }

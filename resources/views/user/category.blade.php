@@ -88,11 +88,15 @@
             @endforeach
         </div>
 
-        <div class="text-center py-5">
-            <button id="load-more" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
-                Load More
-            </button>
-        </div>
+        @if ($recipes->hasMorePages())
+            <!-- Only show this button if there are more pages -->
+            <div class="text-center py-3 mb-4">
+                <button id="load-more"
+                        class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+                    Load More
+                </button>
+            </div>
+        @endif
 
         <!-- Add jQuery for AJAX -->
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -113,6 +117,7 @@
                         success: function (data) {
                             // Replace the recipes container with new data
                             $('#recipes-container').html($(data.html).find('#recipes-container').html());
+
                         }
                     });
                 });
@@ -131,6 +136,11 @@
                         success: function (data) {
                             // Append new recipes
                             $('#recipes-container').append($(data.html).find('#recipes-container').html());
+
+                            // Hide the button if no more pages are available
+                            if (!data.hasMorePages) {
+                                $('#load-more').hide();
+                            }
                         }
                     });
                 });

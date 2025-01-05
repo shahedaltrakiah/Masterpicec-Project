@@ -7,7 +7,7 @@
 
         <div class="row align-items-center">
             <div class="col-11">
-                <h5 class="h4">{{$kitchenTip->title}}</h5>
+                <h5 class="h5">{{$kitchenTip->title}}</h5>
             </div>
             <div class="col-1 align-items-end">
                 <div class="tstbite-svg justify-content-end">

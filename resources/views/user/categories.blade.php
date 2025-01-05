@@ -3,7 +3,7 @@
 @section('content')
 
     <section class="tstbite-components" style="margin-top: -20px;">
-        <h5 class="py-3 mb-3 mb-lg-5 h4 border-bottom border-gray-200">Categories</h5>
+        <h5 class="py-3 mb-3 mb-lg-5 h5 border-bottom border-gray-200">Categories</h5>
         <div class="row" style="margin-top: -30px;">
             @foreach ($categories as $category)
                 <div class="col-lg-3 col-md-4 col-6" >

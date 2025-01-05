@@ -3,7 +3,7 @@
 @section('content')
 
     <section class="tstbite-components" style="margin-top: -20px;">
-        <h5 class="py-3 mb-lg-5 h4 border-bottom border-gray-200">Recipes</h5>
+        <h5 class="py-3 mb-lg-5 h5 border-bottom border-gray-200">Recipes</h5>
         <div class="row" style="margin-top: -10px;">
             <div class="col-3">
                 <div class="sticky-sidebar" data-uk-sticky="offset: 100; bottom: true; media: @m;">

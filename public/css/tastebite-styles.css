@@ -14458,13 +14458,11 @@ html {
 }
 
 .heart-iconn svg {
-    background-color: #ea2323; /* Slightly lighter on hover */
     transform: scale(1.1); /* Optional: Add a hover effect */
     transition: all 0.3s ease; /* Smooth hover transition */
 }
 
 .heart-iconn:hover svg {
-    background-color: #ea2323; /* Slightly lighter on hover */
     transform: scale(1.1); /* Optional: Add a hover effect */
     transition: all 0.3s ease; /* Smooth hover transition */
 }

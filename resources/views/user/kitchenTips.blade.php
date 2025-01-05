@@ -5,7 +5,7 @@
 
         <div class="row align-items-end mb-0 mb-md-4 pt-0 ">
             <div>
-                <h5 class="py-3 mb-3 mb-lg-5 h4 border-bottom border-gray-200">Kitchen Tips</h5>
+                <h5 class="py-3 mb-3 mb-lg-5 border-bottom border-gray-200">Kitchen Tips</h5>
             </div>
         </div>
 
@@ -31,16 +31,22 @@
             @endforeach
         </div>
 
-        <div class="text-center py-5">
-            <button id="load-more" class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
-                Load More
-            </button>
-        </div>
+        @if ($kitchenTips->hasMorePages())
+            <!-- Only show this button if there are more pages -->
+            <div class="text-center py-3">
+                <button id="load-more"
+                        class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
+                    Load More
+                </button>
+            </div>
+        @endif
+
 
         <!-- Add jQuery for AJAX -->
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
         <script>
             let page = 1; // Current page number
+
             $(document).ready(function () {
                 // Load more button functionality
                 $('#load-more').click(function () {
@@ -52,11 +58,17 @@
                             page: page,
                         },
                         success: function (data) {
+                            // Check if HTML content is empty
                             if (data.html.trim() === '') {
-                                $('#load-more').hide();
+                                $('#load-more').hide(); // Hide button if no more content
                             } else {
-                                // Append new recipes
+                                // Append new recipes to the container
                                 $('#recipes-container').append($(data.html).find('#recipes-container').html());
+
+                                // Hide the button if no more pages are available
+                                if (!data.hasMoreTips) {
+                                    $('#load-more').hide();
+                                }
                             }
                         },
                         error: function () {
@@ -65,6 +77,7 @@
                     });
                 });
             });
+
         </script>
     </section>
 

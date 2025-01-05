@@ -2,8 +2,8 @@
 
 @section('content')
 
-    <section class="tstbite-components" style="margin-top: -40px;">
-        <h6 class="py-3 mb-lg-5 border-bottom border-gray-200">Recipe Social</h6>
+    <section class="tstbite-components" style="margin-top: -20px;">
+        <h5 class="py-3 mb-lg-5 border-bottom border-gray-200">Recipe Social</h5>
 
         <div id="recipes-container" class="recipe-grid mb-5">
             @foreach($recipes as $recipe)

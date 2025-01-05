@@ -127,12 +127,12 @@
         </div>
 
 
-        <div class="text-center py-5">
-            <button id="load-more"
-                    class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">
-                Load More
-            </button>
-        </div>
+{{--        <div class="text-center py-5">--}}
+{{--            <button id="load-more"--}}
+{{--                    class="btn btn-outline-dark px-4 px-md-5 py-1 py-md-2 big font-weight-medium">--}}
+{{--                Load More--}}
+{{--            </button>--}}
+{{--        </div>--}}
 
         <!-- Edit Tip Modal -->
         <div class="modal fade" id="editTipModal" tabindex="-1" aria-labelledby="editTipModalLabel" aria-hidden="true">

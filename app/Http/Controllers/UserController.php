@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use App\Models\Ingredients;
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -34,7 +36,9 @@ class UserController extends Controller
 
         $latestRecipes = Recipe::latest()->paginate(16);
 
-        return view('user.index', compact('topRecipes', 'categories', 'latestRecipes', 'wishlist'));
+        $topRecipe = $topRecipes->first();
+
+        return view('user.index', compact('topRecipes', 'categories', 'latestRecipes', 'wishlist', 'topRecipe'));
     }
 
 
@@ -78,7 +82,17 @@ class UserController extends Controller
     // Display the about page
     public function about()
     {
-        return view('user.about');
+        // Existing data
+        $data = [
+            'totalUsers' => User::count(),
+            'totalRating' => 4.5,
+            'totalRecipes' => Recipe::count(),
+            'totalComment' => Comment::count(),
+        ];
+
+        return view('user.about', [
+            'data' => $data,
+        ]);
     }
 
     // Display the Kitchen Tips page
@@ -91,16 +105,17 @@ class UserController extends Controller
 
     public function kitchenTips(Request $request)
     {
-        $kitchenTips = kitchenTips::latest()->paginate(12);
+        $kitchenTips = KitchenTips::latest()->paginate(12);
+        $hasMoreTips = $kitchenTips->hasMorePages();
 
         if ($request->ajax()) {
-
             return response()->json([
                 'html' => view('user.kitchenTips', compact('kitchenTips'))->render(),
+                'hasMoreTips' => $hasMoreTips,
             ]);
         }
 
-        return view('user.kitchenTips' , compact('kitchenTips'));
+        return view('user.kitchenTips', compact('kitchenTips'));
     }
 
     // Terms Page

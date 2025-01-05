@@ -254,14 +254,21 @@ class RecipeController extends Controller
             ->take(8)
             ->get();
 
+        $user = auth()->user();
+        $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
         if ($request->ajax()) {
+
+            $user = auth()->user();
+            $wishlist = $user ? $user->wishlist->pluck('id')->toArray() : [];
+
             return response()->json([
-                'html' => view('user.singleRecipe', compact('recipe', 'comments', 'relatedRecipes'))->render(),
+                'html' => view('user.singleRecipe', compact('recipe', 'comments', 'relatedRecipes','wishlist'))->render(),
                 'hasMoreComments' => $hasMoreComments
             ]);
         }
 
-        return view('user.singleRecipe', compact('recipe', 'comments', 'relatedRecipes'));
+        return view('user.singleRecipe', compact('recipe', 'wishlist' , 'comments', 'relatedRecipes'));
     }
 
 

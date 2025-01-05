@@ -56,22 +56,22 @@
                 <div class="counters-row">
                     <div class="counter">
                         <span class="emoji">👨‍🍳</span>
-                        <h3 class="counter-number" data-target="500">0</h3>
+                        <h3 class="counter-number" data-target="{{ $data['totalRecipes'] }}">0</h3>
                         <p>Amazing Recipes</p>
                     </div>
                     <div class="counter">
                         <span class="emoji">😊</span>
-                        <h3 class="counter-number" data-target="500">0</h3>
+                        <h3 class="counter-number" data-target={{ $data['totalUsers'] }}>0</h3>
                         <p>Happy Users</p>
                     </div>
                     <div class="counter">
                         <span class="emoji">🌟</span>
-                        <h3 class="counter-number" data-target="100">0</h3>
+                        <h3 class="counter-number" data-target="{{ $data['totalRating'] }}">0</h3>
                         <p> Recipe Rating</p>
                     </div>
                     <div class="counter">
                         <span class="emoji">💬</span>
-                        <h3 class="counter-number" data-target="300">0</h3>
+                        <h3 class="counter-number" data-target="{{ $data['totalComment'] }}">0</h3>
                         <p>Positive Reviews</p>
                     </div>
                 </div>

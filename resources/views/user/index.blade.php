@@ -40,8 +40,8 @@
                 </div>
             </div>
 
-            <!-- Second Slide -->
-            <div class="carousel-item">
+            <!-- Second Slide (Dynamic) -->
+            <div class="carousel-item active">
                 <div class="card rounded-16 overflow-hidden border-0 bg-primary-light mt-0 mt-md-4">
                     <div class="row g-0">
                         <div class="col-lg-5">
@@ -49,33 +49,28 @@
                                 <strong>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                         <rect width="20" height="20" fill="rgba(255,255,255,0)"/>
-                                        <path
-                                            d="M.244,11.423a.834.834,0,0,1,0-1.178L6.494,3.994a.834.834,0,0,1,1.178,0L11.25,7.571l5.9-5.9H14.167a.833.833,0,1,1,0-1.667h5A.833.833,0,0,1,20,.833v5a.834.834,0,0,1-1.667,0V2.845L11.839,9.339a.834.834,0,0,1-1.179,0L7.083,5.761l-5.66,5.661a.834.834,0,0,1-1.179,0Z"
-                                            transform="translate(0 4.167)" fill="#ff642f"/>
+                                        <path d="M.244,11.423a.834.834,0,0,1,0-1.178L6.494,3.994a.834.834,0,0,1,1.178,0L11.25,7.571l5.9-5.9H14.167a.833.833,0,1,1,0-1.667h5A.833.833,0,0,1,20,.833v5a.834.834,0,0,1-1.667,0V2.845L11.839,9.339a.834.834,0,0,1-1.179,0L7.083,5.761l-5.66,5.661a.834.834,0,0,1-1.179,0Z" transform="translate(0 4.167)" fill="#ff642f"/>
                                     </svg>
-                                    <span class="ml-2 caption font-weight-medium">85% would make this again</span>
+                                    <span class="ml-2 caption font-weight-medium">{{ round($topRecipe->comments->avg('rating') ?? 0) }}% would make this again</span>
                                 </strong>
-                                <h4 class="my-3">Sweet and Sour Chicken</h4>
+                                <h4 class="my-3">{{ $topRecipe->title }}</h4>
                                 <p class="big pr-0 pr-md-5 pb-3 pb-sm-5 pb-lg-0">
-                                    This sticky and crispy Korean chicken is packed with flavor. Perfect for every
-                                    occasion.
+                                    {{ $topRecipe->description }}
                                 </p>
-                                <a href="{{ route('user.singleRecipes', 90) }}" class="circle circle-lg tstbite-arrow">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="13.333" height="13.333"
-                                         viewBox="0 0 13.333 13.333">
-                                        <path
-                                            d="M6.077,13.089a.833.833,0,0,1,0-1.178L10.488,7.5H.833a.833.833,0,0,1,0-1.667h9.655L6.077,1.423A.834.834,0,0,1,7.256.244l5.829,5.83a.833.833,0,0,1,0,1.186L7.256,13.089a.834.834,0,0,1-1.179,0Z"
-                                            fill="#ff642f"/>
+                                <a href="{{ route('user.singleRecipes', $topRecipe->id) }}" class="circle circle-lg tstbite-arrow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13.333" height="13.333" viewBox="0 0 13.333 13.333">
+                                        <path d="M6.077,13.089a.833.833,0,0,1,0-1.178L10.488,7.5H.833a.833.833,0,0,1,0-1.667h9.655L6.077,1.423A.834.834,0,0,1,7.256.244l5.829,5.83a.833.833,0,0,1,0,1.186L7.256,13.089a.834.834,0,0,1-1.179,0Z" fill="#ff642f"/>
                                     </svg>
                                 </a>
                             </div>
                         </div>
                         <div class="col-lg-7 hero-img-2">
-                            <img src="{{ URL::asset('images/hero-2.jpg')}}" alt="Menu">
+                            <img src="{{ asset('images/' . $topRecipe->image) }}" alt="Menu">
                         </div>
                     </div>
                 </div>
             </div>
+
         </div>
 
         <!-- Carousel Dots Navigation (Under the Carousel) -->
@@ -85,20 +80,6 @@
             <button type="button" data-bs-target="#foodMoodCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
         </div>
     </div>
-
-
-    {{--    <div style="margin-top: 90px;">--}}
-    {{--        <!-- Carousel controls -->--}}
-    {{--        <button class="carousel-control-prev" type="button" data-bs-target="#foodMoodCarousel" data-bs-slide="prev">--}}
-    {{--            <span class="carousel-control-prev-icon" aria-hidden="true"></span>--}}
-    {{--            <span class="visually-hidden">Previous</span>--}}
-    {{--        </button>--}}
-    {{--        <button class="carousel-control-next" type="button" data-bs-target="#foodMoodCarousel" data-bs-slide="next">--}}
-    {{--            <span class="carousel-control-next-icon" aria-hidden="true"></span>--}}
-    {{--            <span class="visually-hidden">Next</span>--}}
-    {{--        </button>--}}
-
-    {{--    </div>--}}
 
     <!-- Top-Rated Recipes -->
     <section class="tstbite-components my-4 my-md-5">

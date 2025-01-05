@@ -3,7 +3,7 @@
 @section('content')
 
     <section class="tstbite-components" style="margin-top: -20px;">
-        <h6 class="py-3 mb-3 mb-lg-5 h6 border-bottom border-gray-200">What to Cook?</h6>
+        <h5 class="py-3 mb-3 mb-lg-5 h5 border-bottom border-gray-200">What to Cook?</h5>
 
         <div class="recipe-component search mb-5" style="margin-top: -20px;">
 
