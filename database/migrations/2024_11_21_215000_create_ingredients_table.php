@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('quantity');
             $table->string('unit');
             $table->decimal('price', 10, 2);
+            $table->string('image')->nullable();
             $table->timestamps();
 
             $table->foreign('recipe_id')->references('id')->on('recipes');

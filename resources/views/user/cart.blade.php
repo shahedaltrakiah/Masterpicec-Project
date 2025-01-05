@@ -10,6 +10,7 @@
                 <table class="table table-hover align-items-center text-center" id="cartItems">
                     <thead>
                     <tr>
+                        <th>Image</th>
                         <th>Name</th>
                         <th>Quantity</th>
                         <th>Price</th>
@@ -60,8 +61,12 @@
                     const row = document.createElement('tr');
                     row.setAttribute('data-id', item.id); // Set data-id for easy identification
                     row.innerHTML = `
+                        <td>
+                            <img src="/images/${item.image}"
+                             alt="${item.name}" style="max-width: 90px;">
+                        </td>
                         <td>${item.name}</td>
-                        <td style="max-width: 40px;">
+                        <td style="width: 180px;">
                             <div class="input-group">
                                 <button class="btn btn-outline-primary decrease-quantity" type="button" data-id="${item.id}">-</button>
                                 <input type="number" class="form-control border-primary quantity-input text-center" value="${item.quantity || 1}" min="1" data-id="${item.id}">

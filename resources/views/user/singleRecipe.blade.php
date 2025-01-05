@@ -260,6 +260,7 @@
                                     {{ $ingredient->quantity }} {{ $ingredient->unit }} {{ $ingredient->name }}
                                 </label>
                                 <input type="hidden" value="{{$ingredient->price}}">
+                                <input id="imageInput" type="hidden" value="{{$ingredient->image}}">
                             </div>
                         @endforeach
 
@@ -316,11 +317,13 @@
                                 const ingredientName = checkbox.getAttribute('name');
                                 const ingredientId = checkbox.closest('.form-check').querySelector('input[type="hidden"]').value;
                                 const ingredientPrice = checkbox.closest('.form-check').querySelectorAll('input[type="hidden"]')[1].value;
+                                const ingredientImage = checkbox.closest('.form-check').querySelector('#imageInput').value;
 
                                 uncheckedIngredients.push({
                                     id: ingredientId,
                                     name: ingredientName,
-                                    price: ingredientPrice
+                                    price: ingredientPrice,
+                                    image: ingredientImage
                                 });
 
                                 // Add the ingredient to the modal list
